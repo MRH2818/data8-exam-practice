@@ -63,9 +63,6 @@ window.CS61A_TOUR = (function () {
     // Worded for the language of the question on screen (app.js marks the Run Code slot with data-lang).
     { id: 'run', find: one('#run-btn'), title: 'Run Code',
       html: '<p><b>Run Code</b> runs Python, <code>numpy</code>, and <code>datascience</code> (<code>Table</code>, <code>make_array</code>, <code>are</code>, <code>percentile</code>, <code>sample_proportions</code>) directly in your browser.</p><p>It isn’t available during an exam, only in Practice Mode and when you review an exam.</p>' },
-    // Shows only once the Python Tutor button is on the page (it ships separately from the tour).
-    { id: 'tutor', find: one('#tutor-btn'), title: 'Python Tutor',
-      html: '<p><b>Python Tutor</b> opens this code in a new tab and steps through it line by line, drawing the environment diagram as it runs.</p><p>If the code has blanks, it unlocks once every blank is filled. Your answers don’t have to be right.</p>' },
     { id: 'mark', find: one('.mark-btn'), title: 'Mark for Review',
       html: '<p>Not sure about a question? <b>Mark it for review</b> to flag it in the question navigator, so you can find it and come back later.</p><p>Shortcut: <kbd>M</kbd>.</p>' },
     dgStep('dg-icons', 'Environment diagram', () => `<p>Draw the diagram right on the picture. Scratch work: it isn’t graded, and it’s saved in this browser.</p>${hooks.dgTools()}`),

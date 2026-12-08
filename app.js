@@ -675,36 +675,6 @@
       if ((b.el.dataset.more || '') !== more) { if (more) b.el.dataset.more = more; else delete b.el.dataset.more; b.mark.changed(); }
       b.el.title = f ? `Blank (${b.name}): your answer. Click to go to this part.` : `Blank (${b.name}). Click to go to this part.`;
     });
-    updateTutorBtn(ed.pid);
-  }
-  // Blanks in a problem's code that have no answer yet, in code order. Python Tutor can't run code with blanks in it.
-  function emptyBlanks(pid) {
-    const ed = editors[pid];
-    if (!ed) return [];
-    const text = ed.cm ? ed.cm.getValue() : ed.wrap.querySelector('textarea').value;
-    return [...new Set([...text.matchAll(TOKEN_RE)].map((m) => m[1]))].filter((name) => !blankFill(pid, name));
-  }
-  // What still blocks Python Tutor. A part left out of this practice set (by its filters) can't be answered here.
-  function tutorNeeds(pid, empty) {
-    const names = (list) => list.map((n) => `(${n})`).join(', ');
-    const open = empty.filter((n) => partForBlank(pid, n)), absent = empty.filter((n) => !partForBlank(pid, n));
-    return [open.length ? `Fill in every blank first. Still empty: ${names(open)}.` : '',
-      absent.length ? `${absent.length === 1 ? 'Blank' : 'Blanks'} ${names(absent)} ${absent.length === 1 ? 'isn’t' : 'aren’t'} in this practice set, so the code can’t be completed here.` : ''].filter(Boolean).join(' ');
-  }
-  // The Python Tutor button looks unavailable until every blank is filled (any answer counts, right or wrong).
-  // It stays clickable, so a click can say what's missing.
-  function updateTutorBtn(pid) {
-    const btn = document.getElementById('tutor-btn');
-    if (!btn || leftPid !== pid) return;
-    const empty = emptyBlanks(pid);
-    btn.setAttribute('aria-disabled', String(empty.length > 0));
-    btn.title = empty.length ? tutorNeeds(pid, empty)
-      : 'Step through this code in Python Tutor. Opens pythontutor.com in a new tab with the code from the editor.';
-    const msg = document.getElementById('tutor-msg');
-    if (msg && !msg.hidden) {
-      if (empty.length) msg.textContent = btn.title; // keep the list current as blanks are filled
-      else { msg.hidden = true; msg.textContent = ''; }
-    }
   }
   function buildBlanks(ed) {
     ed.blanks.forEach((b) => b.mark.clear());
@@ -4045,34 +4015,17 @@
   function runSlotHTML(pid) {
     if (!runnerAllowed(cur(), pid)) return `<div class="run-slot" id="run-slot-${pid}" data-run-slot="${pid}" hidden></div>`;
     const suite = suiteFor(pid);
-    // Python Tutor steps through Python only, so Gleam and SQL questions don't offer it.
     const tableTutor = window.CS61A_TUTOR && window.CS61A_TUTOR.usesTables && window.CS61A_TUTOR.usesTables(problemCode(pid))
       ? `<a class="btn btn-sm" href="https://www.data8.org/table-function-visualizer" target="_blank" rel="noopener" title="Visualize Table methods step by step on data8.org">Table Tutor ↗</a>` : '';
-    const tutor = isGleam(pid) || isSql(pid) ? '' : `<button class="btn btn-sm" id="tutor-btn" data-action="open-tutor" title="Step through this code in Python Tutor. Opens pythontutor.com in a new tab with the code from the editor.">Python Tutor ↗</button>${tableTutor}
-        <span class="tutor-msg" id="tutor-msg" role="status" aria-live="polite" hidden></span>`;
     return `<div class="run-slot" id="run-slot-${pid}" data-run-slot="${pid}" data-lang="${langOf(pid).toLowerCase()}">
       <div class="run-bar">
         <button class="btn btn-sm btn-run" id="run-btn" data-action="run-code" title="${suite ? 'Run this code and its verified tests' : `Run this code with ${langOf(pid)} in your browser`}">▶ Run Code</button>
-        ${tutor}
+        ${tableTutor}
         ${suite ? `<span class="run-suite" id="run-suite">Includes ${plural(suite.cases.length, 'verified test')}</span>` : ''}
         <span class="run-status" id="run-status" role="status" aria-live="polite"></span>
       </div>
       <div class="run-console" id="run-console" hidden></div>
     </div>`;
-  }
-  // Composing Programs' Python Tutor reads its starting code from the URL hash. Frames of exited functions stay
-  // visible (cumulative), like the diagrams on the exams.
-  function openTutor(pid) {
-    const empty = emptyBlanks(pid);
-    if (empty.length) {
-      const msg = document.getElementById('tutor-msg');
-      msg.textContent = tutorNeeds(pid, empty);
-      msg.hidden = false;
-      return;
-    }
-    if (ANALYTICS) ANALYTICS.feature('python_tutor', { session: trackedSession(cur()), problem: pid, source: PMAP[pid].exam });
-    const code = window.CS61A_TUTOR.build(originPid(pid), runnableCode(pid), window.CS61A_BANK, window.CS61A_TEST_SUITES);
-    window.open(`https://pythontutor.com/cp/composingprograms.html#code=${encodeURIComponent(code)}&cumulative=true&curInstr=0&mode=edit&py=3`, '_blank', 'noopener');
   }
   // Console Output for one run, then Test Results when the problem has a verified suite.
   // r.lang and r.limitMs are recorded by runCode (which language ran, and its time limit).
@@ -5283,7 +5236,6 @@
         }
       });
       case 'run-code': runCode(); return;
-      case 'open-tutor': openTutor(curGroup().pid); return;
       case 'goto-insights': {
         const el = document.getElementById('insights');
         if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); el.focus({ preventScroll: true }); }
