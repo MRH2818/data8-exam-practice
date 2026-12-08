@@ -1,0 +1,301 @@
+{
+  "schema_version": 1,
+  "language": "python",
+  "exam": {
+    "id": "tb-ch1-8",
+    "label": "Textbook Ch 1–8: Python, Tables & Visualization",
+    "kind": "textbook",
+    "url": "https://inferentialthinking.com/chapters/01/what-is-data-science",
+    "complete": true
+  },
+  "problems": {
+    "tb1-1": {
+      "exam": "tb-ch1-8",
+      "number": "1",
+      "title": "Plotting the Classics & John Snow (Ch 1–2)",
+      "points": 12,
+      "intro": "Based on *Computational and Inferential Thinking* Chapters 1 & 2 (`1.3 Plotting the Classics`, `2.1–2.4 Causality and Experiments`). In Ch 1.3, cumulative character mention counts (`np.cumsum`) are plotted across chapters of *Little Women*. In Ch 2, John Snow compared cholera death rates across London water companies in his 1854 \"Grand Experiment\".",
+      "code": "from datascience import *\nimport numpy as np\n\nchapters = Table().with_columns(\n    'Amy', np.cumsum(make_array(10, 5, 12, 8)),\n    'Jo', np.cumsum(make_array(22, 18, 25, 30)),\n    'Chapter', np.arange(1, 5)\n)\nprint(chapters)"
+    },
+    "tb1-2": {
+      "exam": "tb-ch1-8",
+      "number": "2",
+      "title": "Expressions, Strings & Arrays (Ch 3–5)",
+      "points": 12,
+      "intro": "Based on *Computational and Inferential Thinking* Chapters 3–5 (`3.1–3.3 Expressions & Calls`, `4.1–4.3 Data Types`, `5.1–5.3 Arrays & Ranges`).",
+      "code": "import numpy as np\nfrom datascience import *\n\n# Ch 5.2 Leibniz formula approximation for pi using alternating signs\nby_four = np.arange(1, 10000, 4)\npi_approx = 4 * sum(1 / by_four - 1 / (by_four + 2))\nprint('pi approx:', round(pi_approx, 5))\n\n# Complete the array expression below\nfirst_ten_evens = ⟦a⟧\nprint(first_ten_evens)"
+    },
+    "tb1-3": {
+      "exam": "tb-ch1-8",
+      "number": "3",
+      "title": "US Census Population Trends & Sex Ratios (Ch 6)",
+      "points": 16,
+      "intro": "Based on *Computational and Inferential Thinking* Chapter 6 (`6.1–6.4 Tables`): `us_census` has columns `SEX` (`0`=total, `1`=male, `2`=female), `AGE` (`0..100`, `999`=total), `2014`, and `2019`.",
+      "code": "from datascience import *\nimport numpy as np\n\nus_census = Table().with_columns(\n    'SEX', make_array(0, 1, 2, 1, 2, 0),\n    'AGE', make_array(999, 18, 18, 85, 85, 18),\n    '2014', make_array(318386329, 2145000, 2040000, 1800000, 3200000, 4185000),\n    '2019', make_array(328239523, 2190000, 2085000, 2100000, 3550000, 4275000)\n)\n\n# Keep individual age rows (excluding 999) for females (SEX == 2), sorted by 2019 descending\nfemales_by_age = us_census.⟦a⟧(⟦b⟧).⟦c⟧('SEX', 2).sort('2019', descending=True)\nprint(females_by_age)"
+    },
+    "tb1-4": {
+      "exam": "tb-ch1-8",
+      "number": "4",
+      "title": "Density Histograms & Top Movies (Ch 7)",
+      "points": 12,
+      "intro": "Based on *Computational and Inferential Thinking* Chapter 7 (`7.1–7.3 Visualization`): A table of `200` top-grossing movies has `Age` (years since release) plotted in a density histogram with unequal bins:\n• `[0, 10)`: height `1.8` percent per year\n• `[10, 20)`: height `2.2` percent per year\n• `[20, 40)`: height `1.5` percent per year\n• `[40, 80]`: height `0.75` percent per year."
+    },
+    "tb1-5": {
+      "exam": "tb-ch1-8",
+      "number": "5",
+      "title": "Galton Heights & Ice Cream Cones (Ch 8)",
+      "points": 16,
+      "intro": "Based on *Computational and Inferential Thinking* Chapter 8 (`8.1–8.4 Functions and Tables`): `cones` (`Flavor`, `Color`, `Price`), `ratings` (`Kind`, `Stars`), and `galton` (`midparentHeight`, `childHeight`).",
+      "code": "from datascience import *\nimport numpy as np\n\ncones = Table.read_table('cones.csv')\nratings = Table().with_columns(\n    'Kind', make_array('strawberry', 'chocolate', 'vanilla'),\n    'Stars', make_array(2.5, 3.5, 4.0)\n)\n\n# Part (a): average price per flavor\navg_by_flavor = cones.select('Flavor', 'Price').⟦a⟧\nprint(avg_by_flavor)\n\n# Part (b): join cones with ratings\nrated = cones.⟦b⟧\nprint(rated)\n\n# Part (c): cross-classify Color (rows) vs Flavor (columns) showing average Price\npiv = cones.⟦c⟧\nprint(piv)"
+    }
+  },
+  "questions": [
+    {
+      "id": "tb1-1a",
+      "problem": "tb1-1",
+      "label": "(a)",
+      "points": 4,
+      "topics": ["viz"],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "In Ch 1.3 (`Plotting the Classics`), why is a **line plot** (`chapters.plot('Chapter')`) appropriate for showing cumulative character mentions across Chapters 1 to 47?",
+      "choices": [
+        "Chapter number is a sequential numerical index, and a line plot tracks trends over ordered steps.",
+        "Character names are numerical variables.",
+        "Line plots always show area equal to percentage.",
+        "Scatter plots cannot show more than one column."
+      ]
+    },
+    {
+      "id": "tb1-1b",
+      "problem": "tb1-1",
+      "label": "(b)",
+      "points": 4,
+      "topics": ["causality"],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "In Ch 2.2 (`Snow's Grand Experiment`), what made Snow's comparison between Southwark & Vauxhall vs. Lambeth water customers resemble a randomized experiment?",
+      "choices": [
+        "Customers chose their own water company based on income.",
+        "Pipes from both companies ran down the exact same streets, so neighboring households with similar living conditions received different water supplies.",
+        "John Snow personally assigned water filters to half the city.",
+        "Only wealthy neighborhoods had cholera."
+      ]
+    },
+    {
+      "id": "tb1-1c",
+      "problem": "tb1-1",
+      "label": "(c)",
+      "points": 4,
+      "topics": ["causality"],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "In Ch 2.3–2.4 (`Establishing Causality`), what is the primary threat to drawing causal conclusions from a non-randomized observational study?",
+      "choices": [
+        "Sampling error from large sample sizes",
+        "Confounding factors that differ systematically between the treatment and control groups",
+        "Using `np.mean` instead of `np.median`",
+        "Too many columns in the table"
+      ]
+    },
+    {
+      "id": "tb1-2a",
+      "problem": "tb1-2",
+      "label": "(a)",
+      "points": 4,
+      "topics": ["expressions"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "a",
+      "prompt": "Write an `np.arange(...)` expression for `first_ten_evens` containing `2, 4, 6, ..., 20`."
+    },
+    {
+      "id": "tb1-2b",
+      "problem": "tb1-2",
+      "label": "(b)",
+      "points": 4,
+      "topics": ["expressions"],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "What does `make_array(1, 2, 3) + make_array(4, 5)` evaluate to, or what happens (Ch 5.1)?",
+      "choices": ["array([5, 6, 7])", "array([5, 7, 3])", "Error (arrays of lengths 3 and 2 cannot be added element-wise)", "array([1, 2, 3, 4, 5])"]
+    },
+    {
+      "id": "tb1-2c",
+      "problem": "tb1-2",
+      "label": "(c)",
+      "points": 4,
+      "topics": ["expressions"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "prompt": "What does `len(np.diff(make_array(10, 15, 13, 20)))` evaluate to?"
+    },
+    {
+      "id": "tb1-3a-1",
+      "problem": "tb1-3",
+      "label": "(a) i.",
+      "points": 2,
+      "topics": ["tables"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "a",
+      "prompt": "Fill in `[a]` to filter out the `999` summary row."
+    },
+    {
+      "id": "tb1-3a-2",
+      "problem": "tb1-3",
+      "label": "(a) ii.",
+      "points": 4,
+      "topics": ["tables"],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "blank": "b",
+      "prompt": "Fill in `[b]` using `'AGE'` and an `are.*` predicate for ages strictly below `999` (or `<= 100`)."
+    },
+    {
+      "id": "tb1-3a-3",
+      "problem": "tb1-3",
+      "label": "(a) iii.",
+      "points": 2,
+      "topics": ["tables"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "c",
+      "prompt": "Fill in `[c]` to filter `SEX == 2`."
+    },
+    {
+      "id": "tb1-3b",
+      "problem": "tb1-3",
+      "label": "(b)",
+      "points": 4,
+      "topics": ["tables"],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Which rows does `us_census.where('AGE', are.between(18, 85))` keep (Ch 6.2)?",
+      "choices": [
+        "Only rows with AGE == 18",
+        "Rows with AGE == 18 and AGE == 85",
+        "Only rows with AGE == 85",
+        "No rows"
+      ]
+    },
+    {
+      "id": "tb1-3c",
+      "problem": "tb1-3",
+      "label": "(c)",
+      "points": 4,
+      "topics": ["tables"],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "In Ch 6.4 (`Example: Sex Ratios`), why does the female-to-male ratio exceed 1.0 at older ages (like `AGE == 85`)?",
+      "choices": [
+        "More females are born than males.",
+        "Women live longer on average than men, so a larger share of older adults are female.",
+        "The Census drops male respondents after age 65.",
+        "`are.between` excludes older males."
+      ]
+    },
+    {
+      "id": "tb1-4a",
+      "problem": "tb1-4",
+      "label": "(a)",
+      "points": 4,
+      "topics": ["viz"],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "prompt": "Verify the total percentage across all 4 bins (`[0, 10)` h=1.8, `[10, 20)` h=2.2, `[20, 40)` h=1.5, `[40, 80]` h=0.75). What percentage of movies fall in `[40, 80]` (write number only, e.g. `30`)?"
+    },
+    {
+      "id": "tb1-4b",
+      "problem": "tb1-4",
+      "label": "(b)",
+      "points": 4,
+      "topics": ["viz"],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "prompt": "Out of the `200` movies, how many have `Age` between `20` and `40` (`[20, 40)`)?"
+    },
+    {
+      "id": "tb1-4c",
+      "problem": "tb1-4",
+      "label": "(c)",
+      "points": 4,
+      "topics": ["viz"],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "In Ch 7.2, which interval contains the **highest concentration (density)** of movies per year?",
+      "choices": ["[0, 10)", "[10, 20)", "[20, 40)", "[40, 80]"]
+    },
+    {
+      "id": "tb1-5a",
+      "problem": "tb1-5",
+      "label": "(a)",
+      "points": 4,
+      "topics": ["functions-groups"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "a",
+      "prompt": "Fill in `[a]` to compute average `Price` for each `Flavor`."
+    },
+    {
+      "id": "tb1-5b",
+      "problem": "tb1-5",
+      "label": "(b)",
+      "points": 4,
+      "topics": ["functions-groups"],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "blank": "b",
+      "prompt": "Fill in `[b]` to inner-join `cones` (`'Flavor'`) with `ratings` (`'Kind'`)."
+    },
+    {
+      "id": "tb1-5c",
+      "problem": "tb1-5",
+      "label": "(c)",
+      "points": 4,
+      "topics": ["functions-groups"],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "blank": "c",
+      "prompt": "Fill in `[c]` to pivot `Flavor` (columns) and `Color` (rows) with average `Price`."
+    },
+    {
+      "id": "tb1-5d",
+      "problem": "tb1-5",
+      "label": "(d)",
+      "points": 4,
+      "topics": ["functions-groups"],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "In Ch 8.4 (`cones.join('Flavor', ratings, 'Kind')`), what happens to `'bubblegum'` cones (which are not in `ratings`)?",
+      "choices": [
+        "They appear with `Stars = NaN`.",
+        "They are omitted because `.join()` performs an inner join.",
+        "`join` raises a `ValueError`.",
+        "They are grouped under `'Other'`."
+      ]
+    }
+  ],
+  "answer_key": {
+    "tb1-1a": { "correct": 0, "explanation": "Chapter numbers form an ordered sequence, making line plots ideal for tracking cumulative trends over time/chapters." },
+    "tb1-1b": { "correct": 1, "explanation": "Households on the same streets were served by intertwined pipes from both companies, removing socioeconomic confounding." },
+    "tb1-1c": { "correct": 1, "explanation": "Without random assignment, confounding variables can explain observed differences between groups." },
+    "tb1-2a": { "accepted": ["np.arange(2, 21, 2)", "np.arange(2, 22, 2)", "2 * np.arange(1, 11)"], "explanation": "Start at 2, step by 2, stop at 21 or 22 (since `stop` is exclusive)." },
+    "tb1-2b": { "correct": 2, "explanation": "Adding two arrays of unequal lengths (`3` and `2`) raises a `ValueError`." },
+    "tb1-2c": { "accepted": ["3"], "explanation": "`np.diff` computes differences between adjacent pairs, returning an array of length `4 - 1 = 3`." },
+    "tb1-3a-1": { "accepted": ["where"], "explanation": "Use `.where(...)` to filter rows." },
+    "tb1-3a-2": { "accepted": ["'AGE', are.below(999)", "\"AGE\", are.below(999)", "'AGE', are.below_or_equal_to(100)", "\"AGE\", are.below_or_equal_to(100)"], "explanation": "`are.below(999)` excludes the `999` total row." },
+    "tb1-3a-3": { "accepted": ["where"], "explanation": "Chain `.where('SEX', 2)` to select females." },
+    "tb1-3b": { "correct": 0, "explanation": "`are.between(18, 85)` is half-open `[18, 85)`, so `AGE == 18` matches and `AGE == 85` is excluded." },
+    "tb1-3c": { "correct": 1, "explanation": "As Ch 6.4 demonstrates, women have longer life expectancy, resulting in more women than men at age 85+." },
+    "tb1-4a": { "accepted": ["30", "30%"], "explanation": "Width = `80 - 40 = 40`, height = `0.75`, area = `40 * 0.75 = 30%`." },
+    "tb1-4b": { "accepted": ["60"], "explanation": "Area in `[20, 40)` is `20 * 1.5 = 30%`. `30%` of `200` movies = `60` movies." },
+    "tb1-4c": { "correct": 1, "explanation": "Density = height directly (`2.2` percent per year in `[10, 20)` is the tallest bar)." },
+    "tb1-5a": { "accepted": ["group('Flavor', np.average)", "group(\"Flavor\", np.average)", "group('Flavor', np.mean)", "group(\"Flavor\", np.mean)"], "explanation": "Group by `'Flavor'` with `np.average` or `np.mean`." },
+    "tb1-5b": { "accepted": ["join('Flavor', ratings, 'Kind')", "join(\"Flavor\", ratings, \"Kind\")"], "explanation": "Join `cones` column `'Flavor'` with `ratings` column `'Kind'`." },
+    "tb1-5c": { "accepted": ["pivot('Flavor', 'Color', 'Price', np.mean)", "pivot(\"Flavor\", \"Color\", \"Price\", np.mean)", "pivot('Flavor', 'Color', 'Price', np.average)", "pivot(\"Flavor\", \"Color\", \"Price\", np.average)"], "explanation": "`pivot(columns='Flavor', rows='Color', values='Price', collect=np.mean)`." },
+    "tb1-5d": { "correct": 1, "explanation": "`.join()` keeps only keys present in both tables (inner join), so `'bubblegum'` is excluded." }
+  }
+}

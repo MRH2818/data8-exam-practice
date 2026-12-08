@@ -1,0 +1,18 @@
+{
+  "name": "Data 8 Exam Practice",
+  "short_name": "Data 8 Practice",
+  "description": "Practice UC Berkeley Data 8 (Fall 2026) with past exam questions, interactive datascience code execution, textbook chapters, and discussion worksheets.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f6f8",
+  "theme_color": "#003262",
+  "icons": [
+    {
+      "src": "assets/site-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

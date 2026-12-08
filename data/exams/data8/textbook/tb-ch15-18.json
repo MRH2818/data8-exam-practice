@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "language": "python",
+  "exam": {
+    "id": "tb-ch15-18",
+    "label": "Textbook Ch 15–18: Regression, Inference, k-NN & Bayes",
+    "kind": "textbook",
+    "url": "https://inferentialthinking.com/chapters/15/prediction",
+    "complete": true
+  },
+  "problems": {
+    "tb3-1": {
+      "exam": "tb-ch15-18",
+      "number": "1",
+      "title": "Hybrid Cars & Least Squares (Ch 15)",
+      "points": 16,
+      "intro": "Based on *Computational and Inferential Thinking* Chapter 15 (`15.1 Correlation`, `15.2–15.4 Regression & Least Squares`, `15.5–15.6 Residuals`). Table `hybrid` contains `msrp`, `acceleration`, and `mpg`.",
+      "code": "from datascience import *\nimport numpy as np\n\nhybrid = Table.read_table('hybrid.csv')\n\ndef standard_units(arr):\n    return ⟦a1⟧\n\ndef correlation(t, x, y):\n    return ⟦a2⟧\n\nr_acc_mpg = correlation(hybrid, 'acceleration', 'mpg')\nprint('r(acceleration, mpg):', round(r_acc_mpg, 3))"
+    },
+    "tb3-2": {
+      "exam": "tb-ch15-18",
+      "number": "2",
+      "title": "Shotput & Residuals Diagnostics (Ch 15.4–15.6)",
+      "points": 12,
+      "intro": "Based on *Computational and Inferential Thinking* Sections `15.4–15.6`: In `shotput`, we fit a linear regression line predicting `Shot Put Distance` from `Weight Lifted` using `minimize` on mean squared error (`mse`), and inspect residuals `actual - fitted`.",
+      "code": "from datascience import *\nimport numpy as np\n\nshotput = Table.read_table('shotput.csv')\n\ndef shotput_linear_mse(any_slope, any_intercept):\n    x = shotput.column('Weight Lifted')\n    y = shotput.column('Shot Put Distance')\n    fitted = any_slope * x + any_intercept\n    return ⟦a⟧\n\nbest = minimize(shotput_linear_mse)\nprint('Best slope, intercept:', np.round(best, 3))"
+    },
+    "tb3-3": {
+      "exam": "tb-ch15-18",
+      "number": "3",
+      "title": "Inference for Regression (Ch 16)",
+      "points": 12,
+      "intro": "Based on *Computational and Inferential Thinking* Chapter 16 (`16.1–16.3 Inference for Regression`): Using `baby` (`Gestational Days` vs `Birth Weight`), we bootstrap rows `(x, y)` to form a 95% confidence interval for the true slope and test whether `true_slope == 0`.",
+      "code": "from datascience import *\nimport numpy as np\n\nbaby = Table.read_table('baby.csv')\n\ndef su(a): return (a - np.mean(a)) / np.std(a)\ndef slope(t, x, y): return np.mean(su(t.column(x)) * su(t.column(y))) * np.std(t.column(y)) / np.std(t.column(x))\n\nslopes = make_array()\nfor i in np.arange(300):\n    boot_sample = ⟦a⟧\n    slopes = np.append(slopes, slope(boot_sample, 'Gestational Days', 'Birth Weight'))\n\nprint('95% CI for true slope:', round(percentile(2.5, slopes), 3), round(percentile(97.5, slopes), 3))"
+    },
+    "tb3-4": {
+      "exam": "tb-ch15-18",
+      "number": "4",
+      "title": "Banknotes & Chronic Kidney Disease k-NN (Ch 17)",
+      "points": 12,
+      "intro": "Based on *Computational and Inferential Thinking* Chapter 17 (`17.1–17.5 Classification`): Given two training points in feature space (`Hemoglobin`, `Glucose`) and a `distance` helper, implement Euclidean distance and evaluate classifier accuracy properly.",
+      "code": "from datascience import *\nimport numpy as np\n\nckd = Table.read_table('ckd.csv')\n\ndef distance(pt1, pt2):\n    return ⟦a⟧\n\nprint('dist([11.2, 148], [15.1, 92]):', round(distance(make_array(11.2, 148), make_array(15.1, 92)), 2))"
+    },
+    "tb3-5": {
+      "exam": "tb-ch15-18",
+      "number": "5",
+      "title": "Updating Probabilities & Medical Screening (Ch 18)",
+      "points": 12,
+      "intro": "Based on *Computational and Inferential Thinking* Chapter 18 (`18.1–18.2 Updating Predictions`): A population has `1%` disease prevalence (`P(Disease) = 0.01`, `P(Healthy) = 0.99`). A diagnostic test has `95%` sensitivity (`P(Positive | Disease) = 0.95`) and `5%` false positive rate (`P(Positive | Healthy) = 0.05`)."
+    }
+  },
+  "questions": [
+    {
+      "id": "tb3-1a-1",
+      "problem": "tb3-1",
+      "label": "(a) i.",
+      "points": 2,
+      "topics": ["normal-clt", "regression"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "a1",
+      "prompt": "Fill in `[a1]` to convert array `arr` to standard units."
+    },
+    {
+      "id": "tb3-1a-2",
+      "problem": "tb3-1",
+      "label": "(a) ii.",
+      "points": 2,
+      "topics": ["regression"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "a2",
+      "prompt": "Fill in `[a2]` to compute correlation `r` between columns `x` and `y` of table `t`."
+    },
+    {
+      "id": "tb3-1b",
+      "problem": "tb3-1",
+      "label": "(b)",
+      "points": 4,
+      "topics": ["regression"],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "In `hybrid`, `msrp` and `mpg` have correlation `r = -0.53`, `mean(mpg) = 39`, `SD(mpg) = 10`, `mean(msrp) = 39000`, `SD(msrp) = 15000`. If a hybrid gets `1` SD above the mean `mpg`, what is its predicted `msrp`?",
+      "choices": ["$39,000", "$31,050", "$46,950", "$24,000"]
+    },
+    {
+      "id": "tb3-1c",
+      "problem": "tb3-1",
+      "label": "(c)",
+      "points": 4,
+      "topics": ["regression"],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "Which property of the correlation coefficient `r` is true (Ch 15.1)?",
+      "choices": [
+        "`r` changes units when `x` is converted from miles to kilometers.",
+        "`r` is symmetric: `correlation(t, x, y) == correlation(t, y, x)`.",
+        "`r = 0` proves there is no relationship of any kind between `x` and `y`.",
+        "Outliers never affect `r`."
+      ]
+    },
+    {
+      "id": "tb3-1d",
+      "problem": "tb3-1",
+      "label": "(d)",
+      "points": 4,
+      "topics": ["regression"],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "When comparing two regression datasets with identical `SD(y) = 10`, Dataset 1 has `r = 0.8` and Dataset 2 has `r = 0.4`. Which has the **smaller** RMSE (`SD(residuals)`)?",
+      "choices": [
+        "Dataset 1 (smaller RMSE = sqrt(1 - 0.8^2) * 10 = 6.0)",
+        "Dataset 2 (smaller RMSE = sqrt(1 - 0.4^2) * 10 ≈ 9.17)",
+        "Both have the same RMSE.",
+        "Cannot tell without knowing the slope."
+      ]
+    },
+    {
+      "id": "tb3-2a",
+      "problem": "tb3-2",
+      "label": "(a)",
+      "points": 4,
+      "topics": ["regression"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "a",
+      "prompt": "Fill in `[a]` to return the mean squared error between `y` and `fitted`."
+    },
+    {
+      "id": "tb3-2b",
+      "problem": "tb3-2",
+      "label": "(b)",
+      "points": 4,
+      "topics": ["residuals-inference"],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "In Ch 15.5, when the residual plot of a linear fit shows a clear U-shaped curve, what does that indicate?",
+      "choices": [
+        "The linear fit is optimal and complete.",
+        "The underlying association is non-linear; a straight line misses systematic curvature.",
+        "The correlation coefficient must be 1.",
+        "The mean of the residuals is non-zero."
+      ]
+    },
+    {
+      "id": "tb3-2c",
+      "problem": "tb3-2",
+      "label": "(c)",
+      "points": 4,
+      "topics": ["residuals-inference"],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "In Ch 15.6, what is the correlation between predictor `x` and the least-squares `residuals`?",
+      "choices": ["r", "1 - r^2", "0", "-1"]
+    },
+    {
+      "id": "tb3-3a",
+      "problem": "tb3-3",
+      "label": "(a)",
+      "points": 4,
+      "topics": ["residuals-inference"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "a",
+      "prompt": "Fill in `[a]` to take one bootstrap resample of `(Gestational Days, Birth Weight)` rows from `baby`."
+    },
+    {
+      "id": "tb3-3b",
+      "problem": "tb3-3",
+      "label": "(b)",
+      "points": 4,
+      "topics": ["residuals-inference"],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "If the 95% bootstrap confidence interval for the true slope is `[0.38, 0.56]`, what do we conclude at the 5% level for `H0: true_slope = 0`?",
+      "choices": [
+        "Fail to reject H0 because 0 is outside the interval.",
+        "Reject H0 because 0 is not in [0.38, 0.56].",
+        "Reject H0 only if the intercept is also positive.",
+        "95% of babies weigh between 0.38 and 0.56 ounces."
+      ]
+    },
+    {
+      "id": "tb3-3c",
+      "problem": "tb3-3",
+      "label": "(c)",
+      "points": 4,
+      "topics": ["residuals-inference"],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "In Ch 16.3 (`Prediction Intervals`), why do we also bootstrap regression predictions at a specific `x_0`?",
+      "choices": [
+        "Because our regression line from a sample only estimates the true line, so its height at `x_0` varies across samples.",
+        "Because `minimize` fails without bootstrapping.",
+        "To force the residuals to sum to 1.",
+        "To turn classification into regression."
+      ]
+    },
+    {
+      "id": "tb3-4a",
+      "problem": "tb3-4",
+      "label": "(a)",
+      "points": 4,
+      "topics": ["classification"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "a",
+      "prompt": "Fill in `[a]` to return the Euclidean distance between arrays `pt1` and `pt2`."
+    },
+    {
+      "id": "tb3-4b",
+      "problem": "tb3-4",
+      "label": "(b)",
+      "points": 4,
+      "topics": ["classification"],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "In Ch 17.2 (`Training and Testing`), why must a k-NN classifier's accuracy be measured on a **test set** rather than the training set?",
+      "choices": [
+        "Because `k=1` on the training set trivially matches each point to itself (~100% accuracy), overestimating real-world performance on unseen data.",
+        "Because the training set has no labels.",
+        "Because `Table.split` deletes half the columns.",
+        "Because distance only works on test rows."
+      ]
+    },
+    {
+      "id": "tb3-4c",
+      "problem": "tb3-4",
+      "label": "(c)",
+      "points": 4,
+      "topics": ["classification"],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "In `ckd`, `Glucose` ranges from `70` to `490` while `Hemoglobin` ranges from `3` to `18`. What should you do before computing Euclidean distance in k-NN?",
+      "choices": [
+        "Drop `Hemoglobin` completely.",
+        "Convert both attributes to standard units so `Glucose` does not dominate the distance simply because its scale is larger.",
+        "Multiply `Glucose` by 100.",
+        "Use `k = 0`."
+      ]
+    },
+    {
+      "id": "tb3-5a",
+      "problem": "tb3-5",
+      "label": "(a)",
+      "points": 4,
+      "topics": ["bayes"],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "prompt": "What is the overall probability `P(Positive)` that a randomly chosen person tests positive (`P(D)=0.01`, `P(+|D)=0.95`, `P(+|H)=0.05`)? Write as a decimal."
+    },
+    {
+      "id": "tb3-5b",
+      "problem": "tb3-5",
+      "label": "(b)",
+      "points": 4,
+      "topics": ["bayes"],
+      "difficulty": "hard",
+      "type": "single_choice",
+      "prompt": "Given a person tests **Positive**, what is `P(Disease | Positive)` (rounded to 3 decimals)?",
+      "choices": ["0.950", "0.500", "0.161", "0.050", "0.010"]
+    },
+    {
+      "id": "tb3-5c",
+      "problem": "tb3-5",
+      "label": "(c)",
+      "points": 4,
+      "topics": ["bayes"],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "Using Ch 18.1's \"more likely than not\" binary classifier on a positive test result, how would you classify the person, and why?",
+      "choices": [
+        "Disease, because sensitivity is 95%.",
+        "Healthy (No Disease), because `P(Disease | Positive) ≈ 0.161 < 0.50` due to the low 1% base rate.",
+        "Disease, because `0.95 > 0.05`.",
+        "Cannot classify without k-NN."
+      ]
+    }
+  ],
+  "answer_key": {
+    "tb3-1a-1": { "accepted": ["(arr - np.mean(arr)) / np.std(arr)"], "explanation": "Subtract the mean and divide by the standard deviation." },
+    "tb3-1a-2": { "accepted": ["np.mean(standard_units(t.column(x)) * standard_units(t.column(y)))"], "explanation": "Mean of the product of standard units." },
+    "tb3-1b": { "correct": 1, "explanation": "`z_msrp_hat = -0.53 * 1 = -0.53`. Predicted `msrp = 39000 + (-0.53) * 15000 = 39000 - 7950 = $31,050`." },
+    "tb3-1c": { "correct": 1, "explanation": "Correlation `r` is unitless and symmetric in `x` and `y`." },
+    "tb3-1d": { "correct": 0, "explanation": "`RMSE = sqrt(1 - r^2) * SD(y)`. Larger `|r|` gives a smaller RMSE (`0.6 * 10 = 6.0` vs `~9.17`)." },
+    "tb3-2a": { "accepted": ["np.mean((y - fitted) ** 2)", "np.mean((fitted - y) ** 2)"], "explanation": "Mean of the squared errors `(y - fitted) ** 2`." },
+    "tb3-2b": { "correct": 1, "explanation": "A curved residual pattern signals non-linearity, meaning a straight line is not a good model." },
+    "tb3-2c": { "correct": 2, "explanation": "Least-squares residuals always have mean 0 and correlation 0 with `x`." },
+    "tb3-3a": { "accepted": ["baby.sample()"], "explanation": "Bootstrap sample rows `(x, y)` together with `baby.sample()`." },
+    "tb3-3b": { "correct": 1, "explanation": "`0` is not in `[0.38, 0.56]`, so we reject `H0: true_slope = 0` at the 5% level." },
+    "tb3-3c": { "correct": 0, "explanation": "Each random sample yields a slightly different regression line, so bootstrapping captures estimation uncertainty in the true line's height at `x_0`." },
+    "tb3-4a": { "accepted": ["np.sqrt(np.sum((pt1 - pt2) ** 2))", "np.sqrt(sum((pt1 - pt2) ** 2))", "sum((pt1 - pt2) ** 2) ** 0.5"], "explanation": "Euclidean distance = square root of sum of squared coordinate differences." },
+    "tb3-4b": { "correct": 0, "explanation": "Evaluating on training rows rewards memorization (especially for small `k`), whereas a held-out test set measures generalization." },
+    "tb3-4c": { "correct": 1, "explanation": "Standardizing features prevents large-magnitude columns like `Glucose` from drowning out `Hemoglobin`." },
+    "tb3-5a": { "accepted": ["0.059"], "explanation": "`P(+) = 0.01 * 0.95 + 0.99 * 0.05 = 0.0095 + 0.0495 = 0.059`." },
+    "tb3-5b": { "correct": 2, "explanation": "`P(Disease | +) = 0.0095 / 0.059 ≈ 0.161`." },
+    "tb3-5c": { "correct": 1, "explanation": "Because the prior prevalence (`1%`) is low, false positives (`0.0495`) outnumber true positives (`0.0095`), making `Healthy` much more likely even after a positive test." }
+  }
+}

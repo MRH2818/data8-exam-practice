@@ -1,0 +1,313 @@
+{
+  "schema_version": 1,
+  "language": "python",
+  "exam": {
+    "id": "tb-ch9-14",
+    "label": "Textbook Ch 9–14: Sampling, Testing, Bootstrap & CLT",
+    "kind": "textbook",
+    "url": "https://inferentialthinking.com/chapters/09/randomness",
+    "complete": true
+  },
+  "problems": {
+    "tb2-1": {
+      "exam": "tb-ch9-14",
+      "number": "1",
+      "title": "Monty Hall & United Flight Delays (Ch 9–10)",
+      "points": 12,
+      "intro": "Based on *Computational and Inferential Thinking* Chapters 9 & 10 (`9.4 Monty Hall`, `10.1–10.4 Sampling & Empirical Distributions`).",
+      "code": "from datascience import *\nimport numpy as np\n\nunited = Table.read_table('united_summer2015.csv')\n\ndef sample_median(size):\n    return percentile(50, united.⟦a⟧(size).column('Delay'))\n\nmedians = make_array()\nfor i in np.arange(500):\n    medians = ⟦b⟧\n\nprint('Mean of simulated sample medians:', round(np.mean(medians), 2))"
+    },
+    "tb2-2": {
+      "exam": "tb-ch9-14",
+      "number": "2",
+      "title": "Alameda County Jury Panels & Mendel's Peas (Ch 11)",
+      "points": 16,
+      "intro": "Based on *Computational and Inferential Thinking* Chapter 11 (`11.1 Assessing a Model`, `11.2 Multiple Categories`, `11.3–11.4 Decisions & Error Probabilities`). In Ch 11.2, 1,453 panelists in Alameda County were compared against the eligible juror distribution (`Eligible`) using Total Variation Distance (TVD).",
+      "code": "from datascience import *\nimport numpy as np\n\njury = Table().with_columns(\n    'Ethnicity', make_array('Asian/PI', 'Black/AA', 'Caucasian', 'Hispanic', 'Other'),\n    'Eligible', make_array(0.15, 0.18, 0.54, 0.12, 0.01),\n    'Panels', make_array(0.26, 0.08, 0.54, 0.08, 0.04)\n)\n\ndef tvd(dist1, dist2):\n    return ⟦a⟧\n\neligible = jury.column('Eligible')\nobserved_tvd = tvd(jury.column('Panels'), eligible)\ntvds = make_array()\nfor i in np.arange(2000):\n    sim_dist = ⟦b⟧\n    tvds = np.append(tvds, tvd(sim_dist, eligible))\n\np_val = np.count_nonzero(tvds >= observed_tvd) / len(tvds)\nprint('Observed TVD:', round(observed_tvd, 3), 'p-value:', p_val)"
+    },
+    "tb2-3": {
+      "exam": "tb-ch9-14",
+      "number": "3",
+      "title": "Maternal Smoking & Birth Weight A/B Test (Ch 12)",
+      "points": 16,
+      "intro": "Based on *Computational and Inferential Thinking* Chapter 12 (`12.1 A/B Testing`, `12.2 Causality`, `12.3 Deflategate`). In `baby`, we compare `Birth Weight` between mothers with `Maternal Smoker == True` vs `False` using a permutation test.",
+      "code": "from datascience import *\nimport numpy as np\n\nbaby = Table.read_table('baby.csv')\n\ndef difference_of_means(table, label, group_label):\n    reduced = table.select(label, group_label)\n    means_table = reduced.group(group_label, np.average)\n    means = means_table.column(1)\n    return means.item(1) - means.item(0)\n\ndef one_simulated_difference(table, label, group_label):\n    shuffled_labels = table.sample(with_replacement=⟦a⟧).column(group_label)\n    shuffled_table = table.select(label).with_column('Shuffled Label', shuffled_labels)\n    return difference_of_means(shuffled_table, label, 'Shuffled Label')\n\nprint('One simulated diff:', round(one_simulated_difference(baby, 'Birth Weight', 'Maternal Smoker'), 2))"
+    },
+    "tb2-4": {
+      "exam": "tb-ch9-14",
+      "number": "4",
+      "title": "SF Compensation Percentiles & The Bootstrap (Ch 13)",
+      "points": 16,
+      "intro": "Based on *Computational and Inferential Thinking* Chapter 13 (`13.1 Percentiles`, `13.2 The Bootstrap`, `13.3–13.4 Confidence Intervals`).",
+      "code": "from datascience import *\nimport numpy as np\n\nsf2019 = Table.read_table('san_francisco_2019.csv')\n\n# Ch 13.1 Data 8 percentile definition\narr = make_array(1, 7, 3, 9, 5)\nprint('percentile(40, arr):', percentile(40, arr))\n\n# Ch 13.2 Bootstrap median CI\nbstrap_medians = make_array()\nfor i in np.arange(500):\n    resample = sf2019.⟦b⟧\n    bstrap_medians = np.append(bstrap_medians, percentile(50, resample.column('Total Compensation')))\n\nleft = percentile(⟦c1⟧, bstrap_medians)\nright = percentile(⟦c2⟧, bstrap_medians)\nprint('95% Bootstrap CI:', left, right)"
+    },
+    "tb2-5": {
+      "exam": "tb-ch9-14",
+      "number": "5",
+      "title": "Normal Curve, CLT & Choosing a Sample Size (Ch 14)",
+      "points": 16,
+      "intro": "Based on *Computational and Inferential Thinking* Chapter 14 (`14.1–14.6 Why the Mean Matters`). Remember: `SD(sample mean) = pop_SD / sqrt(n)`, and a 95% CI width is approximately `4 * pop_SD / sqrt(n)`."
+    }
+  },
+  "questions": [
+    {
+      "id": "tb2-1a",
+      "problem": "tb2-1",
+      "label": "(a)",
+      "points": 4,
+      "topics": ["sampling"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "a",
+      "prompt": "Fill in `[a]` to draw a random sample of `size` rows from `united`."
+    },
+    {
+      "id": "tb2-1b",
+      "problem": "tb2-1",
+      "label": "(b)",
+      "points": 4,
+      "topics": ["iteration-chance", "sampling"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "b",
+      "prompt": "Fill in `[b]` to append `sample_median(400)` to `medians`."
+    },
+    {
+      "id": "tb2-1c",
+      "problem": "tb2-1",
+      "label": "(c)",
+      "points": 4,
+      "topics": ["sampling"],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "In Ch 10.2 (`Sampling from a Population`), what happens when a large convenience sample (e.g., 50,000 volunteers) is compared to a smaller simple random sample of 1,000?",
+      "choices": [
+        "The 50,000 convenience sample is always unbiased because n is huge.",
+        "Large sample size cannot fix selection bias; a 1,000-person probability sample is far more representative.",
+        "Both samples give identical distributions by the Law of Averages.",
+        "Convenience samples only work with `with_replacement=False`."
+      ]
+    },
+    {
+      "id": "tb2-2a",
+      "problem": "tb2-2",
+      "label": "(a)",
+      "points": 4,
+      "topics": ["hypothesis-ab"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "a",
+      "prompt": "Fill in `[a]` to compute the Total Variation Distance between `dist1` and `dist2`."
+    },
+    {
+      "id": "tb2-2b",
+      "problem": "tb2-2",
+      "label": "(b)",
+      "points": 4,
+      "topics": ["hypothesis-ab"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "b",
+      "prompt": "Fill in `[b]` to simulate one random jury panel of `1453` people under the `eligible` distribution."
+    },
+    {
+      "id": "tb2-2c",
+      "problem": "tb2-2",
+      "label": "(c)",
+      "points": 4,
+      "topics": ["hypothesis-ab"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "prompt": "Compute the exact observed TVD between `Eligible` (`[0.15, 0.18, 0.54, 0.12, 0.01]`) and `Panels` (`[0.26, 0.08, 0.54, 0.08, 0.04]`) as a decimal."
+    },
+    {
+      "id": "tb2-2d",
+      "problem": "tb2-2",
+      "label": "(d)",
+      "points": 4,
+      "topics": ["hypothesis-ab"],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "In Ch 11.4 (`Error Probabilities`), if you lower the p-value cutoff from `5%` to `1%`, what happens to the chance of a false rejection (Type I error) when the null is true?",
+      "choices": ["It increases from 1% to 5%.", "It decreases from 5% to 1%.", "It stays 5%.", "It becomes 0%."]
+    },
+    {
+      "id": "tb2-3a",
+      "problem": "tb2-3",
+      "label": "(a)",
+      "points": 4,
+      "topics": ["hypothesis-ab"],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "mono": true,
+      "blank": "a",
+      "prompt": "In an A/B permutation test (`one_simulated_difference`), should `with_replacement` be `True` or `False`?",
+      "choices": ["True", "False"]
+    },
+    {
+      "id": "tb2-3b",
+      "problem": "tb2-3",
+      "label": "(b)",
+      "points": 4,
+      "topics": ["causality", "hypothesis-ab"],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "In Ch 12.1–12.2, the permutation test yields `p = 0.0` (babies of smoking mothers weigh significantly less). Can we conclude from this observational dataset alone that smoking **causes** lower birth weight?",
+      "choices": [
+        "Yes, because p = 0 proves causality.",
+        "No; the permutation test shows an association not due to chance, but confounding factors could exist because mothers were not randomly assigned to smoke.",
+        "Yes, because we sampled without replacement.",
+        "No, because 1,174 mothers is too small for CLT."
+      ]
+    },
+    {
+      "id": "tb2-3c",
+      "problem": "tb2-3",
+      "label": "(c)",
+      "points": 4,
+      "topics": ["hypothesis-ab"],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "In Ch 12.3 (`Deflategate`), why were the 11 Patriots balls and 4 Colts balls pooled and shuffled without replacement?",
+      "choices": [
+        "To construct a 95% bootstrap confidence interval for Patriots ball pressure",
+        "To simulate the null hypothesis that Patriots and Colts footballs had the same pressure-drop distribution",
+        "To increase the sample size from 15 to 10,000",
+        "To compute the standard deviation of the normal curve"
+      ]
+    },
+    {
+      "id": "tb2-4a",
+      "problem": "tb2-4",
+      "label": "(a)",
+      "points": 4,
+      "topics": ["bootstrap-ci"],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "prompt": "Using Data 8's `percentile(p, arr)` definition (Ch 13.1), what does `percentile(40, make_array(1, 7, 3, 9, 5))` return?"
+    },
+    {
+      "id": "tb2-4b",
+      "problem": "tb2-4",
+      "label": "(b)",
+      "points": 4,
+      "topics": ["bootstrap-ci"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "b",
+      "prompt": "Fill in `[b]` to generate one bootstrap resample of `sf2019`."
+    },
+    {
+      "id": "tb2-4c-1",
+      "problem": "tb2-4",
+      "label": "(c) i.",
+      "points": 2,
+      "topics": ["bootstrap-ci"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "c1",
+      "prompt": "Fill in `[c1]` for the lower percentile of a **95%** confidence interval."
+    },
+    {
+      "id": "tb2-4c-2",
+      "problem": "tb2-4",
+      "label": "(c) ii.",
+      "points": 2,
+      "topics": ["bootstrap-ci"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "c2",
+      "prompt": "Fill in `[c2]` for the upper percentile of a **95%** confidence interval."
+    },
+    {
+      "id": "tb2-4d",
+      "problem": "tb2-4",
+      "label": "(d)",
+      "points": 4,
+      "topics": ["bootstrap-ci"],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "In Ch 13.3 (`Confidence Intervals`), for which parameter does the bootstrap **NOT** work well?",
+      "choices": [
+        "Population median",
+        "Population mean",
+        "Population proportion",
+        "Population maximum or minimum (extreme values)"
+      ]
+    },
+    {
+      "id": "tb2-5a",
+      "problem": "tb2-5",
+      "label": "(a)",
+      "points": 4,
+      "topics": ["normal-clt"],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "In Ch 14.3, roughly what percentage of values in a Normal distribution fall between `-1` SD and `+1` SD of the mean?",
+      "choices": ["50%", "68%", "75%", "95%", "99.7%"]
+    },
+    {
+      "id": "tb2-5b",
+      "problem": "tb2-5",
+      "label": "(b)",
+      "points": 4,
+      "topics": ["normal-clt"],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "In Ch 14.4–14.5 (`Central Limit Theorem`), if sample size `n` increases from `100` to `400`, what happens to the SD of the sample mean?",
+      "choices": [
+        "It stays the same.",
+        "It doubles.",
+        "It is cut in half (divided by sqrt(4) = 2).",
+        "It is divided by 4."
+      ]
+    },
+    {
+      "id": "tb2-5c",
+      "problem": "tb2-5",
+      "label": "(c)",
+      "points": 4,
+      "topics": ["normal-clt"],
+      "difficulty": "hard",
+      "type": "short_answer",
+      "prompt": "In Ch 14.6 (`Choosing a Sample Size`), what is the minimum sample size `n` needed so a 95% confidence interval for a population proportion has total width at most `0.02` (`±0.01`)? (Use worst-case `SD = 0.5`; write integer only)."
+    },
+    {
+      "id": "tb2-5d",
+      "problem": "tb2-5",
+      "label": "(d)",
+      "points": 4,
+      "topics": ["normal-clt"],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "In Ch 14.1, which of the following statements about the mean and median is always true?",
+      "choices": [
+        "The mean is always equal to the median.",
+        "The mean is the 'balance point' of the histogram, and for a right-skewed distribution the mean is typically greater than the median.",
+        "Half of all values are always less than the mean.",
+        "Adding a huge outlier moves the median more than the mean."
+      ]
+    }
+  ],
+  "answer_key": {
+    "tb2-1a": { "accepted": ["sample"], "explanation": "`united.sample(size)` draws a random sample of `size` rows (with replacement by default)." },
+    "tb2-1b": { "accepted": ["np.append(medians, sample_median(400))"], "explanation": "Reassign `medians = np.append(medians, ...)` because `np.append` returns a new array." },
+    "tb2-1c": { "correct": 1, "explanation": "As Ch 10.2 emphasizes, sample size cannot fix bias in a convenience sample." },
+    "tb2-2a": { "accepted": ["sum(np.abs(dist1 - dist2)) / 2", "sum(abs(dist1 - dist2)) / 2", "0.5 * sum(abs(dist1 - dist2))"], "explanation": "TVD equals half the sum of absolute differences across all categories." },
+    "tb2-2b": { "accepted": ["sample_proportions(1453, eligible)"], "explanation": "Use `sample_proportions(1453, eligible)` to simulate 1,453 random draws." },
+    "tb2-2c": { "accepted": ["0.14"], "explanation": "Absolute diffs: `|0.26-0.15| + |0.08-0.18| + |0.54-0.54| + |0.08-0.12| + |0.04-0.01| = 0.11 + 0.10 + 0 + 0.04 + 0.03 = 0.28`. Half = `0.14`." },
+    "tb2-2d": { "correct": 1, "explanation": "The p-value cutoff IS the Type I error probability (false rejection rate when H0 is true)." },
+    "tb2-3a": { "correct": 1, "explanation": "Permutation tests shuffle the existing group labels **without replacement** (`False`)." },
+    "tb2-3b": { "correct": 1, "explanation": "Mothers were not randomly assigned to smoke, so observational confounding remains possible." },
+    "tb2-3c": { "correct": 1, "explanation": "Under the null hypothesis, the pressure drops of all 15 footballs came from the same underlying distribution." },
+    "tb2-4a": { "accepted": ["3"], "explanation": "Sorted array: `[1, 3, 5, 7, 9]` (length 5). Index = `ceil(0.40 * 5) - 1 = 2 - 1 = 1` (0-indexed), which is `3`." },
+    "tb2-4b": { "accepted": ["sample()"], "explanation": "`sf2019.sample()` resamples the same number of rows with replacement." },
+    "tb2-4c-1": { "accepted": ["2.5"], "explanation": "A 95% CI cuts off 2.5% from each tail." },
+    "tb2-4c-2": { "accepted": ["97.5"], "explanation": "`100 - 2.5 = 97.5`." },
+    "tb2-4d": { "correct": 3, "explanation": "The bootstrap performs poorly on extreme statistics like min/max, very small samples, or non-representative samples." },
+    "tb2-5a": { "correct": 1, "explanation": "By the 68-95-99.7 rule, about 68% of Normal data lies within ±1 SD." },
+    "tb2-5b": { "correct": 2, "explanation": "`SD(mean) = pop_SD / sqrt(n)`. Quadrupling `n` divides SD by `sqrt(4) = 2`." },
+    "tb2-5c": { "accepted": ["10000"], "explanation": "`4 * 0.5 / sqrt(n) <= 0.02` => `2 / 0.02 = 100 <= sqrt(n)` => `n = 10000`." },
+    "tb2-5d": { "correct": 1, "explanation": "The mean is the center of gravity (balance point), so a long right tail pulls the mean above the median." }
+  }
+}

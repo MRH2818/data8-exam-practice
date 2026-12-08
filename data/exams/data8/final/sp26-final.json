@@ -1,0 +1,527 @@
+{
+  "schema_version": 1,
+  "language": "python",
+  "exam": {
+    "id": "sp26-final",
+    "label": "Spring 2026 Final",
+    "kind": "final",
+    "url": "https://data8.org/su26/assets/exams/Sp26_Final.pdf",
+    "complete": true
+  },
+  "problems": {
+    "sp26f-1": {
+      "exam": "sp26-final",
+      "number": "1",
+      "title": "Blind Box Bonanza",
+      "points": 18,
+      "intro": "Dagny and Tiffany open animal blind boxes from a set of 10 boxes: `3` pandas, `2` elephants, `2` owls, `2` raccoons, and `1` otter (drawn without replacement).\n\nFor parts (e)–(g), there is a `1/100` chance an otter is golden and a `1/50` chance any other animal is golden."
+    },
+    "sp26f-2": {
+      "exam": "sp26-final",
+      "number": "2",
+      "title": "Top Dog",
+      "points": 25,
+      "intro": "Marissa randomly samples 200 Berkeley students: `115` prefer Top Dog and `85` prefer Artichoke Pizza. Help her bootstrap a confidence interval for the proportion of Berkeley students preferring Top Dog.",
+      "code": "from datascience import *\nimport numpy as np\n\ndef one_bootstrapped_prop():\n    props = make_array(⟦a1⟧, ⟦a2⟧)\n    return sample_proportions(⟦a3⟧, props).item(0)\n\ndef ci(level):\n    props = make_array()\n    for i in np.arange(1000):\n        props = ⟦b1⟧\n    p = ⟦b2⟧\n    low = percentile(p, props)\n    high = percentile(100 - p, props)\n    return make_array(low, high)\n\nprint('95% CI:', np.round(ci(95), 4))"
+    },
+    "sp26f-3": {
+      "exam": "sp26-final",
+      "number": "3",
+      "title": "Banana Slugs",
+      "points": 14,
+      "intro": "Mariel records `100` banana slugs in `slugs_table` (`Age`, `Length`, `Width`, `Building`, `Species`): `80` California slugs and `20` Pacific slugs.\n\nCalifornia Age histogram (width 1 yr): `[1,2): 10%`, `[2,3): 15%`, `[3,4): 15%`, `[4,5): 15%`, `[5,6): 20%`, `[6,7): 15%`, `[7,8]: 10%`.\nPacific Age histogram (width 1 yr): `[1,2): 30%`, `[2,3): 5%`, `[3,4): 5%`, `[4,5): 20%`, `[5,6): 20%`, `[6,7): 5%`, `[7,8]: 15%`.",
+      "code": "from datascience import *\nimport numpy as np\n\nslugs_table = Table().with_columns(\n    'Age', make_array(5, 4, 6, 5, 4),\n    'Length', make_array(21.9, 22.1, 13.1, 20.5, 18.0),\n    'Width', make_array(4.0, 3.8, 2.5, 3.5, 3.1),\n    'Building', make_array('Stevenson', 'Oakes', 'Porter', 'Stevenson', 'Oakes'),\n    'Species', make_array('California', 'California', 'California', 'Pacific', 'Pacific')\n)\n\n# Part (d): one row per unique Age, one column per unique Building, average Length\nage_bldg = slugs_table.⟦d⟧\nprint(age_bldg)"
+    },
+    "sp26f-4": {
+      "exam": "sp26-final",
+      "number": "4",
+      "title": "Climb of Best Fit",
+      "points": 21,
+      "intro": "Table `climbs` contains `55` climbing routes with `Holds` (int), `Type` (`'Overhang'` or `'Slab'`), and `Attempts` (int). In the scatter & residual plots predicting `Attempts` from `Holds`, there is a positive linear trend (`Attempts` rises from ~17 to ~70 as `Holds` goes from 1 to 30), and the residual plot shows fan-shaped heteroscedastic spread centered around 0 (`Overhang` sits systematically above `Slab`).",
+      "code": "from datascience import *\nimport numpy as np\n\nclimbs = Table().with_columns(\n    'Holds', make_array(5, 10, 15, 20, 25, 30),\n    'Type', make_array('Slab', 'Slab', 'Overhang', 'Overhang', 'Slab', 'Overhang'),\n    'Attempts', make_array(22, 30, 48, 60, 45, 78)\n)\n\ndef su(arr):\n    return (arr - np.mean(arr)) / np.std(arr)\n\nh = climbs.column('Holds')\na = climbs.column('Attempts')\n\nr = ⟦a1⟧\nslope = r * ⟦a2⟧\nintercept = ⟦a3⟧\nprint('r:', round(r, 3), 'slope:', round(slope, 3), 'intercept:', round(intercept, 3))"
+    },
+    "sp26f-5": {
+      "exam": "sp26-final",
+      "number": "5",
+      "title": "A Table of Two Cities",
+      "points": 30,
+      "intro": "Table `patrons` records restaurant patrons' `Food` (float), `Drinks` (float), `Time` (int), and `City` (`'Berkeley'` or `'Oakland'`). `table_cost` maps `Stay` (`'Quick'`, `'Normal'`, `'Long'`) to serving `Cost` (`5`, `8`, `10`).",
+      "code": "from datascience import *\nimport numpy as np\n\npatrons = Table().with_columns(\n    'Food', make_array(46.99, 44.45, 47.59, 36.50),\n    'Drinks', make_array(14.56, 15.44, 12.68, 21.00),\n    'Time', make_array(66, 53, 71, 58),\n    'City', make_array('Oakland', 'Oakland', 'Oakland', 'Berkeley')\n)\n\ndef length(minutes):\n    if minutes <= 60:\n        return 'Quick'\n    elif minutes <= 75:\n        return 'Normal'\n    else:\n        return 'Long'\n\npatrons = patrons.with_column('Length', ⟦c⟧)\ntable_cost = Table().with_columns('Stay', make_array('Quick', 'Normal', 'Long'), 'Cost', make_array(5, 8, 10))\n\nprofit = 0.5 * (⟦e⟧) - ⟦f⟧\ncity_profits = patrons.select('City').with_column('Profit', profit).⟦g⟧\nprint(city_profits)"
+    },
+    "sp26f-6": {
+      "exam": "sp26-final",
+      "number": "6",
+      "title": "Climate & Movies Projects",
+      "points": 10,
+      "intro": "Conceptual hypothesis testing (multiple testing) and Table helper implementation (`most_common`).",
+      "code": "from datascience import *\n\ndef most_common(label, table):\n    return ⟦m⟧\n\nmovies = Table().with_column('Genre', make_array('Comedy', 'Drama', 'Drama', 'Action'))\nprint('Most common:', most_common('Genre', movies))"
+    }
+  },
+  "questions": [
+    {
+      "id": "sp26f-1a",
+      "problem": "sp26f-1",
+      "label": "(a)",
+      "points": 2,
+      "topics": ["iteration-chance"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "prompt": "In 10 blind boxes (`3` pandas, `2` elephants, `2` owls, `2` raccoons, `1` otter), what is the chance the first box is either a panda or a raccoon? (Leave as fraction/expression, e.g. `5/10` or `3/10 + 2/10`)."
+    },
+    {
+      "id": "sp26f-1b",
+      "problem": "sp26f-1",
+      "label": "(b)",
+      "points": 2,
+      "topics": ["iteration-chance"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "prompt": "What is the chance that the first box is a panda and the second box is a raccoon (without replacement)?"
+    },
+    {
+      "id": "sp26f-1c",
+      "problem": "sp26f-1",
+      "label": "(c)",
+      "points": 2,
+      "topics": ["iteration-chance"],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "If they open 3 out of the 10 blind boxes without replacement, what is the probability **at least one** is an owl?",
+      "choices": [
+        "(2/10)^3",
+        "1 - (2/10)^3",
+        "(8/10)^3",
+        "1 - (8/10)^3",
+        "8/10 * 7/9 * 6/8",
+        "1 - (8/10 * 7/9 * 6/8)"
+      ]
+    },
+    {
+      "id": "sp26f-1e-1",
+      "problem": "sp26f-1",
+      "label": "(e) i.",
+      "points": 1,
+      "topics": ["bayes"],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "In the golden-otter Bayes tree, what is the **prior**?",
+      "choices": [
+        "The probability that the animal is an otter before knowing whether it is golden or not",
+        "The probability that the animal is golden before knowing whether it is an otter or not",
+        "The probability that the animal is an otter given whether it is golden or not",
+        "The probability that the animal is golden given whether it is an otter or not"
+      ]
+    },
+    {
+      "id": "sp26f-1e-2",
+      "problem": "sp26f-1",
+      "label": "(e) ii.",
+      "points": 1,
+      "topics": ["bayes"],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "What is the **posterior**?",
+      "choices": [
+        "The probability that the animal is an otter before knowing whether it is golden or not",
+        "The probability that the animal is golden before knowing whether it is an otter or not",
+        "The probability that the animal is an otter given whether it is golden or not",
+        "The probability that the animal is golden given whether it is an otter or not"
+      ]
+    },
+    {
+      "id": "sp26f-1f",
+      "problem": "sp26f-1",
+      "label": "(f)",
+      "points": 4,
+      "topics": ["bayes"],
+      "difficulty": "hard",
+      "type": "short_answer",
+      "prompt": "Given that the opened figure is **golden** (`P(golden | otter) = 1/100`, `P(golden | not otter) = 1/50`, `P(otter) = 1/10`), what is `P(otter | golden)` as a simplified fraction `a/b`?"
+    },
+    {
+      "id": "sp26f-1g",
+      "problem": "sp26f-1",
+      "label": "(g)",
+      "points": 2,
+      "topics": ["bayes"],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "If the chance an otter is golden increased from `1/100` to `1/50`, how would `P(otter | golden)` change?",
+      "choices": ["Increase", "Decrease", "Stay the same", "Impossible to tell"]
+    },
+    {
+      "id": "sp26f-2a-1",
+      "problem": "sp26f-2",
+      "label": "(a) i.",
+      "points": 1,
+      "topics": ["bootstrap-ci"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "a1",
+      "prompt": "Fill in `[a1]` for the sample proportion preferring Top Dog."
+    },
+    {
+      "id": "sp26f-2a-2",
+      "problem": "sp26f-2",
+      "label": "(a) ii.",
+      "points": 1,
+      "topics": ["bootstrap-ci"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "a2",
+      "prompt": "Fill in `[a2]` for the sample proportion preferring Artichoke Pizza."
+    },
+    {
+      "id": "sp26f-2a-3",
+      "problem": "sp26f-2",
+      "label": "(a) iii.",
+      "points": 1,
+      "topics": ["bootstrap-ci"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "a3",
+      "prompt": "Fill in `[a3]` with the bootstrap resample size."
+    },
+    {
+      "id": "sp26f-2b-1",
+      "problem": "sp26f-2",
+      "label": "(b) i.",
+      "points": 2,
+      "topics": ["bootstrap-ci"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "b1",
+      "prompt": "Fill in `[b1]` to append one bootstrapped proportion to `props`."
+    },
+    {
+      "id": "sp26f-2b-2",
+      "problem": "sp26f-2",
+      "label": "(b) ii.",
+      "points": 2,
+      "topics": ["bootstrap-ci"],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "blank": "b2",
+      "prompt": "Fill in `[b2]` for the lower tail percentile `p` in terms of `level`."
+    },
+    {
+      "id": "sp26f-2e",
+      "problem": "sp26f-2",
+      "label": "(e)",
+      "points": 3,
+      "topics": ["bootstrap-ci"],
+      "difficulty": "medium",
+      "type": "multi_select",
+      "prompt": "If `ci(95)` returns `array([0.525, 0.62])`, select all valid conclusions completing \"The data are consistent with the hypothesis that the true proportion is ...\"",
+      "choices": [
+        "Equal to 1/2 when using a p-value cut-off of 1%",
+        "Equal to 1/2 when using a p-value cut-off of 5%",
+        "Not equal to 1/2 when using a p-value cut-off of 5%",
+        "Not equal to 1/2 when using a p-value cut-off of 10%"
+      ]
+    },
+    {
+      "id": "sp26f-2g",
+      "problem": "sp26f-2",
+      "label": "(g)",
+      "points": 2,
+      "topics": ["bootstrap-ci"],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "Complete: \"For about 95% of ___, a 95% confidence interval created using the bootstrap will contain the population parameter.\"",
+      "choices": [
+        "individuals in the population",
+        "individuals in the original sample",
+        "random bootstrap samples from the original sample",
+        "random samples from the population"
+      ]
+    },
+    {
+      "id": "sp26f-2h",
+      "problem": "sp26f-2",
+      "label": "(h)",
+      "points": 4,
+      "topics": ["normal-clt"],
+      "difficulty": "hard",
+      "type": "short_answer",
+      "prompt": "Marissa wants a 99.7% CI for a proportion with total width no wider than `0.1`. What is the minimum sample size `n` needed (write just the integer)?"
+    },
+    {
+      "id": "sp26f-3a",
+      "problem": "sp26f-3",
+      "label": "(a)",
+      "points": 2,
+      "topics": ["viz"],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "What percentage of **Pacific** slugs are either 2 or 3 years old (`[2, 4)`)?",
+      "choices": ["5%", "10%", "15%", "20%", "30%", "Cannot tell"]
+    },
+    {
+      "id": "sp26f-3b",
+      "problem": "sp26f-3",
+      "label": "(b)",
+      "points": 3,
+      "topics": ["viz"],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "prompt": "How many slugs in total (`80` California + `20` Pacific) are less than 2 years old?"
+    },
+    {
+      "id": "sp26f-3c",
+      "problem": "sp26f-3",
+      "label": "(c)",
+      "points": 3,
+      "topics": ["viz"],
+      "difficulty": "hard",
+      "type": "short_answer",
+      "prompt": "If we drew a histogram of all 100 slugs, what would be the height (percent per year) of a bar from age 2 to 4?"
+    },
+    {
+      "id": "sp26f-3d",
+      "problem": "sp26f-3",
+      "label": "(d)",
+      "points": 4,
+      "topics": ["functions-groups"],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "blank": "d",
+      "prompt": "Fill in `[d]` to create a table with one row per unique `Age`, one column per unique `Building`, and values = mean `Length`."
+    },
+    {
+      "id": "sp26f-3e",
+      "problem": "sp26f-3",
+      "label": "(e)",
+      "points": 2,
+      "topics": ["regression"],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "Slug length has mean `15` and SD `5`. Width and length are linearly associated with `r = 0.8`. What is the average length of slugs with width **1 SD below** the mean width?",
+      "choices": ["10", "11", "14", "15", "19"]
+    },
+    {
+      "id": "sp26f-4a-1",
+      "problem": "sp26f-4",
+      "label": "(a) i.",
+      "points": 1,
+      "topics": ["regression"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "a1",
+      "prompt": "Fill in `[a1]` to compute correlation `r` using `su`, `h`, `a`, and `np.mean`."
+    },
+    {
+      "id": "sp26f-4a-2",
+      "problem": "sp26f-4",
+      "label": "(a) ii.",
+      "points": 1,
+      "topics": ["regression"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "a2",
+      "prompt": "Fill in `[a2]` to complete `slope = r * ⟦a2⟧`."
+    },
+    {
+      "id": "sp26f-4a-3",
+      "problem": "sp26f-4",
+      "label": "(a) iii.",
+      "points": 1,
+      "topics": ["regression"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "a3",
+      "prompt": "Fill in `[a3]` to compute `intercept` using `np.mean`, `slope`, `h`, and `a`."
+    },
+    {
+      "id": "sp26f-4d",
+      "problem": "sp26f-4",
+      "label": "(d)",
+      "points": 4,
+      "topics": ["residuals-inference"],
+      "difficulty": "medium",
+      "type": "multi_select",
+      "prompt": "Which of the following must be true of any least-squares residual plot? Select all that apply.",
+      "choices": [
+        "The sum of residuals is zero.",
+        "The sum of squared residuals is zero.",
+        "The sum of residuals is minimized.",
+        "The sum of squared residuals is minimized.",
+        "None of these"
+      ]
+    },
+    {
+      "id": "sp26f-4f",
+      "problem": "sp26f-4",
+      "label": "(f)",
+      "points": 4,
+      "topics": ["regression"],
+      "difficulty": "medium",
+      "type": "multi_select",
+      "prompt": "To predict `Holds` from `Attempts` instead of `Attempts` from `Holds`, which statements are true? Select all that apply.",
+      "choices": [
+        "The same correlation coefficient will be used.",
+        "The same regression line slope will be used.",
+        "The same regression line intercept will be used.",
+        "The same fitted values will result."
+      ]
+    },
+    {
+      "id": "sp26f-4g",
+      "problem": "sp26f-4",
+      "label": "(g)",
+      "points": 2,
+      "topics": ["classification"],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "What method from Data 8 could predict route `Type` (`'Overhang'` or `'Slab'`) from `Holds` and `Attempts`?",
+      "choices": ["k-NN Classification", "Linear Regression", "Regression Inference", "Least Squares"]
+    },
+    {
+      "id": "sp26f-5b",
+      "problem": "sp26f-5",
+      "label": "(b)",
+      "points": 2,
+      "topics": ["normal-clt"],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "Average food cost at a rival restaurant is $30 with SD $10. What is the largest possible fraction of orders above $50 or below $10?",
+      "choices": ["0", "1/2", "1/3", "1/4", "1/8", "1/9", "1/16"]
+    },
+    {
+      "id": "sp26f-5c",
+      "problem": "sp26f-5",
+      "label": "(c)",
+      "points": 3,
+      "topics": ["functions-groups"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "c",
+      "prompt": "Fill in `[c]` to apply `length` to each patron's `'Time'`."
+    },
+    {
+      "id": "sp26f-5e",
+      "problem": "sp26f-5",
+      "label": "(e)",
+      "points": 2,
+      "topics": ["tables"],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "mono": true,
+      "blank": "e",
+      "prompt": "Fill in `[e]` for the total price of `Food` and `Drinks` per patron.",
+      "choices": [
+        "patrons.select('Food', 'Drinks')",
+        "patrons.select('Food') + patrons.select('Drinks')",
+        "patrons.column('Food', 'Drinks')",
+        "patrons.column('Food') + patrons.column('Drinks')"
+      ]
+    },
+    {
+      "id": "sp26f-5f",
+      "problem": "sp26f-5",
+      "label": "(f)",
+      "points": 4,
+      "topics": ["functions-groups"],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "blank": "f",
+      "prompt": "Fill in `[f]` (without `apply`) for the array of serving costs matched by `'Length'` against `table_cost`'s `'Stay'`."
+    },
+    {
+      "id": "sp26f-5g",
+      "problem": "sp26f-5",
+      "label": "(g)",
+      "points": 2,
+      "topics": ["functions-groups", "viz"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "g",
+      "prompt": "Fill in `[g]` to compute average profit by `'City'` and plot a horizontal bar chart."
+    },
+    {
+      "id": "sp26f-5j",
+      "problem": "sp26f-5",
+      "label": "(j)",
+      "points": 2,
+      "topics": ["classification"],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "How should the owner evaluate mistakes made by her k-NN classifier after splitting into training and test sets?",
+      "choices": [
+        "Find k neighbors in the training set for each training example and look at misclassified examples.",
+        "Find k neighbors in the training set for each test example and look at misclassified examples.",
+        "Find k neighbors in the test set for each test example and look at misclassified examples."
+      ]
+    },
+    {
+      "id": "sp26f-6b-1",
+      "problem": "sp26f-6",
+      "label": "(b) i.",
+      "points": 1,
+      "topics": ["hypothesis-ab"],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "When conducting a separate hypothesis test for each of the 12 months at a 90% confidence level (10% p-value cutoff), we expect to ___ for about ___ of months even when ___.",
+      "choices": ["reject the null", "not reject the null", "accept the null", "sample under the null"]
+    },
+    {
+      "id": "sp26f-6b-2",
+      "problem": "sp26f-6",
+      "label": "(b) ii.",
+      "points": 1,
+      "topics": ["hypothesis-ab"],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "For what fraction/percentage of months should we expect false rejections when the null is true (at 90% confidence level)?",
+      "choices": ["10%", "3 of 12", "90%", "9 of 12"]
+    },
+    {
+      "id": "sp26f-6m",
+      "problem": "sp26f-6",
+      "label": "(c)",
+      "points": 4,
+      "topics": ["functions-groups"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "m",
+      "prompt": "Fill in `[m]` so `most_common(label, table)` returns the most common value in column `label`."
+    }
+  ],
+  "answer_key": {
+    "sp26f-1a": { "accepted": ["3/10 + 2/10", "5/10", "1/2", "0.5"], "explanation": "Panda and raccoon are mutually exclusive, so `P = 3/10 + 2/10 = 5/10 = 1/2`." },
+    "sp26f-1b": { "accepted": ["3/10 * 2/9", "6/90", "1/15"], "explanation": "Without replacement: `3/10` for panda first, then `2/9` for raccoon second." },
+    "sp26f-1c": { "correct": 5, "explanation": "Complement rule without replacement: `1 - P(no owls in 3 boxes) = 1 - (8/10 * 7/9 * 6/8)`." },
+    "sp26f-1e-1": { "correct": 0, "explanation": "The prior is `P(otter)` before seeing whether it is golden." },
+    "sp26f-1e-2": { "correct": 2, "explanation": "The posterior is `P(otter | golden)` after observing that it is golden." },
+    "sp26f-1f": { "accepted": ["1/19"], "explanation": "`P(otter | golden) = (1/100 * 1/10) / (1/100 * 1/10 + 1/50 * 9/10) = (1/1000) / (19/1000) = 1/19`." },
+    "sp26f-1g": { "correct": 0, "explanation": "Increasing the likelihood `P(golden | otter)` raises the posterior `P(otter | golden)`." },
+    "sp26f-2a-1": { "accepted": ["115/200", "0.575"], "explanation": "115 out of 200 students in the sample prefer Top Dog." },
+    "sp26f-2a-2": { "accepted": ["85/200", "0.425"], "explanation": "85 out of 200 students prefer Artichoke Pizza." },
+    "sp26f-2a-3": { "accepted": ["200"], "explanation": "Each bootstrap sample has the same size `200` as the original sample." },
+    "sp26f-2b-1": { "accepted": ["np.append(props, one_bootstrapped_prop())"], "explanation": "Append the result of `one_bootstrapped_prop()` to `props`." },
+    "sp26f-2b-2": { "accepted": ["(100 - level) / 2"], "explanation": "Split the remaining `100 - level` percent evenly between both tails." },
+    "sp26f-2e": { "correct": [2, 3], "explanation": "`0.5` falls outside `[0.525, 0.62]`, so we reject `p = 0.5` at 5% (and therefore also at the less strict 10% cutoff)." },
+    "sp26f-2g": { "correct": 3, "explanation": "About 95% of *random samples from the population* produce a 95% bootstrap CI capturing the true parameter." },
+    "sp26f-2h": { "accepted": ["900"], "explanation": "99.7% CI width ≈ `6 * SD / sqrt(n)`. With max `SD = 0.5`, `6 * 0.5 / sqrt(n) <= 0.1` => `sqrt(n) >= 30` => `n = 900`." },
+    "sp26f-3a": { "correct": 1, "explanation": "`[2, 3)` = 5% and `[3, 4)` = 5%, totaling `10%`." },
+    "sp26f-3b": { "accepted": ["14"], "explanation": "`10% * 80 + 30% * 20 = 8 + 6 = 14` slugs." },
+    "sp26f-3c": { "accepted": ["13"], "explanation": "Slugs in `[2, 4)`: `30% * 80 + 5% * 20 = 24 + 2 = 26` out of 100 = `26%`. Divided by bin width `2` gives height `13`." },
+    "sp26f-3d": { "accepted": ["pivot(\"Building\", \"Age\", \"Length\", np.mean)", "pivot('Building', 'Age', 'Length', np.mean)", "pivot(\"Building\", \"Age\", \"Length\", np.average)", "pivot('Building', 'Age', 'Length', np.average)"], "explanation": "Columns = `'Building'`, rows = `'Age'`, values = `'Length'`, collect = `np.mean`." },
+    "sp26f-3e": { "correct": 1, "explanation": "In standard units, `z_len_hat = r * z_width = 0.8 * (-1) = -0.8`. Length = `15 + (-0.8) * 5 = 11`." },
+    "sp26f-4a-1": { "accepted": ["np.mean(su(h) * su(a))"], "explanation": "`r` is the mean of the product of standard units." },
+    "sp26f-4a-2": { "accepted": ["np.std(a) / np.std(h)"], "explanation": "Slope is `r * SD(y) / SD(x)`." },
+    "sp26f-4a-3": { "accepted": ["np.mean(a) - slope * np.mean(h)"], "explanation": "Intercept is `mean(y) - slope * mean(x)`." },
+    "sp26f-4d": { "correct": [0, 3], "explanation": "Least-squares regression always has residuals summing to `0` and minimizes the sum of *squared* residuals." },
+    "sp26f-4f": { "correct": [0], "explanation": "Correlation `r` is symmetric in `x` and `y`; slope, intercept, and fitted values all change when swapping predictor and response." },
+    "sp26f-4g": { "correct": 0, "explanation": "Predicting a categorical label (`Overhang`/`Slab`) from numerical features is classification (k-NN)." },
+    "sp26f-5b": { "correct": 3, "explanation": "$50 and $10 are `2` SDs from $30 (`(50-30)/10 = 2`). By Chebyshev's bound, at most `1 / 2^2 = 1/4` of orders lie outside `2` SDs." },
+    "sp26f-5c": { "accepted": ["patrons.apply(length, 'Time')", "patrons.apply(length, \"Time\")"], "explanation": "Apply `length` to `'Time'`." },
+    "sp26f-5e": { "correct": 3, "explanation": "Extract both `'Food'` and `'Drinks'` as NumPy arrays via `.column(...)` and add element-wise." },
+    "sp26f-5f": { "accepted": ["patrons.join('Length', table_cost, 'Stay').column('Cost')", "patrons.join(\"Length\", table_cost, \"Stay\").column(\"Cost\")"], "explanation": "Join `patrons` on `'Length'` with `table_cost` on `'Stay'` and extract `'Cost'`." },
+    "sp26f-5g": { "accepted": ["group('City', np.average).barh('City')", "group(\"City\", np.average).barh(\"City\")", "group('City', np.mean).barh('City')"], "explanation": "Group by `'City'` using `np.average` (or `np.mean`), then plot `.barh('City')`." },
+    "sp26f-5j": { "correct": 1, "explanation": "Evaluate accuracy by finding the `k` nearest neighbors in the **training** set for each **test** example." },
+    "sp26f-6b-1": { "correct": 0, "explanation": "Even when the null is true, 10% of independent tests at cutoff `0.10` will falsely reject the null." },
+    "sp26f-6b-2": { "correct": 0, "explanation": "At a 90% confidence level (10% significance), about `10%` of tests reject a true null." },
+    "sp26f-6m": { "accepted": ["table.group(label).sort('count', descending=True).column(label).item(0)", "table.group(label).sort(\"count\", descending=True).column(label).item(0)"], "explanation": "Group by `label`, sort `'count'` descending, and return the top `label` value with `.item(0)`." }
+  }
+}

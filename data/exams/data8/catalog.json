@@ -1,0 +1,3873 @@
+{
+  "schema_version": 1,
+  "python": {
+    "topics": [
+      {
+        "id": "expressions",
+        "name": "Python, Expressions & Arrays",
+        "blurb": "Ch 1, 3, 4, 5 · Disc 1 · Expressions, strings, make_array, np.arange"
+      },
+      {
+        "id": "causality",
+        "name": "Causality & Experiments",
+        "blurb": "Ch 2, 12.2 · Disc 2 · Observational studies, confounding, RCTs"
+      },
+      {
+        "id": "tables",
+        "name": "Tables: Filtering & Sorting",
+        "blurb": "Ch 3.4, 6 · Disc 2, 3 · where, are.*, select, sort, take"
+      },
+      {
+        "id": "viz",
+        "name": "Visualizations & Histograms",
+        "blurb": "Ch 7 · Disc 3, 4 · Density scale, area = width × height, bar/scatter"
+      },
+      {
+        "id": "functions-groups",
+        "name": "Functions, Group, Pivot & Join",
+        "blurb": "Ch 8 · Disc 4, 5 · def, apply, group, pivot, join"
+      },
+      {
+        "id": "iteration-chance",
+        "name": "Conditionals, Iteration & Chance",
+        "blurb": "Ch 9 · Disc 5, 6 · if/for, simulations, multiplication & complement rules"
+      },
+      {
+        "id": "sampling",
+        "name": "Sampling & Empirical Distributions",
+        "blurb": "Ch 10 · Disc 6 · Probability vs convenience samples, sample(), Law of Averages"
+      },
+      {
+        "id": "hypothesis-ab",
+        "name": "Hypothesis & A/B Testing",
+        "blurb": "Ch 11, 12 · Disc 6, 7 · Null/alternative, TVD, p-values, permutation tests"
+      },
+      {
+        "id": "bootstrap-ci",
+        "name": "Bootstrap & Confidence Intervals",
+        "blurb": "Ch 13 · Disc 8 · percentile(), resampling with replacement, CI testing"
+      },
+      {
+        "id": "normal-clt",
+        "name": "Center, Spread, Normal & CLT",
+        "blurb": "Ch 14 · Disc 9, 10 · Standard units, Chebyshev, 68-95-99.7, CLT, sample size"
+      },
+      {
+        "id": "regression",
+        "name": "Correlation & Linear Regression",
+        "blurb": "Ch 15.1–15.4 · Disc 11 · Correlation r, slope/intercept, least squares"
+      },
+      {
+        "id": "residuals-inference",
+        "name": "Residuals & Regression Inference",
+        "blurb": "Ch 15.5–16 · Disc 12, 13 · Residual plots, RMSE, bootstrapping slope"
+      },
+      {
+        "id": "classification",
+        "name": "k-NN Classification",
+        "blurb": "Ch 17 · Disc 13, 14 · Euclidean distance, train/test split, kNN accuracy"
+      },
+      {
+        "id": "bayes",
+        "name": "Updating Probabilities & Bayes",
+        "blurb": "Ch 18 · Disc 14 · Prior, likelihood, posterior, Bayes' Rule, tree diagrams"
+      }
+    ],
+    "bubble_note": "On written Data 8 exams, circular bubbles denote single choice and square boxes denote select all that apply.",
+    "exams": {
+      "fa25-final": {
+        "id": "fa25-final",
+        "label": "Fall 2025 Final",
+        "kind": "final",
+        "url": "https://www.data8.org/sp26/exams/Fa25_Final.pdf",
+        "complete": true
+      },
+      "sp26-final": {
+        "id": "sp26-final",
+        "label": "Spring 2026 Final",
+        "kind": "final",
+        "url": "https://data8.org/su26/assets/exams/Sp26_Final.pdf",
+        "complete": true
+      },
+      "fa26-mt1": {
+        "id": "fa26-mt1",
+        "label": "Fall 2026 Midterm 1",
+        "kind": "mt1",
+        "url": "https://drive.google.com/file/d/1o0exnxGrdRRrT0GpnV3AvgtSbSqVdiOZ/view?usp=sharing",
+        "complete": true
+      },
+      "sp26-mt": {
+        "id": "sp26-mt",
+        "label": "Spring 2026 Midterm",
+        "kind": "mt1",
+        "url": "https://www.data8.org/sp26/exams/Sp26_Midterm.pdf",
+        "complete": true
+      },
+      "fa25-mt": {
+        "id": "fa25-mt",
+        "label": "Fall 2025 Midterm",
+        "kind": "mt2",
+        "url": "https://www.data8.org/sp26/exams/Fa25_Midterm.pdf",
+        "complete": true
+      },
+      "fa26-mt2": {
+        "id": "fa26-mt2",
+        "label": "Fall 2026 Midterm 2",
+        "kind": "mt2",
+        "url": "https://drive.google.com/file/d/1vLfs6DhqHmOlF5XiGvXzFJ-jPJl9Dx4Q/view?usp=sharing",
+        "complete": true
+      },
+      "tb-ch1-8": {
+        "id": "tb-ch1-8",
+        "label": "Textbook Ch 1–8: Python, Tables & Visualization",
+        "kind": "textbook",
+        "url": "https://inferentialthinking.com/chapters/01/what-is-data-science",
+        "complete": true
+      },
+      "tb-ch15-18": {
+        "id": "tb-ch15-18",
+        "label": "Textbook Ch 15–18: Regression, Inference, k-NN & Bayes",
+        "kind": "textbook",
+        "url": "https://inferentialthinking.com/chapters/15/prediction",
+        "complete": true
+      },
+      "tb-ch9-14": {
+        "id": "tb-ch9-14",
+        "label": "Textbook Ch 9–14: Sampling, Testing, Bootstrap & CLT",
+        "kind": "textbook",
+        "url": "https://inferentialthinking.com/chapters/09/randomness",
+        "complete": true
+      }
+    },
+    "problems": {
+      "fa25f-1": {
+        "exam": "fa25-final",
+        "number": "1",
+        "title": "General Warmup & Pivot Tables",
+        "points": 19,
+        "intro": "Mixed warmup questions from Fall 2025 Final Q1: NumPy boolean averages, test statistics, Chebyshev's inequality, pivot tables, and external validity.\n\nFor part (d), a pivot table of Data C8 feedback (`Lecture Score` rows × `Regular Lab` / `Self-Service Lab` columns) has cell counts `3+5=8`, `12+1=13`, `25+6=31`, `15+9=24`, `22+2=24`."
+      },
+      "fa25f-2": {
+        "exam": "fa25-final",
+        "number": "2",
+        "title": "Regression Warmup",
+        "points": 6,
+        "intro": "Three scatter plots:\n• **Plot A**: Symmetric U-shaped parabola (`y ≈ x^2`, `x` from `-10` to `10`).\n• **Plot B**: Downward-sloping linear cloud (`r ≈ -0.75`, `x` from `0` to `100`, `y` from `100` down to `20`).\n• **Plot C**: Upward-sloping linear trend with a mild sine wave (`r ≈ +0.75`).\n\nResidual plots:\n• **Residual 1**: U-shaped curve from `+60` down to `-30` back to `+60`.\n• **Residual 2**: Random horizontal cloud centered at `0` between `-30` and `+30`.\n• **Residual 3**: Wave centered around `-15` (never crosses `0`)."
+      },
+      "fa25f-3": {
+        "exam": "fa25-final",
+        "number": "3",
+        "title": "OSki Trip",
+        "points": 16,
+        "intro": "Table `availability` has `Weekend`, `Month`, `Desired Location`. Table `hotels` has `Hotel`, `Date`, `Price ($)`, `Rating`, `Location`."
+      },
+      "fa25f-4": {
+        "exam": "fa25-final",
+        "number": "4",
+        "title": "Dylan's Bikes",
+        "points": 18,
+        "intro": "Dylan collects a random sample of `100` Berkeley bike ride durations in a 1-column table `trips` to test whether the mean trip duration in Berkeley differs from the national mean of `20` minutes."
+      },
+      "fa25f-5": {
+        "exam": "fa25-final",
+        "number": "5",
+        "title": "KPop Demon Hunters (Multiple Regression)",
+        "points": 18,
+        "intro": "Table `shows` predicts `Honmoon Strength (%)` from `Tickets Sold`, `Ramen Eaten`, and `Demons Slayed` using multiple linear regression:\n`Honmoon Strength (%) = a * Tickets Sold + b * Ramen Eaten + c * Demons Slayed + d`."
+      },
+      "fa25f-6": {
+        "exam": "fa25-final",
+        "number": "6",
+        "title": "Gob Ears! (k-NN Classification)",
+        "points": 18,
+        "intro": "Table `go_bears` (`100` past Big Games: `69` Cal wins, `31` Stanford wins) has columns `Winner`, `Temperature`, `Oski Sightings`, and `Cal Score`."
+      },
+      "fa25f-7": {
+        "exam": "fa25-final",
+        "number": "7",
+        "title": "Bayesian Burgers",
+        "points": 5,
+        "intro": "Prakrat assigns a prior `P(Good) = 0.1` (`P(Bad) = 0.9`) to Cafe 8's revised burger. Cyrus tells him `P(Music | Good) = 0.9` and `P(Music | Bad) = 0.2`."
+      },
+      "sp26f-1": {
+        "exam": "sp26-final",
+        "number": "1",
+        "title": "Blind Box Bonanza",
+        "points": 18,
+        "intro": "Dagny and Tiffany open animal blind boxes from a set of 10 boxes: `3` pandas, `2` elephants, `2` owls, `2` raccoons, and `1` otter (drawn without replacement).\n\nFor parts (e)–(g), there is a `1/100` chance an otter is golden and a `1/50` chance any other animal is golden."
+      },
+      "sp26f-2": {
+        "exam": "sp26-final",
+        "number": "2",
+        "title": "Top Dog",
+        "points": 25,
+        "intro": "Marissa randomly samples 200 Berkeley students: `115` prefer Top Dog and `85` prefer Artichoke Pizza. Help her bootstrap a confidence interval for the proportion of Berkeley students preferring Top Dog."
+      },
+      "sp26f-3": {
+        "exam": "sp26-final",
+        "number": "3",
+        "title": "Banana Slugs",
+        "points": 14,
+        "intro": "Mariel records `100` banana slugs in `slugs_table` (`Age`, `Length`, `Width`, `Building`, `Species`): `80` California slugs and `20` Pacific slugs.\n\nCalifornia Age histogram (width 1 yr): `[1,2): 10%`, `[2,3): 15%`, `[3,4): 15%`, `[4,5): 15%`, `[5,6): 20%`, `[6,7): 15%`, `[7,8]: 10%`.\nPacific Age histogram (width 1 yr): `[1,2): 30%`, `[2,3): 5%`, `[3,4): 5%`, `[4,5): 20%`, `[5,6): 20%`, `[6,7): 5%`, `[7,8]: 15%`."
+      },
+      "sp26f-4": {
+        "exam": "sp26-final",
+        "number": "4",
+        "title": "Climb of Best Fit",
+        "points": 21,
+        "intro": "Table `climbs` contains `55` climbing routes with `Holds` (int), `Type` (`'Overhang'` or `'Slab'`), and `Attempts` (int). In the scatter & residual plots predicting `Attempts` from `Holds`, there is a positive linear trend (`Attempts` rises from ~17 to ~70 as `Holds` goes from 1 to 30), and the residual plot shows fan-shaped heteroscedastic spread centered around 0 (`Overhang` sits systematically above `Slab`)."
+      },
+      "sp26f-5": {
+        "exam": "sp26-final",
+        "number": "5",
+        "title": "A Table of Two Cities",
+        "points": 30,
+        "intro": "Table `patrons` records restaurant patrons' `Food` (float), `Drinks` (float), `Time` (int), and `City` (`'Berkeley'` or `'Oakland'`). `table_cost` maps `Stay` (`'Quick'`, `'Normal'`, `'Long'`) to serving `Cost` (`5`, `8`, `10`)."
+      },
+      "sp26f-6": {
+        "exam": "sp26-final",
+        "number": "6",
+        "title": "Climate & Movies Projects",
+        "points": 10,
+        "intro": "Conceptual hypothesis testing (multiple testing) and Table helper implementation (`most_common`)."
+      },
+      "fa26mt1-1": {
+        "exam": "fa26-mt1",
+        "number": "1",
+        "title": "The Tom Holland Effect",
+        "points": 8,
+        "intro": "The actor Tom Holland has recently appeared in movies like *Spider-Man: Brand New Day* and *The Odyssey*, which are considered high-grossing movies (over $100 million in worldwide box office). Andrew collects data on recent Tom Holland movies (all movies from the past 10 years in which Tom Holland appeared), and he finds that:\n\n• Of recent Tom Holland movies, two-thirds are considered high-grossing;\n• Of recent Tom Holland movies, two-thirds are produced by Marvel Studios; and\n• Of recent Tom Holland movies that are also high-grossing, two-thirds are produced by Marvel Studios.\n\nBased on the data, Andrew makes three claims:\n• **Claim 1.** Tom Holland appearing in a movie causes that movie to gross over $100 million.\n• **Claim 2.** Movies made by Marvel Studios are more likely to be high-grossing than those that are not.\n• **Claim 3.** Of recent Tom Holland movies, those that are made by Marvel Studios are more likely to be high-grossing than those that are not."
+      },
+      "fa26mt1-2": {
+        "exam": "fa26-mt1",
+        "number": "2",
+        "title": "u + me = <3",
+        "points": 9,
+        "intro": "Evaluate Python data types, string conversions, `np.arange`, and element-wise array comparisons."
+      },
+      "fa26mt1-3": {
+        "exam": "fa26-mt1",
+        "number": "3",
+        "title": "Help Laura Choose a Gateway Lab!",
+        "points": 27,
+        "intro": "Laura has a table `gateway` of Data 8 labs held in the Barbara and Gerson Bakar Gateway building with columns `TA Name` (str), `Room Number` (str), `Capacity` (int), `Day of the Week` (str), and `Remaining Seats` (int)."
+      },
+      "fa26mt1-4": {
+        "exam": "fa26-mt1",
+        "number": "4",
+        "title": "Video Game Sales",
+        "points": 24,
+        "intro": "Toby has a `vgsales` table of video games with columns `Name` (str), `Platform` (str), `Year` (int), `Genre` (str), `NA` (float, millions), `EU` (float, millions), and `Global` (float, millions).\n\nFor part (d), Toby also studies `puzzle_sales` (500 puzzle games selling < 1M copies globally) and creates a density histogram with `bins_arr = make_array(0.0, 0.05, 0.1, 0.2, 0.3, 1.0)`. The bar heights (percent per million copies) from left to right are:\n• `[0.0, 0.05)`: height `600`\n• `[0.05, 0.1)`: height `500`\n• `[0.1, 0.2)`: height `200`\n• `[0.2, 0.3)`: height `100`\n• `[0.3, 1.0]`: contains `15%` of the data."
+      },
+      "fa26mt1-5": {
+        "exam": "fa26-mt1",
+        "number": "5",
+        "title": "Matcha Break",
+        "points": 20,
+        "intro": "The Data 8 course staff team has a 38-row table `mind` with columns `Name` (str), `Favorite Drink` (str), and `Price` (float, pre-tax price in dollars)."
+      },
+      "sp26mt-1": {
+        "exam": "sp26-mt",
+        "number": "1",
+        "title": "Late Enrollment",
+        "points": 16,
+        "intro": "A course instructor compares Project and Final scores for students who `Enrolled` in Weeks 1, 2, 3, or 4. In the horizontal bar chart of averages by `Enrolled` week:\n• Week 1: Project avg ~90, Final avg ~70\n• Week 2: Project avg ~80, Final avg ~70\n• Week 3: Project avg ~70, Final avg ~70\n• Week 4: Project avg ~60, Final avg ~70"
+      },
+      "sp26mt-2": {
+        "exam": "sp26-mt",
+        "number": "2",
+        "title": "Percentage Change",
+        "points": 10,
+        "intro": "Define `pchange(t, c)` returning an array of percentage changes `(new - old) / old * 100` between adjacent pairs of rows in column `c` of table `t`. Assume all numbers in `t` are positive."
+      },
+      "sp26mt-3": {
+        "exam": "sp26-mt",
+        "number": "3",
+        "title": "Study Groups",
+        "points": 20,
+        "intro": "Table `students` has columns `name` (str) and `study` (int, study group number). Table `rooms` has columns `location` (str) and `capacity` (int)."
+      },
+      "sp26mt-4": {
+        "exam": "sp26-mt",
+        "number": "4",
+        "title": "Berkeley 5k",
+        "points": 16,
+        "intro": "200 runners finished the Berkeley 5k in times `[20, 50)` minutes, stored in table `t` (`Times`).\n\nLeft histogram of `t` (percent per minute, bin width 2 min):\n• `[20, 22)`: 1 | `[22, 24)`: 2 | `[24, 26)`: 2 | `[26, 28)`: 7 | `[28, 30)`: 6\n• `[30, 32)`: 8 | `[32, 34)`: 6 | `[34, 36)`: 4 | `[36, 38)`: 5 | `[38, 40)`: 4\n• `[40, 50]`: width 10, height 1.\n\nRight histogram of `t.where('Times', are.above_or_equal_to(40))`:\n• `[40, 42)`: 5 | `[42, 46)`: 15 | `[46, 48)`: 10 | `[48, 50]`: 5.\n\nPrizes: `< 26` min = Gold ($10), `[26, 28)` = Blue ($2), `>= 28` = Certificate ($1)."
+      },
+      "sp26mt-5": {
+        "exam": "sp26-mt",
+        "number": "5",
+        "title": "Project 1 Review",
+        "points": 10,
+        "intro": "Part (a) examines a scatter plot of Poland's fertility (`Children per woman`) vs child mortality (`Child deaths per 1000 born`) colored by year from 1950 to 2020: as years advance from 1950 to 2020, child deaths drop from ~175 to ~5 per 1000 and children per woman drops from ~3.6 to ~1.4.\n\nPart (b) works with table `poverty` (`geo`, `time`, `poverty_percent`). Define `latest_poverty` with one row per country (`geo`), its most recent `time`, and that year's `poverty_percent`."
+      },
+      "sp26mt-6": {
+        "exam": "sp26-mt",
+        "number": "6",
+        "title": "The Goat Whisperer",
+        "points": 28,
+        "intro": "In Monty Hall's game show, a contestant who always switches wins each game with probability `2/3`. A contestant plays 12 games and wins 11 out of 12 times. Monty tests whether she was cheating with `p`-value cutoff `0.01` and test statistic = number of wins out of 12. In the simulated null histogram of 10,000 trials, wins `11` has ~`4.5%` and `12` has ~`0.8%`."
+      },
+      "fa25mt-1": {
+        "exam": "fa25-mt",
+        "number": "1",
+        "title": "General Concepts & Arrays",
+        "points": 21,
+        "intro": "Mixed conceptual & Python array questions from Fall 2025 Midterm Q1 (Duolingo A/B testing, data science facets, NumPy arrays, and sampling methods)."
+      },
+      "fa25mt-2": {
+        "exam": "fa25-mt",
+        "number": "2",
+        "title": "Berkeley Car Crashes",
+        "points": 21,
+        "intro": "Table `berkeley` contains 565 CHP crash reports in Berkeley (Jan–Sep 2025) with columns `ID`, `Time` (`'Afternoon'`, `'Morning'`, `'Late Night'`), `Type`, `Day of Week`, `Highway` (bool), `Latitude`, `Longitude`, `Road 1`, `Road 2`."
+      },
+      "fa25mt-3": {
+        "exam": "fa25-mt",
+        "number": "3",
+        "title": "Homelessness & Census Histograms",
+        "points": 20,
+        "intro": "Table `homelessness` has columns `State` (`'.Alabama'`, `'.Alaska'`, ...) and `Homeless Population`. Table `census` has `Geographic Area` (`'Alabama'`, ...) and year columns `'2020'`..`'2024'`.\n\nIn part (c), the histogram of `Homeless per 10,000` across the **50 states** has three bins with heights (Percent per 10,000 people):\n• `[0, 20)`: height `3.7` (area ≈ 74%)\n• `[20, 60)`: height `0.5` (area = `40 * 0.5 = 20%`)\n• `[60, 100)`: height `0.15` (area = `40 * 0.15 = 6%`)."
+      },
+      "fa25mt-4": {
+        "exam": "fa25-mt",
+        "number": "4",
+        "title": "A Gr8t Game Night",
+        "points": 21,
+        "intro": "Game 1 uses 4 cards numbered `1, 2, 3, 4`. Jaina draws 1 card, Toby draws 1 card; higher card wins.\n\nGame 2 uses 10 cards numbered `1..10`: 3 cards are drawn without replacement (1st to Toby, 2nd to Jaina, 3rd set aside). If Toby's card is `<= 5`, he takes Jaina's card and Jaina takes the 3rd card. Higher card wins."
+      },
+      "fa25mt-5": {
+        "exam": "fa25-mt",
+        "number": "5",
+        "title": "Performative Squirrel Contests",
+        "points": 17,
+        "intro": "Marissa obtains a random sample of 180 squirrel contestants (score 1–10): 80 with Labubu dolls and 100 without Labubu dolls. She tests (at `p`-value cutoff `0.05`) whether contestants with Labubus get **higher scores** than those without in general."
+      },
+      "fa26mt2-1": {
+        "exam": "fa26-mt2",
+        "number": "1",
+        "title": "Yogurt Probability Park",
+        "points": 20,
+        "intro": "A frozen yogurt shop in Berkeley has been open for one year. The owner collects the shop's net earnings from **each day of the past year** in `daily_nets` and plots a histogram (skewed left, peak in `[8500, 9000)` and mean/median in `[8000, 8500)`).\n\nNext, the owner finds a database of monthly incomes of all 550,000 frozen yogurt shop owners in the US: mean = $8,000, SD = $4,500, all incomes non-negative.\n\nFinally, each frozen yogurt cone has random flavor: 30% chocolate, 10% strawberry, 60% vanilla."
+      },
+      "fa26mt2-2": {
+        "exam": "fa26-mt2",
+        "number": "2",
+        "title": "Cookie Monster",
+        "points": 22,
+        "intro": "Each week, the Cookie Assigner bakes 150 cookies and assigns each cookie a weekday (Monday–Friday). Observed proportions: `cookies = make_array(0.18, 0.18, 0.2, 0.14, 0.3)`. Conduct a hypothesis test for whether cookies are distributed evenly across the 5 weekdays."
+      },
+      "fa26mt2-3": {
+        "exam": "fa26-mt2",
+        "number": "3",
+        "title": "A Tale of Two Test Statistics",
+        "points": 22,
+        "intro": "Sarah and Lena sample 70 Urban and 70 Rural residents (`pets` table with columns `Location` and `Pets`). Observations: Urban (`pet avg = 1.900`, `prop owners = 0.857`, `count = 70`), Rural (`pet avg = 2.314`, `prop owners = 0.871`, `count = 70`).\n• Sarah's statistic: `(Rural pet average) - (Urban pet average)` (observed `0.414`)\n• Lena's statistic: `(Prop rural pet owners) - (Prop urban pet owners)` (observed `0.014`)"
+      },
+      "fa26mt2-4": {
+        "exam": "fa26-mt2",
+        "number": "4",
+        "title": "TikTok Tables",
+        "points": 14,
+        "intro": "You have `students` (`ID`, `Year` — 1 row per student) and `responses` (`ID`, `Minutes`, `Day` — 2 rows per student: Saturday and Sunday), plus `totals` (`Minutes` — total weekend minutes per student)."
+      },
+      "fa26mt2-5": {
+        "exam": "fa26-mt2",
+        "number": "5",
+        "title": "TikTok Times",
+        "points": 22,
+        "intro": "Tracy uses the `tiktoks` table (800 students: 600 `True`, 200 `False` in column `High`) to bootstrap an approximate confidence interval for the proportion of TikTok-prone Berkeley students."
+      },
+      "tb1-1": {
+        "exam": "tb-ch1-8",
+        "number": "1",
+        "title": "Plotting the Classics & John Snow (Ch 1–2)",
+        "points": 12,
+        "intro": "Based on *Computational and Inferential Thinking* Chapters 1 & 2 (`1.3 Plotting the Classics`, `2.1–2.4 Causality and Experiments`). In Ch 1.3, cumulative character mention counts (`np.cumsum`) are plotted across chapters of *Little Women*. In Ch 2, John Snow compared cholera death rates across London water companies in his 1854 \"Grand Experiment\"."
+      },
+      "tb1-2": {
+        "exam": "tb-ch1-8",
+        "number": "2",
+        "title": "Expressions, Strings & Arrays (Ch 3–5)",
+        "points": 12,
+        "intro": "Based on *Computational and Inferential Thinking* Chapters 3–5 (`3.1–3.3 Expressions & Calls`, `4.1–4.3 Data Types`, `5.1–5.3 Arrays & Ranges`)."
+      },
+      "tb1-3": {
+        "exam": "tb-ch1-8",
+        "number": "3",
+        "title": "US Census Population Trends & Sex Ratios (Ch 6)",
+        "points": 16,
+        "intro": "Based on *Computational and Inferential Thinking* Chapter 6 (`6.1–6.4 Tables`): `us_census` has columns `SEX` (`0`=total, `1`=male, `2`=female), `AGE` (`0..100`, `999`=total), `2014`, and `2019`."
+      },
+      "tb1-4": {
+        "exam": "tb-ch1-8",
+        "number": "4",
+        "title": "Density Histograms & Top Movies (Ch 7)",
+        "points": 12,
+        "intro": "Based on *Computational and Inferential Thinking* Chapter 7 (`7.1–7.3 Visualization`): A table of `200` top-grossing movies has `Age` (years since release) plotted in a density histogram with unequal bins:\n• `[0, 10)`: height `1.8` percent per year\n• `[10, 20)`: height `2.2` percent per year\n• `[20, 40)`: height `1.5` percent per year\n• `[40, 80]`: height `0.75` percent per year."
+      },
+      "tb1-5": {
+        "exam": "tb-ch1-8",
+        "number": "5",
+        "title": "Galton Heights & Ice Cream Cones (Ch 8)",
+        "points": 16,
+        "intro": "Based on *Computational and Inferential Thinking* Chapter 8 (`8.1–8.4 Functions and Tables`): `cones` (`Flavor`, `Color`, `Price`), `ratings` (`Kind`, `Stars`), and `galton` (`midparentHeight`, `childHeight`)."
+      },
+      "tb3-1": {
+        "exam": "tb-ch15-18",
+        "number": "1",
+        "title": "Hybrid Cars & Least Squares (Ch 15)",
+        "points": 16,
+        "intro": "Based on *Computational and Inferential Thinking* Chapter 15 (`15.1 Correlation`, `15.2–15.4 Regression & Least Squares`, `15.5–15.6 Residuals`). Table `hybrid` contains `msrp`, `acceleration`, and `mpg`."
+      },
+      "tb3-2": {
+        "exam": "tb-ch15-18",
+        "number": "2",
+        "title": "Shotput & Residuals Diagnostics (Ch 15.4–15.6)",
+        "points": 12,
+        "intro": "Based on *Computational and Inferential Thinking* Sections `15.4–15.6`: In `shotput`, we fit a linear regression line predicting `Shot Put Distance` from `Weight Lifted` using `minimize` on mean squared error (`mse`), and inspect residuals `actual - fitted`."
+      },
+      "tb3-3": {
+        "exam": "tb-ch15-18",
+        "number": "3",
+        "title": "Inference for Regression (Ch 16)",
+        "points": 12,
+        "intro": "Based on *Computational and Inferential Thinking* Chapter 16 (`16.1–16.3 Inference for Regression`): Using `baby` (`Gestational Days` vs `Birth Weight`), we bootstrap rows `(x, y)` to form a 95% confidence interval for the true slope and test whether `true_slope == 0`."
+      },
+      "tb3-4": {
+        "exam": "tb-ch15-18",
+        "number": "4",
+        "title": "Banknotes & Chronic Kidney Disease k-NN (Ch 17)",
+        "points": 12,
+        "intro": "Based on *Computational and Inferential Thinking* Chapter 17 (`17.1–17.5 Classification`): Given two training points in feature space (`Hemoglobin`, `Glucose`) and a `distance` helper, implement Euclidean distance and evaluate classifier accuracy properly."
+      },
+      "tb3-5": {
+        "exam": "tb-ch15-18",
+        "number": "5",
+        "title": "Updating Probabilities & Medical Screening (Ch 18)",
+        "points": 12,
+        "intro": "Based on *Computational and Inferential Thinking* Chapter 18 (`18.1–18.2 Updating Predictions`): A population has `1%` disease prevalence (`P(Disease) = 0.01`, `P(Healthy) = 0.99`). A diagnostic test has `95%` sensitivity (`P(Positive | Disease) = 0.95`) and `5%` false positive rate (`P(Positive | Healthy) = 0.05`)."
+      },
+      "tb2-1": {
+        "exam": "tb-ch9-14",
+        "number": "1",
+        "title": "Monty Hall & United Flight Delays (Ch 9–10)",
+        "points": 12,
+        "intro": "Based on *Computational and Inferential Thinking* Chapters 9 & 10 (`9.4 Monty Hall`, `10.1–10.4 Sampling & Empirical Distributions`)."
+      },
+      "tb2-2": {
+        "exam": "tb-ch9-14",
+        "number": "2",
+        "title": "Alameda County Jury Panels & Mendel's Peas (Ch 11)",
+        "points": 16,
+        "intro": "Based on *Computational and Inferential Thinking* Chapter 11 (`11.1 Assessing a Model`, `11.2 Multiple Categories`, `11.3–11.4 Decisions & Error Probabilities`). In Ch 11.2, 1,453 panelists in Alameda County were compared against the eligible juror distribution (`Eligible`) using Total Variation Distance (TVD)."
+      },
+      "tb2-3": {
+        "exam": "tb-ch9-14",
+        "number": "3",
+        "title": "Maternal Smoking & Birth Weight A/B Test (Ch 12)",
+        "points": 16,
+        "intro": "Based on *Computational and Inferential Thinking* Chapter 12 (`12.1 A/B Testing`, `12.2 Causality`, `12.3 Deflategate`). In `baby`, we compare `Birth Weight` between mothers with `Maternal Smoker == True` vs `False` using a permutation test."
+      },
+      "tb2-4": {
+        "exam": "tb-ch9-14",
+        "number": "4",
+        "title": "SF Compensation Percentiles & The Bootstrap (Ch 13)",
+        "points": 16,
+        "intro": "Based on *Computational and Inferential Thinking* Chapter 13 (`13.1 Percentiles`, `13.2 The Bootstrap`, `13.3–13.4 Confidence Intervals`)."
+      },
+      "tb2-5": {
+        "exam": "tb-ch9-14",
+        "number": "5",
+        "title": "Normal Curve, CLT & Choosing a Sample Size (Ch 14)",
+        "points": 16,
+        "intro": "Based on *Computational and Inferential Thinking* Chapter 14 (`14.1–14.6 Why the Mean Matters`). Remember: `SD(sample mean) = pop_SD / sqrt(n)`, and a 95% CI width is approximately `4 * pop_SD / sqrt(n)`."
+      }
+    },
+    "questions": [
+      {
+        "id": "fa25f-1a",
+        "problem": "fa25f-1",
+        "label": "(a)",
+        "points": 4,
+        "topics": [
+          "expressions"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer"
+      },
+      {
+        "id": "fa25f-1b-1",
+        "problem": "fa25f-1",
+        "label": "(b) i.",
+        "points": 2,
+        "topics": [
+          "hypothesis-ab"
+        ],
+        "difficulty": "medium",
+        "type": "multi_select"
+      },
+      {
+        "id": "fa25f-1b-2",
+        "problem": "fa25f-1",
+        "label": "(b) ii.",
+        "points": 1,
+        "topics": [
+          "hypothesis-ab"
+        ],
+        "difficulty": "easy",
+        "type": "single_choice"
+      },
+      {
+        "id": "fa25f-1c",
+        "problem": "fa25f-1",
+        "label": "(c)",
+        "points": 2,
+        "topics": [
+          "normal-clt"
+        ],
+        "difficulty": "easy",
+        "type": "single_choice"
+      },
+      {
+        "id": "fa25f-1d-1",
+        "problem": "fa25f-1",
+        "label": "(d) i.",
+        "points": 1,
+        "topics": [
+          "functions-groups"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer"
+      },
+      {
+        "id": "fa25f-1d-2",
+        "problem": "fa25f-1",
+        "label": "(d) ii.",
+        "points": 1,
+        "topics": [
+          "functions-groups"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer"
+      },
+      {
+        "id": "fa25f-2a-1",
+        "problem": "fa25f-2",
+        "label": "(a) i.",
+        "points": 1,
+        "topics": [
+          "residuals-inference"
+        ],
+        "difficulty": "easy",
+        "type": "single_choice"
+      },
+      {
+        "id": "fa25f-2a-2",
+        "problem": "fa25f-2",
+        "label": "(a) ii.",
+        "points": 1,
+        "topics": [
+          "residuals-inference"
+        ],
+        "difficulty": "easy",
+        "type": "single_choice"
+      },
+      {
+        "id": "fa25f-2a-3",
+        "problem": "fa25f-2",
+        "label": "(a) iii.",
+        "points": 1,
+        "topics": [
+          "residuals-inference"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice"
+      },
+      {
+        "id": "fa25f-2b",
+        "problem": "fa25f-2",
+        "label": "(b)",
+        "points": 2,
+        "topics": [
+          "regression",
+          "residuals-inference"
+        ],
+        "difficulty": "easy",
+        "type": "multi_select"
+      },
+      {
+        "id": "fa25f-2c",
+        "problem": "fa25f-2",
+        "label": "(c)",
+        "points": 1,
+        "topics": [
+          "regression"
+        ],
+        "difficulty": "easy",
+        "type": "single_choice"
+      },
+      {
+        "id": "fa25f-3a",
+        "problem": "fa25f-3",
+        "label": "(a)",
+        "points": 3,
+        "topics": [
+          "functions-groups"
+        ],
+        "difficulty": "medium",
+        "type": "multi_select",
+        "mono": true
+      },
+      {
+        "id": "fa25f-3b-1",
+        "problem": "fa25f-3",
+        "label": "(b) i.",
+        "points": 2,
+        "topics": [
+          "functions-groups"
+        ],
+        "difficulty": "medium",
+        "type": "short_answer",
+        "blank": "b1"
+      },
+      {
+        "id": "fa25f-3b-2",
+        "problem": "fa25f-3",
+        "label": "(b) ii.",
+        "points": 1,
+        "topics": [
+          "tables"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "b2"
+      },
+      {
+        "id": "fa25f-3b-3",
+        "problem": "fa25f-3",
+        "label": "(b) iii.",
+        "points": 2,
+        "topics": [
+          "expressions",
+          "tables"
+        ],
+        "difficulty": "medium",
+        "type": "short_answer",
+        "blank": "b3"
+      },
+      {
+        "id": "fa25f-3c",
+        "problem": "fa25f-3",
+        "label": "(c)",
+        "points": 2,
+        "topics": [
+          "tables"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "c1"
+      },
+      {
+        "id": "fa25f-4a-1",
+        "problem": "fa25f-4",
+        "label": "(a) i.",
+        "points": 2,
+        "topics": [
+          "expressions"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "a1"
+      },
+      {
+        "id": "fa25f-4a-2",
+        "problem": "fa25f-4",
+        "label": "(a) ii.",
+        "points": 1,
+        "topics": [
+          "bootstrap-ci"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "a2"
+      },
+      {
+        "id": "fa25f-4a-3",
+        "problem": "fa25f-4",
+        "label": "(a) iii.",
+        "points": 2,
+        "topics": [
+          "iteration-chance",
+          "bootstrap-ci"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "a3"
+      },
+      {
+        "id": "fa25f-4b-1",
+        "problem": "fa25f-4",
+        "label": "(b) i.",
+        "points": 4,
+        "topics": [
+          "bootstrap-ci"
+        ],
+        "difficulty": "hard",
+        "type": "multi_select"
+      },
+      {
+        "id": "fa25f-4b-2",
+        "problem": "fa25f-4",
+        "label": "(b) ii.",
+        "points": 2,
+        "topics": [
+          "bootstrap-ci",
+          "hypothesis-ab"
+        ],
+        "difficulty": "hard",
+        "type": "single_choice"
+      },
+      {
+        "id": "fa25f-5b-1",
+        "problem": "fa25f-5",
+        "label": "(b) i.",
+        "points": 2,
+        "topics": [
+          "regression"
+        ],
+        "difficulty": "medium",
+        "type": "multi_select"
+      },
+      {
+        "id": "fa25f-5b-2",
+        "problem": "fa25f-5",
+        "label": "(b) ii.",
+        "points": 2,
+        "topics": [
+          "regression"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice"
+      },
+      {
+        "id": "fa25f-5c-2",
+        "problem": "fa25f-5",
+        "label": "(c) ii.",
+        "points": 5,
+        "topics": [
+          "classification",
+          "regression"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice"
+      },
+      {
+        "id": "fa25f-5c-3",
+        "problem": "fa25f-5",
+        "label": "(c) iii.",
+        "points": 2,
+        "topics": [
+          "residuals-inference"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "c3"
+      },
+      {
+        "id": "fa25f-6b",
+        "problem": "fa25f-6",
+        "label": "(b)",
+        "points": 2,
+        "topics": [
+          "classification"
+        ],
+        "difficulty": "hard",
+        "type": "short_answer"
+      },
+      {
+        "id": "fa25f-6c",
+        "problem": "fa25f-6",
+        "label": "(c)",
+        "points": 4,
+        "topics": [
+          "classification"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "c"
+      },
+      {
+        "id": "fa25f-6d",
+        "problem": "fa25f-6",
+        "label": "(d)",
+        "points": 2,
+        "topics": [
+          "classification"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "d1"
+      },
+      {
+        "id": "fa25f-6f",
+        "problem": "fa25f-6",
+        "label": "(f)",
+        "points": 2,
+        "topics": [
+          "classification"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice"
+      },
+      {
+        "id": "fa25f-7a",
+        "problem": "fa25f-7",
+        "label": "(a)",
+        "points": 1,
+        "topics": [
+          "bayes"
+        ],
+        "difficulty": "easy",
+        "type": "single_choice"
+      },
+      {
+        "id": "fa25f-7b",
+        "problem": "fa25f-7",
+        "label": "(b)",
+        "points": 1,
+        "topics": [
+          "bayes"
+        ],
+        "difficulty": "medium",
+        "type": "short_answer"
+      },
+      {
+        "id": "fa25f-7c",
+        "problem": "fa25f-7",
+        "label": "(c)",
+        "points": 2,
+        "topics": [
+          "bayes"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice"
+      },
+      {
+        "id": "fa25f-7d",
+        "problem": "fa25f-7",
+        "label": "(d)",
+        "points": 1,
+        "topics": [
+          "bayes"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice"
+      },
+      {
+        "id": "sp26f-1a",
+        "problem": "sp26f-1",
+        "label": "(a)",
+        "points": 2,
+        "topics": [
+          "iteration-chance"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer"
+      },
+      {
+        "id": "sp26f-1b",
+        "problem": "sp26f-1",
+        "label": "(b)",
+        "points": 2,
+        "topics": [
+          "iteration-chance"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer"
+      },
+      {
+        "id": "sp26f-1c",
+        "problem": "sp26f-1",
+        "label": "(c)",
+        "points": 2,
+        "topics": [
+          "iteration-chance"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice"
+      },
+      {
+        "id": "sp26f-1e-1",
+        "problem": "sp26f-1",
+        "label": "(e) i.",
+        "points": 1,
+        "topics": [
+          "bayes"
+        ],
+        "difficulty": "easy",
+        "type": "single_choice"
+      },
+      {
+        "id": "sp26f-1e-2",
+        "problem": "sp26f-1",
+        "label": "(e) ii.",
+        "points": 1,
+        "topics": [
+          "bayes"
+        ],
+        "difficulty": "easy",
+        "type": "single_choice"
+      },
+      {
+        "id": "sp26f-1f",
+        "problem": "sp26f-1",
+        "label": "(f)",
+        "points": 4,
+        "topics": [
+          "bayes"
+        ],
+        "difficulty": "hard",
+        "type": "short_answer"
+      },
+      {
+        "id": "sp26f-1g",
+        "problem": "sp26f-1",
+        "label": "(g)",
+        "points": 2,
+        "topics": [
+          "bayes"
+        ],
+        "difficulty": "easy",
+        "type": "single_choice"
+      },
+      {
+        "id": "sp26f-2a-1",
+        "problem": "sp26f-2",
+        "label": "(a) i.",
+        "points": 1,
+        "topics": [
+          "bootstrap-ci"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "a1"
+      },
+      {
+        "id": "sp26f-2a-2",
+        "problem": "sp26f-2",
+        "label": "(a) ii.",
+        "points": 1,
+        "topics": [
+          "bootstrap-ci"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "a2"
+      },
+      {
+        "id": "sp26f-2a-3",
+        "problem": "sp26f-2",
+        "label": "(a) iii.",
+        "points": 1,
+        "topics": [
+          "bootstrap-ci"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "a3"
+      },
+      {
+        "id": "sp26f-2b-1",
+        "problem": "sp26f-2",
+        "label": "(b) i.",
+        "points": 2,
+        "topics": [
+          "bootstrap-ci"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "b1"
+      },
+      {
+        "id": "sp26f-2b-2",
+        "problem": "sp26f-2",
+        "label": "(b) ii.",
+        "points": 2,
+        "topics": [
+          "bootstrap-ci"
+        ],
+        "difficulty": "medium",
+        "type": "short_answer",
+        "blank": "b2"
+      },
+      {
+        "id": "sp26f-2e",
+        "problem": "sp26f-2",
+        "label": "(e)",
+        "points": 3,
+        "topics": [
+          "bootstrap-ci"
+        ],
+        "difficulty": "medium",
+        "type": "multi_select"
+      },
+      {
+        "id": "sp26f-2g",
+        "problem": "sp26f-2",
+        "label": "(g)",
+        "points": 2,
+        "topics": [
+          "bootstrap-ci"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice"
+      },
+      {
+        "id": "sp26f-2h",
+        "problem": "sp26f-2",
+        "label": "(h)",
+        "points": 4,
+        "topics": [
+          "normal-clt"
+        ],
+        "difficulty": "hard",
+        "type": "short_answer"
+      },
+      {
+        "id": "sp26f-3a",
+        "problem": "sp26f-3",
+        "label": "(a)",
+        "points": 2,
+        "topics": [
+          "viz"
+        ],
+        "difficulty": "easy",
+        "type": "single_choice"
+      },
+      {
+        "id": "sp26f-3b",
+        "problem": "sp26f-3",
+        "label": "(b)",
+        "points": 3,
+        "topics": [
+          "viz"
+        ],
+        "difficulty": "medium",
+        "type": "short_answer"
+      },
+      {
+        "id": "sp26f-3c",
+        "problem": "sp26f-3",
+        "label": "(c)",
+        "points": 3,
+        "topics": [
+          "viz"
+        ],
+        "difficulty": "hard",
+        "type": "short_answer"
+      },
+      {
+        "id": "sp26f-3d",
+        "problem": "sp26f-3",
+        "label": "(d)",
+        "points": 4,
+        "topics": [
+          "functions-groups"
+        ],
+        "difficulty": "medium",
+        "type": "short_answer",
+        "blank": "d"
+      },
+      {
+        "id": "sp26f-3e",
+        "problem": "sp26f-3",
+        "label": "(e)",
+        "points": 2,
+        "topics": [
+          "regression"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice"
+      },
+      {
+        "id": "sp26f-4a-1",
+        "problem": "sp26f-4",
+        "label": "(a) i.",
+        "points": 1,
+        "topics": [
+          "regression"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "a1"
+      },
+      {
+        "id": "sp26f-4a-2",
+        "problem": "sp26f-4",
+        "label": "(a) ii.",
+        "points": 1,
+        "topics": [
+          "regression"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "a2"
+      },
+      {
+        "id": "sp26f-4a-3",
+        "problem": "sp26f-4",
+        "label": "(a) iii.",
+        "points": 1,
+        "topics": [
+          "regression"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "a3"
+      },
+      {
+        "id": "sp26f-4d",
+        "problem": "sp26f-4",
+        "label": "(d)",
+        "points": 4,
+        "topics": [
+          "residuals-inference"
+        ],
+        "difficulty": "medium",
+        "type": "multi_select"
+      },
+      {
+        "id": "sp26f-4f",
+        "problem": "sp26f-4",
+        "label": "(f)",
+        "points": 4,
+        "topics": [
+          "regression"
+        ],
+        "difficulty": "medium",
+        "type": "multi_select"
+      },
+      {
+        "id": "sp26f-4g",
+        "problem": "sp26f-4",
+        "label": "(g)",
+        "points": 2,
+        "topics": [
+          "classification"
+        ],
+        "difficulty": "easy",
+        "type": "single_choice"
+      },
+      {
+        "id": "sp26f-5b",
+        "problem": "sp26f-5",
+        "label": "(b)",
+        "points": 2,
+        "topics": [
+          "normal-clt"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice"
+      },
+      {
+        "id": "sp26f-5c",
+        "problem": "sp26f-5",
+        "label": "(c)",
+        "points": 3,
+        "topics": [
+          "functions-groups"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "c"
+      },
+      {
+        "id": "sp26f-5e",
+        "problem": "sp26f-5",
+        "label": "(e)",
+        "points": 2,
+        "topics": [
+          "tables"
+        ],
+        "difficulty": "easy",
+        "type": "single_choice",
+        "blank": "e",
+        "mono": true
+      },
+      {
+        "id": "sp26f-5f",
+        "problem": "sp26f-5",
+        "label": "(f)",
+        "points": 4,
+        "topics": [
+          "functions-groups"
+        ],
+        "difficulty": "medium",
+        "type": "short_answer",
+        "blank": "f"
+      },
+      {
+        "id": "sp26f-5g",
+        "problem": "sp26f-5",
+        "label": "(g)",
+        "points": 2,
+        "topics": [
+          "functions-groups",
+          "viz"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "g"
+      },
+      {
+        "id": "sp26f-5j",
+        "problem": "sp26f-5",
+        "label": "(j)",
+        "points": 2,
+        "topics": [
+          "classification"
+        ],
+        "difficulty": "easy",
+        "type": "single_choice"
+      },
+      {
+        "id": "sp26f-6b-1",
+        "problem": "sp26f-6",
+        "label": "(b) i.",
+        "points": 1,
+        "topics": [
+          "hypothesis-ab"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice"
+      },
+      {
+        "id": "sp26f-6b-2",
+        "problem": "sp26f-6",
+        "label": "(b) ii.",
+        "points": 1,
+        "topics": [
+          "hypothesis-ab"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice"
+      },
+      {
+        "id": "sp26f-6m",
+        "problem": "sp26f-6",
+        "label": "(c)",
+        "points": 4,
+        "topics": [
+          "functions-groups"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "m"
+      },
+      {
+        "id": "fa26mt1-1a",
+        "problem": "fa26mt1-1",
+        "label": "(a)",
+        "points": 2,
+        "topics": [
+          "causality"
+        ],
+        "difficulty": "easy",
+        "type": "single_choice"
+      },
+      {
+        "id": "fa26mt1-1b",
+        "problem": "fa26mt1-1",
+        "label": "(b)",
+        "points": 2,
+        "topics": [
+          "causality"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice"
+      },
+      {
+        "id": "fa26mt1-1c",
+        "problem": "fa26mt1-1",
+        "label": "(c)",
+        "points": 2,
+        "topics": [
+          "causality"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice"
+      },
+      {
+        "id": "fa26mt1-1d",
+        "problem": "fa26mt1-1",
+        "label": "(d)",
+        "points": 2,
+        "topics": [
+          "causality"
+        ],
+        "difficulty": "hard",
+        "type": "single_choice"
+      },
+      {
+        "id": "fa26mt1-2a",
+        "problem": "fa26mt1-2",
+        "label": "(a)",
+        "points": 4,
+        "topics": [
+          "expressions"
+        ],
+        "difficulty": "easy",
+        "type": "multi_select",
+        "mono": true
+      },
+      {
+        "id": "fa26mt1-2b",
+        "problem": "fa26mt1-2",
+        "label": "(b)",
+        "points": 3,
+        "topics": [
+          "expressions"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "b"
+      },
+      {
+        "id": "fa26mt1-2c",
+        "problem": "fa26mt1-2",
+        "label": "(c)",
+        "points": 2,
+        "topics": [
+          "expressions"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice",
+        "mono": true
+      },
+      {
+        "id": "fa26mt1-3a",
+        "problem": "fa26mt1-3",
+        "label": "(a)",
+        "points": 2,
+        "topics": [
+          "tables"
+        ],
+        "difficulty": "easy",
+        "type": "single_choice",
+        "mono": true
+      },
+      {
+        "id": "fa26mt1-3b-1",
+        "problem": "fa26mt1-3",
+        "label": "(b) i.",
+        "points": 2,
+        "topics": [
+          "tables"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "b1"
+      },
+      {
+        "id": "fa26mt1-3b-2",
+        "problem": "fa26mt1-3",
+        "label": "(b) ii.",
+        "points": 1,
+        "topics": [
+          "tables"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "b2"
+      },
+      {
+        "id": "fa26mt1-3b-3",
+        "problem": "fa26mt1-3",
+        "label": "(b) iii.",
+        "points": 1,
+        "topics": [
+          "tables"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "b3"
+      },
+      {
+        "id": "fa26mt1-3c-1",
+        "problem": "fa26mt1-3",
+        "label": "(c) i.",
+        "points": 1,
+        "topics": [
+          "tables"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "c1"
+      },
+      {
+        "id": "fa26mt1-3c-2",
+        "problem": "fa26mt1-3",
+        "label": "(c) ii.",
+        "points": 1,
+        "topics": [
+          "tables"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "c2"
+      },
+      {
+        "id": "fa26mt1-3c-3",
+        "problem": "fa26mt1-3",
+        "label": "(c) iii.",
+        "points": 1,
+        "topics": [
+          "tables"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "c3"
+      },
+      {
+        "id": "fa26mt1-3d",
+        "problem": "fa26mt1-3",
+        "label": "(d)",
+        "points": 6,
+        "topics": [
+          "tables"
+        ],
+        "difficulty": "medium",
+        "type": "multi_select",
+        "mono": true
+      },
+      {
+        "id": "fa26mt1-3e-1",
+        "problem": "fa26mt1-3",
+        "label": "(e) i.",
+        "points": 2,
+        "topics": [
+          "tables"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "e1"
+      },
+      {
+        "id": "fa26mt1-3e-2",
+        "problem": "fa26mt1-3",
+        "label": "(e) ii.",
+        "points": 1,
+        "topics": [
+          "tables"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "e2"
+      },
+      {
+        "id": "fa26mt1-3e-3",
+        "problem": "fa26mt1-3",
+        "label": "(e) iii.",
+        "points": 1,
+        "topics": [
+          "tables"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "e3"
+      },
+      {
+        "id": "fa26mt1-3e-4",
+        "problem": "fa26mt1-3",
+        "label": "(e) iv.",
+        "points": 2,
+        "topics": [
+          "tables"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "e4"
+      },
+      {
+        "id": "fa26mt1-4a-1",
+        "problem": "fa26mt1-4",
+        "label": "(a) i.",
+        "points": 2,
+        "topics": [
+          "viz"
+        ],
+        "difficulty": "easy",
+        "type": "single_choice"
+      },
+      {
+        "id": "fa26mt1-4a-2",
+        "problem": "fa26mt1-4",
+        "label": "(a) ii.",
+        "points": 2,
+        "topics": [
+          "viz"
+        ],
+        "difficulty": "easy",
+        "type": "single_choice"
+      },
+      {
+        "id": "fa26mt1-4b",
+        "problem": "fa26mt1-4",
+        "label": "(b)",
+        "points": 6,
+        "topics": [
+          "tables"
+        ],
+        "difficulty": "medium",
+        "type": "multi_select",
+        "mono": true
+      },
+      {
+        "id": "fa26mt1-4c-1",
+        "problem": "fa26mt1-4",
+        "label": "(c) i.",
+        "points": 2,
+        "topics": [
+          "tables"
+        ],
+        "difficulty": "medium",
+        "type": "short_answer",
+        "blank": "c1"
+      },
+      {
+        "id": "fa26mt1-4c-2",
+        "problem": "fa26mt1-4",
+        "label": "(c) ii.",
+        "points": 1,
+        "topics": [
+          "tables"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "c2"
+      },
+      {
+        "id": "fa26mt1-4c-3",
+        "problem": "fa26mt1-4",
+        "label": "(c) iii.",
+        "points": 2,
+        "topics": [
+          "tables"
+        ],
+        "difficulty": "medium",
+        "type": "short_answer",
+        "blank": "c3"
+      },
+      {
+        "id": "fa26mt1-4c-4",
+        "problem": "fa26mt1-4",
+        "label": "(c) iv.",
+        "points": 2,
+        "topics": [
+          "tables"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "c4"
+      },
+      {
+        "id": "fa26mt1-4d-1",
+        "problem": "fa26mt1-4",
+        "label": "(d) i.",
+        "points": 2,
+        "topics": [
+          "viz"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice"
+      },
+      {
+        "id": "fa26mt1-4d-2",
+        "problem": "fa26mt1-4",
+        "label": "(d) ii.",
+        "points": 2,
+        "topics": [
+          "viz"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice"
+      },
+      {
+        "id": "fa26mt1-4d-3",
+        "problem": "fa26mt1-4",
+        "label": "(d) iii.",
+        "points": 3,
+        "topics": [
+          "viz"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice"
+      },
+      {
+        "id": "fa26mt1-4d-4",
+        "problem": "fa26mt1-4",
+        "label": "(d) iv.",
+        "points": 2,
+        "topics": [
+          "viz"
+        ],
+        "difficulty": "medium",
+        "type": "short_answer"
+      },
+      {
+        "id": "fa26mt1-5a-1",
+        "problem": "fa26mt1-5",
+        "label": "(a) i.",
+        "points": 1,
+        "topics": [
+          "tables"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "a1"
+      },
+      {
+        "id": "fa26mt1-5a-2",
+        "problem": "fa26mt1-5",
+        "label": "(a) ii.",
+        "points": 2,
+        "topics": [
+          "tables"
+        ],
+        "difficulty": "medium",
+        "type": "short_answer",
+        "blank": "a2"
+      },
+      {
+        "id": "fa26mt1-5b-1",
+        "problem": "fa26mt1-5",
+        "label": "(b) i.",
+        "points": 2,
+        "topics": [
+          "expressions",
+          "tables"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "b1"
+      },
+      {
+        "id": "fa26mt1-5b-2",
+        "problem": "fa26mt1-5",
+        "label": "(b) ii.",
+        "points": 2,
+        "topics": [
+          "tables"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "b2"
+      },
+      {
+        "id": "fa26mt1-5c-1",
+        "problem": "fa26mt1-5",
+        "label": "(c) i.",
+        "points": 1,
+        "topics": [
+          "expressions"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "c1"
+      },
+      {
+        "id": "fa26mt1-5c-2",
+        "problem": "fa26mt1-5",
+        "label": "(c) ii.",
+        "points": 1,
+        "topics": [
+          "expressions"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "c2"
+      },
+      {
+        "id": "fa26mt1-5d",
+        "problem": "fa26mt1-5",
+        "label": "(d)",
+        "points": 2,
+        "topics": [
+          "functions-groups"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "d1"
+      },
+      {
+        "id": "sp26mt-1a",
+        "problem": "sp26mt-1",
+        "label": "(a)",
+        "points": 6,
+        "topics": [
+          "viz",
+          "causality"
+        ],
+        "difficulty": "medium",
+        "type": "multi_select"
+      },
+      {
+        "id": "sp26mt-1b",
+        "problem": "sp26mt-1",
+        "label": "(b)",
+        "points": 4,
+        "topics": [
+          "causality"
+        ],
+        "difficulty": "easy",
+        "type": "single_choice"
+      },
+      {
+        "id": "sp26mt-1c",
+        "problem": "sp26mt-1",
+        "label": "(c)",
+        "points": 2,
+        "topics": [
+          "causality"
+        ],
+        "difficulty": "easy",
+        "type": "single_choice"
+      },
+      {
+        "id": "sp26mt-1d",
+        "problem": "sp26mt-1",
+        "label": "(d)",
+        "points": 4,
+        "topics": [
+          "functions-groups",
+          "viz"
+        ],
+        "difficulty": "medium",
+        "type": "short_answer",
+        "blank": "d"
+      },
+      {
+        "id": "sp26mt-2a",
+        "problem": "sp26mt-2",
+        "label": "(a)",
+        "points": 2,
+        "topics": [
+          "expressions"
+        ],
+        "difficulty": "easy",
+        "type": "single_choice",
+        "blank": "a",
+        "mono": true
+      },
+      {
+        "id": "sp26mt-2b",
+        "problem": "sp26mt-2",
+        "label": "(b)",
+        "points": 6,
+        "topics": [
+          "tables"
+        ],
+        "difficulty": "hard",
+        "type": "short_answer",
+        "blank": "b"
+      },
+      {
+        "id": "sp26mt-2c",
+        "problem": "sp26mt-2",
+        "label": "(c)",
+        "points": 2,
+        "topics": [
+          "tables"
+        ],
+        "difficulty": "easy",
+        "type": "single_choice",
+        "blank": "c",
+        "mono": true
+      },
+      {
+        "id": "sp26mt-3a",
+        "problem": "sp26mt-3",
+        "label": "(a)",
+        "points": 2,
+        "topics": [
+          "tables"
+        ],
+        "difficulty": "medium",
+        "type": "multi_select"
+      },
+      {
+        "id": "sp26mt-3b",
+        "problem": "sp26mt-3",
+        "label": "(b)",
+        "points": 6,
+        "topics": [
+          "tables"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "b"
+      },
+      {
+        "id": "sp26mt-3c",
+        "problem": "sp26mt-3",
+        "label": "(c)",
+        "points": 2,
+        "topics": [
+          "tables"
+        ],
+        "difficulty": "easy",
+        "type": "single_choice",
+        "blank": "c",
+        "mono": true
+      },
+      {
+        "id": "sp26mt-3d",
+        "problem": "sp26mt-3",
+        "label": "(d)",
+        "points": 2,
+        "topics": [
+          "tables"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "d"
+      },
+      {
+        "id": "sp26mt-3e",
+        "problem": "sp26mt-3",
+        "label": "(e)",
+        "points": 8,
+        "topics": [
+          "functions-groups"
+        ],
+        "difficulty": "medium",
+        "type": "short_answer",
+        "blank": "e"
+      },
+      {
+        "id": "sp26mt-4a",
+        "problem": "sp26mt-4",
+        "label": "(a)",
+        "points": 2,
+        "topics": [
+          "viz"
+        ],
+        "difficulty": "easy",
+        "type": "single_choice"
+      },
+      {
+        "id": "sp26mt-4b",
+        "problem": "sp26mt-4",
+        "label": "(b)",
+        "points": 2,
+        "topics": [
+          "viz"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice"
+      },
+      {
+        "id": "sp26mt-4c",
+        "problem": "sp26mt-4",
+        "label": "(c)",
+        "points": 4,
+        "topics": [
+          "viz"
+        ],
+        "difficulty": "hard",
+        "type": "short_answer"
+      },
+      {
+        "id": "sp26mt-4d",
+        "problem": "sp26mt-4",
+        "label": "(d)",
+        "points": 4,
+        "topics": [
+          "viz"
+        ],
+        "difficulty": "medium",
+        "type": "short_answer"
+      },
+      {
+        "id": "sp26mt-4e-1",
+        "problem": "sp26mt-4",
+        "label": "(e) i.",
+        "points": 2,
+        "topics": [
+          "tables"
+        ],
+        "difficulty": "hard",
+        "type": "short_answer",
+        "blank": "e1"
+      },
+      {
+        "id": "sp26mt-4e-2",
+        "problem": "sp26mt-4",
+        "label": "(e) ii.",
+        "points": 2,
+        "topics": [
+          "tables"
+        ],
+        "difficulty": "hard",
+        "type": "short_answer",
+        "blank": "e2"
+      },
+      {
+        "id": "sp26mt-5a",
+        "problem": "sp26mt-5",
+        "label": "(a)",
+        "points": 4,
+        "topics": [
+          "causality",
+          "viz"
+        ],
+        "difficulty": "medium",
+        "type": "multi_select"
+      },
+      {
+        "id": "sp26mt-5b-1",
+        "problem": "sp26mt-5",
+        "label": "(b) i.",
+        "points": 2,
+        "topics": [
+          "tables"
+        ],
+        "difficulty": "medium",
+        "type": "short_answer",
+        "blank": "b1"
+      },
+      {
+        "id": "sp26mt-5b-2",
+        "problem": "sp26mt-5",
+        "label": "(b) ii.",
+        "points": 2,
+        "topics": [
+          "tables"
+        ],
+        "difficulty": "medium",
+        "type": "short_answer",
+        "blank": "b2"
+      },
+      {
+        "id": "sp26mt-5b-3",
+        "problem": "sp26mt-5",
+        "label": "(b) iii.",
+        "points": 2,
+        "topics": [
+          "functions-groups"
+        ],
+        "difficulty": "medium",
+        "type": "short_answer",
+        "blank": "b3"
+      },
+      {
+        "id": "sp26mt-6a",
+        "problem": "sp26mt-6",
+        "label": "(a)",
+        "points": 2,
+        "topics": [
+          "iteration-chance"
+        ],
+        "difficulty": "easy",
+        "type": "single_choice"
+      },
+      {
+        "id": "sp26mt-6b",
+        "problem": "sp26mt-6",
+        "label": "(b)",
+        "points": 2,
+        "topics": [
+          "iteration-chance"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice"
+      },
+      {
+        "id": "sp26mt-6c",
+        "problem": "sp26mt-6",
+        "label": "(c)",
+        "points": 4,
+        "topics": [
+          "iteration-chance"
+        ],
+        "difficulty": "medium",
+        "type": "short_answer"
+      },
+      {
+        "id": "sp26mt-6d",
+        "problem": "sp26mt-6",
+        "label": "(d)",
+        "points": 2,
+        "topics": [
+          "hypothesis-ab"
+        ],
+        "difficulty": "easy",
+        "type": "single_choice"
+      },
+      {
+        "id": "sp26mt-6e",
+        "problem": "sp26mt-6",
+        "label": "(e)",
+        "points": 2,
+        "topics": [
+          "hypothesis-ab"
+        ],
+        "difficulty": "easy",
+        "type": "single_choice"
+      },
+      {
+        "id": "sp26mt-6f",
+        "problem": "sp26mt-6",
+        "label": "(f)",
+        "points": 2,
+        "topics": [
+          "hypothesis-ab"
+        ],
+        "difficulty": "medium",
+        "type": "multi_select"
+      },
+      {
+        "id": "sp26mt-6g",
+        "problem": "sp26mt-6",
+        "label": "(g)",
+        "points": 8,
+        "topics": [
+          "iteration-chance",
+          "hypothesis-ab"
+        ],
+        "difficulty": "medium",
+        "type": "short_answer",
+        "blank": "g"
+      },
+      {
+        "id": "sp26mt-6h",
+        "problem": "sp26mt-6",
+        "label": "(h)",
+        "points": 4,
+        "topics": [
+          "hypothesis-ab"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "h"
+      },
+      {
+        "id": "sp26mt-6i",
+        "problem": "sp26mt-6",
+        "label": "(i)",
+        "points": 2,
+        "topics": [
+          "hypothesis-ab"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice"
+      },
+      {
+        "id": "fa25mt-1a",
+        "problem": "fa25mt-1",
+        "label": "(a)",
+        "points": 2,
+        "topics": [
+          "causality"
+        ],
+        "difficulty": "easy",
+        "type": "single_choice"
+      },
+      {
+        "id": "fa25mt-1b",
+        "problem": "fa25mt-1",
+        "label": "(b)",
+        "points": 1,
+        "topics": [
+          "functions-groups"
+        ],
+        "difficulty": "easy",
+        "type": "single_choice"
+      },
+      {
+        "id": "fa25mt-1c",
+        "problem": "fa25mt-1",
+        "label": "(c)",
+        "points": 3,
+        "topics": [
+          "expressions"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice",
+        "mono": true
+      },
+      {
+        "id": "fa25mt-1d",
+        "problem": "fa25mt-1",
+        "label": "(d)",
+        "points": 3,
+        "topics": [
+          "expressions"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice",
+        "mono": true
+      },
+      {
+        "id": "fa25mt-1e-1",
+        "problem": "fa25mt-1",
+        "label": "(e) i.",
+        "points": 1,
+        "topics": [
+          "sampling"
+        ],
+        "difficulty": "easy",
+        "type": "single_choice"
+      },
+      {
+        "id": "fa25mt-1e-2",
+        "problem": "fa25mt-1",
+        "label": "(e) ii.",
+        "points": 1,
+        "topics": [
+          "sampling"
+        ],
+        "difficulty": "easy",
+        "type": "single_choice"
+      },
+      {
+        "id": "fa25mt-1e-3",
+        "problem": "fa25mt-1",
+        "label": "(e) iii.",
+        "points": 1,
+        "topics": [
+          "sampling"
+        ],
+        "difficulty": "easy",
+        "type": "single_choice"
+      },
+      {
+        "id": "fa25mt-2a",
+        "problem": "fa25mt-2",
+        "label": "(a)",
+        "points": 5,
+        "topics": [
+          "tables"
+        ],
+        "difficulty": "medium",
+        "type": "multi_select"
+      },
+      {
+        "id": "fa25mt-2b",
+        "problem": "fa25mt-2",
+        "label": "(b)",
+        "points": 5,
+        "topics": [
+          "tables",
+          "hypothesis-ab"
+        ],
+        "difficulty": "medium",
+        "type": "multi_select"
+      },
+      {
+        "id": "fa25mt-2d-1",
+        "problem": "fa25mt-2",
+        "label": "(d) i.",
+        "points": 1,
+        "topics": [
+          "tables"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "d1"
+      },
+      {
+        "id": "fa25mt-2d-2",
+        "problem": "fa25mt-2",
+        "label": "(d) ii.",
+        "points": 1,
+        "topics": [
+          "tables"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "d2"
+      },
+      {
+        "id": "fa25mt-2d-3",
+        "problem": "fa25mt-2",
+        "label": "(d) iii.",
+        "points": 1,
+        "topics": [
+          "functions-groups"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "d3"
+      },
+      {
+        "id": "fa25mt-2d-4",
+        "problem": "fa25mt-2",
+        "label": "(d) iv.",
+        "points": 1,
+        "topics": [
+          "functions-groups"
+        ],
+        "difficulty": "medium",
+        "type": "short_answer",
+        "blank": "d4"
+      },
+      {
+        "id": "fa25mt-2d-5",
+        "problem": "fa25mt-2",
+        "label": "(d) v.",
+        "points": 1,
+        "topics": [
+          "tables"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "d5"
+      },
+      {
+        "id": "fa25mt-2d-6",
+        "problem": "fa25mt-2",
+        "label": "(d) vi.",
+        "points": 1,
+        "topics": [
+          "tables"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "d6"
+      },
+      {
+        "id": "fa25mt-2d-7",
+        "problem": "fa25mt-2",
+        "label": "(d) vii.",
+        "points": 1,
+        "topics": [
+          "tables"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "d7"
+      },
+      {
+        "id": "fa25mt-2d-8",
+        "problem": "fa25mt-2",
+        "label": "(d) viii.",
+        "points": 1,
+        "topics": [
+          "tables"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "d8"
+      },
+      {
+        "id": "fa25mt-3a",
+        "problem": "fa25mt-3",
+        "label": "(a)",
+        "points": 4,
+        "topics": [
+          "functions-groups",
+          "tables"
+        ],
+        "difficulty": "easy",
+        "type": "multi_select",
+        "mono": true
+      },
+      {
+        "id": "fa25mt-3b-1",
+        "problem": "fa25mt-3",
+        "label": "(b) i.",
+        "points": 1,
+        "topics": [
+          "functions-groups"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "b1"
+      },
+      {
+        "id": "fa25mt-3b-2",
+        "problem": "fa25mt-3",
+        "label": "(b) ii.",
+        "points": 1,
+        "topics": [
+          "functions-groups"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "b2"
+      },
+      {
+        "id": "fa25mt-3b-3",
+        "problem": "fa25mt-3",
+        "label": "(b) iii.",
+        "points": 1,
+        "topics": [
+          "expressions",
+          "tables"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "b3"
+      },
+      {
+        "id": "fa25mt-3c-1",
+        "problem": "fa25mt-3",
+        "label": "(c) i.",
+        "points": 3,
+        "topics": [
+          "viz"
+        ],
+        "difficulty": "easy",
+        "type": "single_choice"
+      },
+      {
+        "id": "fa25mt-3c-2",
+        "problem": "fa25mt-3",
+        "label": "(c) ii.",
+        "points": 2,
+        "topics": [
+          "viz"
+        ],
+        "difficulty": "easy",
+        "type": "single_choice"
+      },
+      {
+        "id": "fa25mt-3c-3",
+        "problem": "fa25mt-3",
+        "label": "(c) iii.",
+        "points": 2,
+        "topics": [
+          "viz"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice"
+      },
+      {
+        "id": "fa25mt-3c-4",
+        "problem": "fa25mt-3",
+        "label": "(c) iv.",
+        "points": 1,
+        "topics": [
+          "viz"
+        ],
+        "difficulty": "medium",
+        "type": "multi_select"
+      },
+      {
+        "id": "fa25mt-4a",
+        "problem": "fa25mt-4",
+        "label": "(a)",
+        "points": 4,
+        "topics": [
+          "iteration-chance"
+        ],
+        "difficulty": "medium",
+        "type": "short_answer"
+      },
+      {
+        "id": "fa25mt-4b",
+        "problem": "fa25mt-4",
+        "label": "(b)",
+        "points": 4,
+        "topics": [
+          "viz"
+        ],
+        "difficulty": "easy",
+        "type": "single_choice"
+      },
+      {
+        "id": "fa25mt-4d-1",
+        "problem": "fa25mt-4",
+        "label": "(d) i.",
+        "points": 1,
+        "topics": [
+          "expressions"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "d1"
+      },
+      {
+        "id": "fa25mt-4d-2",
+        "problem": "fa25mt-4",
+        "label": "(d) ii.",
+        "points": 1,
+        "topics": [
+          "sampling"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "d2"
+      },
+      {
+        "id": "fa25mt-4d-3",
+        "problem": "fa25mt-4",
+        "label": "(d) iii.",
+        "points": 1,
+        "topics": [
+          "sampling"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "d3"
+      },
+      {
+        "id": "fa25mt-4d-4",
+        "problem": "fa25mt-4",
+        "label": "(d) iv.",
+        "points": 1,
+        "topics": [
+          "expressions"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "d4"
+      },
+      {
+        "id": "fa25mt-4d-5",
+        "problem": "fa25mt-4",
+        "label": "(d) v.",
+        "points": 1,
+        "topics": [
+          "expressions"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "d5"
+      },
+      {
+        "id": "fa25mt-4d-6",
+        "problem": "fa25mt-4",
+        "label": "(d) vi.",
+        "points": 1,
+        "topics": [
+          "iteration-chance"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "d6"
+      },
+      {
+        "id": "fa25mt-4d-7",
+        "problem": "fa25mt-4",
+        "label": "(d) vii.",
+        "points": 1,
+        "topics": [
+          "iteration-chance"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "d7"
+      },
+      {
+        "id": "fa25mt-5a",
+        "problem": "fa25mt-5",
+        "label": "(a)",
+        "points": 4,
+        "topics": [
+          "hypothesis-ab"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice"
+      },
+      {
+        "id": "fa25mt-5b",
+        "problem": "fa25mt-5",
+        "label": "(b)",
+        "points": 3,
+        "topics": [
+          "hypothesis-ab"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice"
+      },
+      {
+        "id": "fa25mt-5d",
+        "problem": "fa25mt-5",
+        "label": "(d)",
+        "points": 3,
+        "topics": [
+          "hypothesis-ab"
+        ],
+        "difficulty": "hard",
+        "type": "single_choice"
+      },
+      {
+        "id": "fa25mt-5e",
+        "problem": "fa25mt-5",
+        "label": "(e)",
+        "points": 2,
+        "topics": [
+          "hypothesis-ab"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice"
+      },
+      {
+        "id": "fa25mt-5f",
+        "problem": "fa25mt-5",
+        "label": "(f)",
+        "points": 2,
+        "topics": [
+          "hypothesis-ab"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice"
+      },
+      {
+        "id": "fa26mt2-1a",
+        "problem": "fa26mt2-1",
+        "label": "(a)",
+        "points": 1,
+        "topics": [
+          "sampling"
+        ],
+        "difficulty": "easy",
+        "type": "single_choice"
+      },
+      {
+        "id": "fa26mt2-1b",
+        "problem": "fa26mt2-1",
+        "label": "(b)",
+        "points": 2,
+        "topics": [
+          "normal-clt"
+        ],
+        "difficulty": "hard",
+        "type": "single_choice"
+      },
+      {
+        "id": "fa26mt2-1c",
+        "problem": "fa26mt2-1",
+        "label": "(c)",
+        "points": 2,
+        "topics": [
+          "normal-clt"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice"
+      },
+      {
+        "id": "fa26mt2-1d",
+        "problem": "fa26mt2-1",
+        "label": "(d)",
+        "points": 2,
+        "topics": [
+          "normal-clt"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice"
+      },
+      {
+        "id": "fa26mt2-1e",
+        "problem": "fa26mt2-1",
+        "label": "(e)",
+        "points": 2,
+        "topics": [
+          "iteration-chance"
+        ],
+        "difficulty": "easy",
+        "type": "single_choice"
+      },
+      {
+        "id": "fa26mt2-1f",
+        "problem": "fa26mt2-1",
+        "label": "(f)",
+        "points": 2,
+        "topics": [
+          "iteration-chance"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice"
+      },
+      {
+        "id": "fa26mt2-1g",
+        "problem": "fa26mt2-1",
+        "label": "(g)",
+        "points": 2,
+        "topics": [
+          "iteration-chance"
+        ],
+        "difficulty": "medium",
+        "type": "short_answer"
+      },
+      {
+        "id": "fa26mt2-1h",
+        "problem": "fa26mt2-1",
+        "label": "(h)",
+        "points": 3,
+        "topics": [
+          "iteration-chance"
+        ],
+        "difficulty": "medium",
+        "type": "short_answer",
+        "blank": "h"
+      },
+      {
+        "id": "fa26mt2-1i-1",
+        "problem": "fa26mt2-1",
+        "label": "(i) i.",
+        "points": 1,
+        "topics": [
+          "iteration-chance"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "i1"
+      },
+      {
+        "id": "fa26mt2-1i-2",
+        "problem": "fa26mt2-1",
+        "label": "(i) ii.",
+        "points": 1,
+        "topics": [
+          "iteration-chance"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice",
+        "blank": "i2"
+      },
+      {
+        "id": "fa26mt2-1i-3",
+        "problem": "fa26mt2-1",
+        "label": "(i) iii.",
+        "points": 1,
+        "topics": [
+          "iteration-chance"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice",
+        "blank": "i3"
+      },
+      {
+        "id": "fa26mt2-1i-4",
+        "problem": "fa26mt2-1",
+        "label": "(i) iv.",
+        "points": 1,
+        "topics": [
+          "expressions"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "i4"
+      },
+      {
+        "id": "fa26mt2-2a",
+        "problem": "fa26mt2-2",
+        "label": "(a)",
+        "points": 3,
+        "topics": [
+          "hypothesis-ab"
+        ],
+        "difficulty": "medium",
+        "type": "multi_select"
+      },
+      {
+        "id": "fa26mt2-2b",
+        "problem": "fa26mt2-2",
+        "label": "(b)",
+        "points": 3,
+        "topics": [
+          "hypothesis-ab"
+        ],
+        "difficulty": "easy",
+        "type": "single_choice"
+      },
+      {
+        "id": "fa26mt2-2d",
+        "problem": "fa26mt2-2",
+        "label": "(d)",
+        "points": 2,
+        "topics": [
+          "hypothesis-ab"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "d"
+      },
+      {
+        "id": "fa26mt2-2e-1",
+        "problem": "fa26mt2-2",
+        "label": "(e) i.",
+        "points": 2,
+        "topics": [
+          "hypothesis-ab"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "e1"
+      },
+      {
+        "id": "fa26mt2-2e-2",
+        "problem": "fa26mt2-2",
+        "label": "(e) ii.",
+        "points": 2,
+        "topics": [
+          "hypothesis-ab"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "e2"
+      },
+      {
+        "id": "fa26mt2-2e-3",
+        "problem": "fa26mt2-2",
+        "label": "(e) iii.",
+        "points": 2,
+        "topics": [
+          "hypothesis-ab"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "e3"
+      },
+      {
+        "id": "fa26mt2-2f",
+        "problem": "fa26mt2-2",
+        "label": "(f)",
+        "points": 5,
+        "topics": [
+          "hypothesis-ab"
+        ],
+        "difficulty": "medium",
+        "type": "multi_select"
+      },
+      {
+        "id": "fa26mt2-3b",
+        "problem": "fa26mt2-3",
+        "label": "(b)",
+        "points": 3,
+        "topics": [
+          "hypothesis-ab"
+        ],
+        "difficulty": "easy",
+        "type": "single_choice"
+      },
+      {
+        "id": "fa26mt2-3c-1",
+        "problem": "fa26mt2-3",
+        "label": "(c) i.",
+        "points": 1,
+        "topics": [
+          "functions-groups"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice",
+        "blank": "c1",
+        "mono": true
+      },
+      {
+        "id": "fa26mt2-3c-2",
+        "problem": "fa26mt2-3",
+        "label": "(c) ii.",
+        "points": 1,
+        "topics": [
+          "functions-groups"
+        ],
+        "difficulty": "easy",
+        "type": "single_choice",
+        "blank": "c2",
+        "mono": true
+      },
+      {
+        "id": "fa26mt2-3c-3",
+        "problem": "fa26mt2-3",
+        "label": "(c) iii.",
+        "points": 2,
+        "topics": [
+          "functions-groups"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "c3"
+      },
+      {
+        "id": "fa26mt2-3c-4",
+        "problem": "fa26mt2-3",
+        "label": "(c) iv.",
+        "points": 1,
+        "topics": [
+          "functions-groups"
+        ],
+        "difficulty": "easy",
+        "type": "single_choice",
+        "blank": "c4",
+        "mono": true
+      },
+      {
+        "id": "fa26mt2-3c-5",
+        "problem": "fa26mt2-3",
+        "label": "(c) v.",
+        "points": 1,
+        "topics": [
+          "functions-groups"
+        ],
+        "difficulty": "medium",
+        "type": "multi_select"
+      },
+      {
+        "id": "fa26mt2-3e",
+        "problem": "fa26mt2-3",
+        "label": "(e)",
+        "points": 4,
+        "topics": [
+          "hypothesis-ab"
+        ],
+        "difficulty": "easy",
+        "type": "multi_select"
+      },
+      {
+        "id": "fa26mt2-4a",
+        "problem": "fa26mt2-4",
+        "label": "(a)",
+        "points": 5,
+        "topics": [
+          "functions-groups"
+        ],
+        "difficulty": "medium",
+        "type": "short_answer",
+        "blank": "a"
+      },
+      {
+        "id": "fa26mt2-4b",
+        "problem": "fa26mt2-4",
+        "label": "(b)",
+        "points": 5,
+        "topics": [
+          "functions-groups"
+        ],
+        "difficulty": "medium",
+        "type": "short_answer",
+        "blank": "b"
+      },
+      {
+        "id": "fa26mt2-4c-1",
+        "problem": "fa26mt2-4",
+        "label": "(c) i.",
+        "points": 1,
+        "topics": [
+          "functions-groups"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "c1"
+      },
+      {
+        "id": "fa26mt2-4c-2",
+        "problem": "fa26mt2-4",
+        "label": "(c) ii.",
+        "points": 3,
+        "topics": [
+          "functions-groups"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "c2"
+      },
+      {
+        "id": "fa26mt2-5a-1",
+        "problem": "fa26mt2-5",
+        "label": "(a) i.",
+        "points": 1,
+        "topics": [
+          "bootstrap-ci"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice"
+      },
+      {
+        "id": "fa26mt2-5a-2",
+        "problem": "fa26mt2-5",
+        "label": "(a) ii.",
+        "points": 1,
+        "topics": [
+          "bootstrap-ci"
+        ],
+        "difficulty": "easy",
+        "type": "single_choice",
+        "blank": "a2"
+      },
+      {
+        "id": "fa26mt2-5a-3",
+        "problem": "fa26mt2-5",
+        "label": "(a) iii.",
+        "points": 2,
+        "topics": [
+          "bootstrap-ci"
+        ],
+        "difficulty": "easy",
+        "type": "single_choice",
+        "blank": "a3",
+        "mono": true
+      },
+      {
+        "id": "fa26mt2-5a-4",
+        "problem": "fa26mt2-5",
+        "label": "(a) iv.",
+        "points": 2,
+        "topics": [
+          "bootstrap-ci"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "a4"
+      },
+      {
+        "id": "fa26mt2-5b",
+        "problem": "fa26mt2-5",
+        "label": "(b)",
+        "points": 2,
+        "topics": [
+          "normal-clt"
+        ],
+        "difficulty": "easy",
+        "type": "single_choice"
+      },
+      {
+        "id": "fa26mt2-5c",
+        "problem": "fa26mt2-5",
+        "label": "(c)",
+        "points": 2,
+        "topics": [
+          "bootstrap-ci"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "c"
+      },
+      {
+        "id": "fa26mt2-5d-1",
+        "problem": "fa26mt2-5",
+        "label": "(d) i.",
+        "points": 2,
+        "topics": [
+          "bootstrap-ci"
+        ],
+        "difficulty": "easy",
+        "type": "single_choice"
+      },
+      {
+        "id": "fa26mt2-5d-2",
+        "problem": "fa26mt2-5",
+        "label": "(d) ii.",
+        "points": 2,
+        "topics": [
+          "bootstrap-ci"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice"
+      },
+      {
+        "id": "fa26mt2-5e",
+        "problem": "fa26mt2-5",
+        "label": "(e)",
+        "points": 4,
+        "topics": [
+          "normal-clt"
+        ],
+        "difficulty": "hard",
+        "type": "short_answer"
+      },
+      {
+        "id": "tb1-1a",
+        "problem": "tb1-1",
+        "label": "(a)",
+        "points": 4,
+        "topics": [
+          "viz"
+        ],
+        "difficulty": "easy",
+        "type": "single_choice"
+      },
+      {
+        "id": "tb1-1b",
+        "problem": "tb1-1",
+        "label": "(b)",
+        "points": 4,
+        "topics": [
+          "causality"
+        ],
+        "difficulty": "easy",
+        "type": "single_choice"
+      },
+      {
+        "id": "tb1-1c",
+        "problem": "tb1-1",
+        "label": "(c)",
+        "points": 4,
+        "topics": [
+          "causality"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice"
+      },
+      {
+        "id": "tb1-2a",
+        "problem": "tb1-2",
+        "label": "(a)",
+        "points": 4,
+        "topics": [
+          "expressions"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "a"
+      },
+      {
+        "id": "tb1-2b",
+        "problem": "tb1-2",
+        "label": "(b)",
+        "points": 4,
+        "topics": [
+          "expressions"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice",
+        "mono": true
+      },
+      {
+        "id": "tb1-2c",
+        "problem": "tb1-2",
+        "label": "(c)",
+        "points": 4,
+        "topics": [
+          "expressions"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer"
+      },
+      {
+        "id": "tb1-3a-1",
+        "problem": "tb1-3",
+        "label": "(a) i.",
+        "points": 2,
+        "topics": [
+          "tables"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "a"
+      },
+      {
+        "id": "tb1-3a-2",
+        "problem": "tb1-3",
+        "label": "(a) ii.",
+        "points": 4,
+        "topics": [
+          "tables"
+        ],
+        "difficulty": "medium",
+        "type": "short_answer",
+        "blank": "b"
+      },
+      {
+        "id": "tb1-3a-3",
+        "problem": "tb1-3",
+        "label": "(a) iii.",
+        "points": 2,
+        "topics": [
+          "tables"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "c"
+      },
+      {
+        "id": "tb1-3b",
+        "problem": "tb1-3",
+        "label": "(b)",
+        "points": 4,
+        "topics": [
+          "tables"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice",
+        "mono": true
+      },
+      {
+        "id": "tb1-3c",
+        "problem": "tb1-3",
+        "label": "(c)",
+        "points": 4,
+        "topics": [
+          "tables"
+        ],
+        "difficulty": "easy",
+        "type": "single_choice"
+      },
+      {
+        "id": "tb1-4a",
+        "problem": "tb1-4",
+        "label": "(a)",
+        "points": 4,
+        "topics": [
+          "viz"
+        ],
+        "difficulty": "medium",
+        "type": "short_answer"
+      },
+      {
+        "id": "tb1-4b",
+        "problem": "tb1-4",
+        "label": "(b)",
+        "points": 4,
+        "topics": [
+          "viz"
+        ],
+        "difficulty": "medium",
+        "type": "short_answer"
+      },
+      {
+        "id": "tb1-4c",
+        "problem": "tb1-4",
+        "label": "(c)",
+        "points": 4,
+        "topics": [
+          "viz"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice"
+      },
+      {
+        "id": "tb1-5a",
+        "problem": "tb1-5",
+        "label": "(a)",
+        "points": 4,
+        "topics": [
+          "functions-groups"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "a"
+      },
+      {
+        "id": "tb1-5b",
+        "problem": "tb1-5",
+        "label": "(b)",
+        "points": 4,
+        "topics": [
+          "functions-groups"
+        ],
+        "difficulty": "medium",
+        "type": "short_answer",
+        "blank": "b"
+      },
+      {
+        "id": "tb1-5c",
+        "problem": "tb1-5",
+        "label": "(c)",
+        "points": 4,
+        "topics": [
+          "functions-groups"
+        ],
+        "difficulty": "medium",
+        "type": "short_answer",
+        "blank": "c"
+      },
+      {
+        "id": "tb1-5d",
+        "problem": "tb1-5",
+        "label": "(d)",
+        "points": 4,
+        "topics": [
+          "functions-groups"
+        ],
+        "difficulty": "easy",
+        "type": "single_choice"
+      },
+      {
+        "id": "tb3-1a-1",
+        "problem": "tb3-1",
+        "label": "(a) i.",
+        "points": 2,
+        "topics": [
+          "normal-clt",
+          "regression"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "a1"
+      },
+      {
+        "id": "tb3-1a-2",
+        "problem": "tb3-1",
+        "label": "(a) ii.",
+        "points": 2,
+        "topics": [
+          "regression"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "a2"
+      },
+      {
+        "id": "tb3-1b",
+        "problem": "tb3-1",
+        "label": "(b)",
+        "points": 4,
+        "topics": [
+          "regression"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice"
+      },
+      {
+        "id": "tb3-1c",
+        "problem": "tb3-1",
+        "label": "(c)",
+        "points": 4,
+        "topics": [
+          "regression"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice"
+      },
+      {
+        "id": "tb3-1d",
+        "problem": "tb3-1",
+        "label": "(d)",
+        "points": 4,
+        "topics": [
+          "regression"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice"
+      },
+      {
+        "id": "tb3-2a",
+        "problem": "tb3-2",
+        "label": "(a)",
+        "points": 4,
+        "topics": [
+          "regression"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "a"
+      },
+      {
+        "id": "tb3-2b",
+        "problem": "tb3-2",
+        "label": "(b)",
+        "points": 4,
+        "topics": [
+          "residuals-inference"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice"
+      },
+      {
+        "id": "tb3-2c",
+        "problem": "tb3-2",
+        "label": "(c)",
+        "points": 4,
+        "topics": [
+          "residuals-inference"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice"
+      },
+      {
+        "id": "tb3-3a",
+        "problem": "tb3-3",
+        "label": "(a)",
+        "points": 4,
+        "topics": [
+          "residuals-inference"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "a"
+      },
+      {
+        "id": "tb3-3b",
+        "problem": "tb3-3",
+        "label": "(b)",
+        "points": 4,
+        "topics": [
+          "residuals-inference"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice"
+      },
+      {
+        "id": "tb3-3c",
+        "problem": "tb3-3",
+        "label": "(c)",
+        "points": 4,
+        "topics": [
+          "residuals-inference"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice"
+      },
+      {
+        "id": "tb3-4a",
+        "problem": "tb3-4",
+        "label": "(a)",
+        "points": 4,
+        "topics": [
+          "classification"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "a"
+      },
+      {
+        "id": "tb3-4b",
+        "problem": "tb3-4",
+        "label": "(b)",
+        "points": 4,
+        "topics": [
+          "classification"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice"
+      },
+      {
+        "id": "tb3-4c",
+        "problem": "tb3-4",
+        "label": "(c)",
+        "points": 4,
+        "topics": [
+          "classification"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice"
+      },
+      {
+        "id": "tb3-5a",
+        "problem": "tb3-5",
+        "label": "(a)",
+        "points": 4,
+        "topics": [
+          "bayes"
+        ],
+        "difficulty": "medium",
+        "type": "short_answer"
+      },
+      {
+        "id": "tb3-5b",
+        "problem": "tb3-5",
+        "label": "(b)",
+        "points": 4,
+        "topics": [
+          "bayes"
+        ],
+        "difficulty": "hard",
+        "type": "single_choice"
+      },
+      {
+        "id": "tb3-5c",
+        "problem": "tb3-5",
+        "label": "(c)",
+        "points": 4,
+        "topics": [
+          "bayes"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice"
+      },
+      {
+        "id": "tb2-1a",
+        "problem": "tb2-1",
+        "label": "(a)",
+        "points": 4,
+        "topics": [
+          "sampling"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "a"
+      },
+      {
+        "id": "tb2-1b",
+        "problem": "tb2-1",
+        "label": "(b)",
+        "points": 4,
+        "topics": [
+          "iteration-chance",
+          "sampling"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "b"
+      },
+      {
+        "id": "tb2-1c",
+        "problem": "tb2-1",
+        "label": "(c)",
+        "points": 4,
+        "topics": [
+          "sampling"
+        ],
+        "difficulty": "easy",
+        "type": "single_choice"
+      },
+      {
+        "id": "tb2-2a",
+        "problem": "tb2-2",
+        "label": "(a)",
+        "points": 4,
+        "topics": [
+          "hypothesis-ab"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "a"
+      },
+      {
+        "id": "tb2-2b",
+        "problem": "tb2-2",
+        "label": "(b)",
+        "points": 4,
+        "topics": [
+          "hypothesis-ab"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "b"
+      },
+      {
+        "id": "tb2-2c",
+        "problem": "tb2-2",
+        "label": "(c)",
+        "points": 4,
+        "topics": [
+          "hypothesis-ab"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer"
+      },
+      {
+        "id": "tb2-2d",
+        "problem": "tb2-2",
+        "label": "(d)",
+        "points": 4,
+        "topics": [
+          "hypothesis-ab"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice"
+      },
+      {
+        "id": "tb2-3a",
+        "problem": "tb2-3",
+        "label": "(a)",
+        "points": 4,
+        "topics": [
+          "hypothesis-ab"
+        ],
+        "difficulty": "easy",
+        "type": "single_choice",
+        "blank": "a",
+        "mono": true
+      },
+      {
+        "id": "tb2-3b",
+        "problem": "tb2-3",
+        "label": "(b)",
+        "points": 4,
+        "topics": [
+          "causality",
+          "hypothesis-ab"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice"
+      },
+      {
+        "id": "tb2-3c",
+        "problem": "tb2-3",
+        "label": "(c)",
+        "points": 4,
+        "topics": [
+          "hypothesis-ab"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice"
+      },
+      {
+        "id": "tb2-4a",
+        "problem": "tb2-4",
+        "label": "(a)",
+        "points": 4,
+        "topics": [
+          "bootstrap-ci"
+        ],
+        "difficulty": "medium",
+        "type": "short_answer"
+      },
+      {
+        "id": "tb2-4b",
+        "problem": "tb2-4",
+        "label": "(b)",
+        "points": 4,
+        "topics": [
+          "bootstrap-ci"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "b"
+      },
+      {
+        "id": "tb2-4c-1",
+        "problem": "tb2-4",
+        "label": "(c) i.",
+        "points": 2,
+        "topics": [
+          "bootstrap-ci"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "c1"
+      },
+      {
+        "id": "tb2-4c-2",
+        "problem": "tb2-4",
+        "label": "(c) ii.",
+        "points": 2,
+        "topics": [
+          "bootstrap-ci"
+        ],
+        "difficulty": "easy",
+        "type": "short_answer",
+        "blank": "c2"
+      },
+      {
+        "id": "tb2-4d",
+        "problem": "tb2-4",
+        "label": "(d)",
+        "points": 4,
+        "topics": [
+          "bootstrap-ci"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice"
+      },
+      {
+        "id": "tb2-5a",
+        "problem": "tb2-5",
+        "label": "(a)",
+        "points": 4,
+        "topics": [
+          "normal-clt"
+        ],
+        "difficulty": "easy",
+        "type": "single_choice"
+      },
+      {
+        "id": "tb2-5b",
+        "problem": "tb2-5",
+        "label": "(b)",
+        "points": 4,
+        "topics": [
+          "normal-clt"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice"
+      },
+      {
+        "id": "tb2-5c",
+        "problem": "tb2-5",
+        "label": "(c)",
+        "points": 4,
+        "topics": [
+          "normal-clt"
+        ],
+        "difficulty": "hard",
+        "type": "short_answer"
+      },
+      {
+        "id": "tb2-5d",
+        "problem": "tb2-5",
+        "label": "(d)",
+        "points": 4,
+        "topics": [
+          "normal-clt"
+        ],
+        "difficulty": "medium",
+        "type": "single_choice"
+      }
+    ],
+    "auto_gradable": [
+      "fa25f-1a",
+      "fa25f-1b-1",
+      "fa25f-1b-2",
+      "fa25f-1c",
+      "fa25f-1d-1",
+      "fa25f-1d-2",
+      "fa25f-2a-1",
+      "fa25f-2a-2",
+      "fa25f-2a-3",
+      "fa25f-2b",
+      "fa25f-2c",
+      "fa25f-3a",
+      "fa25f-3b-1",
+      "fa25f-3b-2",
+      "fa25f-3b-3",
+      "fa25f-3c",
+      "fa25f-4a-1",
+      "fa25f-4a-2",
+      "fa25f-4a-3",
+      "fa25f-4b-1",
+      "fa25f-4b-2",
+      "fa25f-5b-1",
+      "fa25f-5b-2",
+      "fa25f-5c-2",
+      "fa25f-5c-3",
+      "fa25f-6b",
+      "fa25f-6c",
+      "fa25f-6d",
+      "fa25f-6f",
+      "fa25f-7a",
+      "fa25f-7b",
+      "fa25f-7c",
+      "fa25f-7d",
+      "sp26f-1a",
+      "sp26f-1b",
+      "sp26f-1c",
+      "sp26f-1e-1",
+      "sp26f-1e-2",
+      "sp26f-1f",
+      "sp26f-1g",
+      "sp26f-2a-1",
+      "sp26f-2a-2",
+      "sp26f-2a-3",
+      "sp26f-2b-1",
+      "sp26f-2b-2",
+      "sp26f-2e",
+      "sp26f-2g",
+      "sp26f-2h",
+      "sp26f-3a",
+      "sp26f-3b",
+      "sp26f-3c",
+      "sp26f-3d",
+      "sp26f-3e",
+      "sp26f-4a-1",
+      "sp26f-4a-2",
+      "sp26f-4a-3",
+      "sp26f-4d",
+      "sp26f-4f",
+      "sp26f-4g",
+      "sp26f-5b",
+      "sp26f-5c",
+      "sp26f-5e",
+      "sp26f-5f",
+      "sp26f-5g",
+      "sp26f-5j",
+      "sp26f-6b-1",
+      "sp26f-6b-2",
+      "sp26f-6m",
+      "fa26mt1-1a",
+      "fa26mt1-1b",
+      "fa26mt1-1c",
+      "fa26mt1-1d",
+      "fa26mt1-2a",
+      "fa26mt1-2b",
+      "fa26mt1-2c",
+      "fa26mt1-3a",
+      "fa26mt1-3b-1",
+      "fa26mt1-3b-2",
+      "fa26mt1-3b-3",
+      "fa26mt1-3c-1",
+      "fa26mt1-3c-2",
+      "fa26mt1-3c-3",
+      "fa26mt1-3d",
+      "fa26mt1-3e-1",
+      "fa26mt1-3e-2",
+      "fa26mt1-3e-3",
+      "fa26mt1-3e-4",
+      "fa26mt1-4a-1",
+      "fa26mt1-4a-2",
+      "fa26mt1-4b",
+      "fa26mt1-4c-1",
+      "fa26mt1-4c-2",
+      "fa26mt1-4c-3",
+      "fa26mt1-4c-4",
+      "fa26mt1-4d-1",
+      "fa26mt1-4d-2",
+      "fa26mt1-4d-3",
+      "fa26mt1-4d-4",
+      "fa26mt1-5a-1",
+      "fa26mt1-5a-2",
+      "fa26mt1-5b-1",
+      "fa26mt1-5b-2",
+      "fa26mt1-5c-1",
+      "fa26mt1-5c-2",
+      "fa26mt1-5d",
+      "sp26mt-1a",
+      "sp26mt-1b",
+      "sp26mt-1c",
+      "sp26mt-1d",
+      "sp26mt-2a",
+      "sp26mt-2b",
+      "sp26mt-2c",
+      "sp26mt-3a",
+      "sp26mt-3b",
+      "sp26mt-3c",
+      "sp26mt-3d",
+      "sp26mt-3e",
+      "sp26mt-4a",
+      "sp26mt-4b",
+      "sp26mt-4c",
+      "sp26mt-4d",
+      "sp26mt-4e-1",
+      "sp26mt-4e-2",
+      "sp26mt-5a",
+      "sp26mt-5b-1",
+      "sp26mt-5b-2",
+      "sp26mt-5b-3",
+      "sp26mt-6a",
+      "sp26mt-6b",
+      "sp26mt-6c",
+      "sp26mt-6d",
+      "sp26mt-6e",
+      "sp26mt-6f",
+      "sp26mt-6g",
+      "sp26mt-6h",
+      "sp26mt-6i",
+      "fa25mt-1a",
+      "fa25mt-1b",
+      "fa25mt-1c",
+      "fa25mt-1d",
+      "fa25mt-1e-1",
+      "fa25mt-1e-2",
+      "fa25mt-1e-3",
+      "fa25mt-2a",
+      "fa25mt-2b",
+      "fa25mt-2d-1",
+      "fa25mt-2d-2",
+      "fa25mt-2d-3",
+      "fa25mt-2d-4",
+      "fa25mt-2d-5",
+      "fa25mt-2d-6",
+      "fa25mt-2d-7",
+      "fa25mt-2d-8",
+      "fa25mt-3a",
+      "fa25mt-3b-1",
+      "fa25mt-3b-2",
+      "fa25mt-3b-3",
+      "fa25mt-3c-1",
+      "fa25mt-3c-2",
+      "fa25mt-3c-3",
+      "fa25mt-3c-4",
+      "fa25mt-4a",
+      "fa25mt-4b",
+      "fa25mt-4d-1",
+      "fa25mt-4d-2",
+      "fa25mt-4d-3",
+      "fa25mt-4d-4",
+      "fa25mt-4d-5",
+      "fa25mt-4d-6",
+      "fa25mt-4d-7",
+      "fa25mt-5a",
+      "fa25mt-5b",
+      "fa25mt-5d",
+      "fa25mt-5e",
+      "fa25mt-5f",
+      "fa26mt2-1a",
+      "fa26mt2-1b",
+      "fa26mt2-1c",
+      "fa26mt2-1d",
+      "fa26mt2-1e",
+      "fa26mt2-1f",
+      "fa26mt2-1g",
+      "fa26mt2-1h",
+      "fa26mt2-1i-1",
+      "fa26mt2-1i-2",
+      "fa26mt2-1i-3",
+      "fa26mt2-1i-4",
+      "fa26mt2-2a",
+      "fa26mt2-2b",
+      "fa26mt2-2d",
+      "fa26mt2-2e-1",
+      "fa26mt2-2e-2",
+      "fa26mt2-2e-3",
+      "fa26mt2-2f",
+      "fa26mt2-3b",
+      "fa26mt2-3c-1",
+      "fa26mt2-3c-2",
+      "fa26mt2-3c-3",
+      "fa26mt2-3c-4",
+      "fa26mt2-3c-5",
+      "fa26mt2-3e",
+      "fa26mt2-4a",
+      "fa26mt2-4b",
+      "fa26mt2-4c-1",
+      "fa26mt2-4c-2",
+      "fa26mt2-5a-1",
+      "fa26mt2-5a-2",
+      "fa26mt2-5a-3",
+      "fa26mt2-5a-4",
+      "fa26mt2-5b",
+      "fa26mt2-5c",
+      "fa26mt2-5d-1",
+      "fa26mt2-5d-2",
+      "fa26mt2-5e",
+      "tb1-1a",
+      "tb1-1b",
+      "tb1-1c",
+      "tb1-2a",
+      "tb1-2b",
+      "tb1-2c",
+      "tb1-3a-1",
+      "tb1-3a-2",
+      "tb1-3a-3",
+      "tb1-3b",
+      "tb1-3c",
+      "tb1-4a",
+      "tb1-4b",
+      "tb1-4c",
+      "tb1-5a",
+      "tb1-5b",
+      "tb1-5c",
+      "tb1-5d",
+      "tb3-1a-1",
+      "tb3-1a-2",
+      "tb3-1b",
+      "tb3-1c",
+      "tb3-1d",
+      "tb3-2a",
+      "tb3-2b",
+      "tb3-2c",
+      "tb3-3a",
+      "tb3-3b",
+      "tb3-3c",
+      "tb3-4a",
+      "tb3-4b",
+      "tb3-4c",
+      "tb3-5a",
+      "tb3-5b",
+      "tb3-5c",
+      "tb2-1a",
+      "tb2-1b",
+      "tb2-1c",
+      "tb2-2a",
+      "tb2-2b",
+      "tb2-2c",
+      "tb2-2d",
+      "tb2-3a",
+      "tb2-3b",
+      "tb2-3c",
+      "tb2-4a",
+      "tb2-4b",
+      "tb2-4c-1",
+      "tb2-4c-2",
+      "tb2-4d",
+      "tb2-5a",
+      "tb2-5b",
+      "tb2-5c",
+      "tb2-5d"
+    ]
+  },
+  "gleam": {
+    "topics": [],
+    "sources": {},
+    "problems": {},
+    "questions": [],
+    "auto_gradable": [],
+    "run_limits": {}
+  }
+}

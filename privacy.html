@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#003262">
+  <link rel="icon" type="image/svg+xml" href="assets/site-icon.svg">
+  <link rel="manifest" href="site.webmanifest">
+  <title>Privacy Policy · Data 8 Exam Practice</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="policy">
+    <p class="policy-back"><a href="index.html">← Back to Data 8 Exam Practice</a></p>
+    <h1>Privacy Policy</h1>
+    <p class="policy-meta">Fall 2026 Edition</p>
+
+    <p>Data 8 Exam Practice is an unofficial student study platform inspired by the BearsRepo CS 61A &amp; C88C Exam Practice interface, adapted for UC Berkeley <strong>Data 8: Foundations of Data Science (Fall 2026)</strong>. This page explains what is stored locally and which external educational links are used.</p>
+
+    <section class="policy-summary" aria-label="Summary">
+      <h2>In short</h2>
+      <ul>
+        <li>There are no accounts, logins, tracking cookies, or telemetry backends.</li>
+        <li>Your answers, scratch code, notes, annotations, and exam history stay strictly in your browser’s <code>localStorage</code>.</li>
+        <li>You can export or import your progress as a JSON file at any time from the home screen.</li>
+      </ul>
+    </section>
+
+    <h2>1. What stays in your browser</h2>
+    <p>These are saved under <code>data8-practice:v1</code> and <code>data8-practice:tour</code> in your browser’s local storage on this device, and are never uploaded anywhere:</p>
+    <ul>
+      <li>Your answers (multiple-choice selections and typed responses) and the code you edit in the scratchpad.</li>
+      <li>Highlights, pen drawings, sticky notes, and probability/diagram sketches.</li>
+      <li>Practice sets, exams in progress, submitted exam attempts, scores, and topic mastery breakdown.</li>
+      <li>Preferences, exam scope filters, and tutorial progress.</li>
+    </ul>
+    <p>Clearing site data in your browser removes all saved progress from this device.</p>
+
+    <h2>2. Services &amp; external resources</h2>
+    <ul>
+      <li><b>jsDelivr CDN (Pyodide &amp; NumPy):</b> Loads the WebAssembly Python runtime the first time you click <b>Run Code</b>. Your Python and <code>datascience</code> Table code executes completely inside a browser Web Worker on your own machine.</li>
+      <li><b>Data 8 Fall 2026 Course Site &amp; Textbook:</b> Resource links open official pages on <a href="https://data8.org/fa26/" target="_blank" rel="noopener noreferrer">data8.org/fa26</a>, <a href="https://inferentialthinking.com/" target="_blank" rel="noopener noreferrer">inferentialthinking.com</a>, and official Google Drive discussion worksheets/solutions.</li>
+      <li><b>Python Tutor (Optional):</b> Only when you explicitly click <b>Python Tutor ↗</b> on a problem, your current snippet is passed in the URL to <code>pythontutor.com</code>.</li>
+    </ul>
+
+    <p><a href="menu.html">Open Data 8 Exam Practice →</a></p>
+  </main>
+</body>
+</html>

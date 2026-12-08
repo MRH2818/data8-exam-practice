@@ -1,0 +1,566 @@
+{
+  "schema_version": 1,
+  "language": "python",
+  "exam": {
+    "id": "fa25-mt",
+    "label": "Fall 2025 Midterm",
+    "kind": "mt2",
+    "url": "https://www.data8.org/sp26/exams/Fa25_Midterm.pdf",
+    "complete": true
+  },
+  "problems": {
+    "fa25mt-1": {
+      "exam": "fa25-mt",
+      "number": "1",
+      "title": "General Concepts & Arrays",
+      "points": 21,
+      "intro": "Mixed conceptual & Python array questions from Fall 2025 Midterm Q1 (Duolingo A/B testing, data science facets, NumPy arrays, and sampling methods).",
+      "code": "import numpy as np\nfrom datascience import *\n\n# Test (c) and (d) interactively:\nprint('Try (c): make_array(8, 24, 8) + np.arange(8, 24, 8)')\nprint('Try (d):', make_array(False, False, True) == np.count_nonzero(make_array(True, False, False)))"
+    },
+    "fa25mt-2": {
+      "exam": "fa25-mt",
+      "number": "2",
+      "title": "Berkeley Car Crashes",
+      "points": 21,
+      "intro": "Table `berkeley` contains 565 CHP crash reports in Berkeley (Jan–Sep 2025) with columns `ID`, `Time` (`'Afternoon'`, `'Morning'`, `'Late Night'`), `Type`, `Day of Week`, `Highway` (bool), `Latitude`, `Longitude`, `Road 1`, `Road 2`.",
+      "code": "from datascience import *\nimport numpy as np\n\nberkeley = Table().with_columns(\n    'ID', make_array(4591937, 4649754, 4742576, 4801122),\n    'Time', make_array('Afternoon', 'Morning', 'Late Night', 'Morning'),\n    'Type', make_array('Side Swipe', 'Rear End', 'Rear End', 'Rear End'),\n    'Day of Week', make_array('Friday', 'Tuesday', 'Saturday', 'Tuesday'),\n    'Highway', make_array(True, True, False, False),\n    'Latitude', make_array(37.8821, 37.8807, 37.8645, 37.8712),\n    'Longitude', make_array(-122.308, -122.296, -122.302, -122.273),\n    'Road 1', make_array('I-80 E/B', 'Gilman', 'Bolivar', 'Shattuck'),\n    'Road 2', make_array('Buchanan', 'San Pablo', 'Potter', 'University')\n)\n\n# Part (d): 5 non-highway intersections with most crashes\nno_highway_intersections = berkeley.⟦d1⟧(⟦d2⟧).⟦d3⟧(⟦d4⟧)\nfive_most_crashes = no_highway_intersections.⟦d5⟧(⟦d6⟧).⟦d7⟧(⟦d8⟧)\nprint(five_most_crashes)"
+    },
+    "fa25mt-3": {
+      "exam": "fa25-mt",
+      "number": "3",
+      "title": "Homelessness & Census Histograms",
+      "points": 20,
+      "intro": "Table `homelessness` has columns `State` (`'.Alabama'`, `'.Alaska'`, ...) and `Homeless Population`. Table `census` has `Geographic Area` (`'Alabama'`, ...) and year columns `'2020'`..`'2024'`.\n\nIn part (c), the histogram of `Homeless per 10,000` across the **50 states** has three bins with heights (Percent per 10,000 people):\n• `[0, 20)`: height `3.7` (area ≈ 74%)\n• `[20, 60)`: height `0.5` (area = `40 * 0.5 = 20%`)\n• `[60, 100)`: height `0.15` (area = `40 * 0.15 = 6%`).",
+      "code": "from datascience import *\n\nhomelessness = Table().with_columns(\n    'State', make_array('Alabama', 'Alaska', 'Arizona'),\n    'Homeless Population', make_array(4601, 2686, 14737)\n)\ncensus = Table().with_columns(\n    'Geographic Area', make_array('Alabama', 'Alaska', 'Arizona'),\n    '2024', make_array(5157699, 740133, 7582384)\n)\n\nfifty_states = homelessness.⟦b1⟧(⟦b2⟧)\nfifty_states = fifty_states.with_column('Homeless per 10,000', ⟦b3⟧)\nprint(fifty_states)"
+    },
+    "fa25mt-4": {
+      "exam": "fa25-mt",
+      "number": "4",
+      "title": "A Gr8t Game Night",
+      "points": 21,
+      "intro": "Game 1 uses 4 cards numbered `1, 2, 3, 4`. Jaina draws 1 card, Toby draws 1 card; higher card wins.\n\nGame 2 uses 10 cards numbered `1..10`: 3 cards are drawn without replacement (1st to Toby, 2nd to Jaina, 3rd set aside). If Toby's card is `<= 5`, he takes Jaina's card and Jaina takes the 3rd card. Higher card wins.",
+      "code": "import numpy as np\nfrom datascience import *\n\ndef game_2_round():\n    deck = np.arange(⟦d1⟧)\n    cards_drawn = ⟦d2⟧(deck, 3, replace=⟦d3⟧)\n    tobys_card = ⟦d4⟧\n    jainas_card = ⟦d5⟧\n    if tobys_card <= 5:\n        tobys_card = ⟦d6⟧\n        jainas_card = ⟦d7⟧\n    if tobys_card > jainas_card:\n        return 'Toby'\n    else:\n        return 'Jaina'\n\nprint('Sample Game 2 winner:', game_2_round())"
+    },
+    "fa25mt-5": {
+      "exam": "fa25-mt",
+      "number": "5",
+      "title": "Performative Squirrel Contests",
+      "points": 17,
+      "intro": "Marissa obtains a random sample of 180 squirrel contestants (score 1–10): 80 with Labubu dolls and 100 without Labubu dolls. She tests (at `p`-value cutoff `0.05`) whether contestants with Labubus get **higher scores** than those without in general."
+    }
+  },
+  "questions": [
+    {
+      "id": "fa25mt-1a",
+      "problem": "fa25mt-1",
+      "label": "(a)",
+      "points": 2,
+      "topics": ["causality"],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Duolingo shows one version of a feature to one portion of users and an updated version to the rest. What specific method is this?",
+      "choices": ["Bootstrapping", "A/B Testing / Randomized Controlled Trial (RCT)", "k-Nearest Neighbors", "Central Limit Theorem"]
+    },
+    {
+      "id": "fa25mt-1b",
+      "problem": "fa25mt-1",
+      "label": "(b)",
+      "points": 1,
+      "topics": ["functions-groups"],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "When de-duplicating rows by multiple columns (`age`, `port name`, `date`, `custody status`), which aggregation method is appropriate?",
+      "choices": ["pivot only", "group only", "Both pivot and group", "Neither"]
+    },
+    {
+      "id": "fa25mt-1c",
+      "problem": "fa25mt-1",
+      "label": "(c)",
+      "points": 3,
+      "topics": ["expressions"],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "What will `make_array(8, 24, 8) + np.arange(8, 24, 8)` output?",
+      "choices": [
+        "array([16, 40, 32])",
+        "array([16, 48, 16])",
+        "array([8, 24, 8, 8, 16, 24])",
+        "This expression produces an error."
+      ]
+    },
+    {
+      "id": "fa25mt-1d",
+      "problem": "fa25mt-1",
+      "label": "(d)",
+      "points": 3,
+      "topics": ["expressions"],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "What will `make_array(False, False, True) == np.count_nonzero(make_array(True, False, False))` output?",
+      "choices": [
+        "True",
+        "False",
+        "array([False, False, True])",
+        "array([True, True, False])",
+        "array([False, False, False])"
+      ]
+    },
+    {
+      "id": "fa25mt-1e-1",
+      "problem": "fa25mt-1",
+      "label": "(e) i.",
+      "points": 1,
+      "topics": ["sampling"],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Which sampling method describes rolling a fair 6-sided die 100 times?",
+      "choices": ["Deterministic sample", "Convenience sample", "Random sample without replacement", "Random sample with replacement"]
+    },
+    {
+      "id": "fa25mt-1e-2",
+      "problem": "fa25mt-1",
+      "label": "(e) ii.",
+      "points": 1,
+      "topics": ["sampling"],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Which sampling method describes recruiting participants by posting flyers around campus?",
+      "choices": ["Deterministic sample", "Convenience sample", "Random sample without replacement", "Random sample with replacement"]
+    },
+    {
+      "id": "fa25mt-1e-3",
+      "problem": "fa25mt-1",
+      "label": "(e) iii.",
+      "points": 1,
+      "topics": ["sampling"],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Qualtrics is given a student ID roster and randomly selects 5,000 unique students to survey. What kind of sample is this?",
+      "choices": ["Deterministic sample", "Convenience sample", "Random sample without replacement", "Random sample with replacement"]
+    },
+    {
+      "id": "fa25mt-2a",
+      "problem": "fa25mt-2",
+      "label": "(a)",
+      "points": 5,
+      "topics": ["tables"],
+      "difficulty": "medium",
+      "type": "multi_select",
+      "prompt": "Select all columns in `berkeley` that are **numerical** variables.",
+      "choices": ["ID", "Time", "Type", "Day of Week", "Highway", "Latitude", "Longitude", "Road 1", "Road 2"]
+    },
+    {
+      "id": "fa25mt-2b",
+      "problem": "fa25mt-2",
+      "label": "(b)",
+      "points": 5,
+      "topics": ["tables", "hypothesis-ab"],
+      "difficulty": "medium",
+      "type": "multi_select",
+      "prompt": "Based on the `berkeley` table (all 565 crash reports in Berkeley Jan–Sep 2025), select all tasks that are appropriate to complete.",
+      "choices": [
+        "Visualizing the distribution of accident types.",
+        "Conducting a hypothesis test to conclude whether the proportion of highway accidents is equal to 0.5.",
+        "Finding the name of the road most commonly involved in an accident.",
+        "Finding the exact time (hours and minutes) of each crash that occurred on a Friday."
+      ]
+    },
+    {
+      "id": "fa25mt-2d-1",
+      "problem": "fa25mt-2",
+      "label": "(d) i.",
+      "points": 1,
+      "topics": ["tables"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "d1",
+      "prompt": "Fill in `[d1]` to keep only non-highway crashes."
+    },
+    {
+      "id": "fa25mt-2d-2",
+      "problem": "fa25mt-2",
+      "label": "(d) ii.",
+      "points": 1,
+      "topics": ["tables"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "d2",
+      "prompt": "Fill in `[d2]` with the arguments to `.where(...)`."
+    },
+    {
+      "id": "fa25mt-2d-3",
+      "problem": "fa25mt-2",
+      "label": "(d) iii.",
+      "points": 1,
+      "topics": ["functions-groups"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "d3",
+      "prompt": "Fill in `[d3]` to count crashes per `(Road 1, Road 2)` intersection."
+    },
+    {
+      "id": "fa25mt-2d-4",
+      "problem": "fa25mt-2",
+      "label": "(d) iv.",
+      "points": 1,
+      "topics": ["functions-groups"],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "blank": "d4",
+      "prompt": "Fill in `[d4]` with the array/list of two road columns."
+    },
+    {
+      "id": "fa25mt-2d-5",
+      "problem": "fa25mt-2",
+      "label": "(d) v.",
+      "points": 1,
+      "topics": ["tables"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "d5",
+      "prompt": "Fill in `[d5]` to order intersections by crash count."
+    },
+    {
+      "id": "fa25mt-2d-6",
+      "problem": "fa25mt-2",
+      "label": "(d) vi.",
+      "points": 1,
+      "topics": ["tables"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "d6",
+      "prompt": "Fill in `[d6]` with the arguments to sort highest crash counts first."
+    },
+    {
+      "id": "fa25mt-2d-7",
+      "problem": "fa25mt-2",
+      "label": "(d) vii.",
+      "points": 1,
+      "topics": ["tables"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "d7",
+      "prompt": "Fill in `[d7]` to keep the top 5 rows."
+    },
+    {
+      "id": "fa25mt-2d-8",
+      "problem": "fa25mt-2",
+      "label": "(d) viii.",
+      "points": 1,
+      "topics": ["tables"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "d8",
+      "prompt": "Fill in `[d8]` with the indices for the top 5 rows."
+    },
+    {
+      "id": "fa25mt-3a",
+      "problem": "fa25mt-3",
+      "label": "(a)",
+      "points": 4,
+      "topics": ["functions-groups", "tables"],
+      "difficulty": "easy",
+      "type": "multi_select",
+      "mono": true,
+      "prompt": "Select the **two** `datascience` table methods that, when used together, add a cleaned `State` column (removing the leading `.`) to `homelessness`.",
+      "choices": ["select", "where", "take", "apply", "group", "pivot", "column", "with_column", "sort", "join"]
+    },
+    {
+      "id": "fa25mt-3b-1",
+      "problem": "fa25mt-3",
+      "label": "(b) i.",
+      "points": 1,
+      "topics": ["functions-groups"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "b1",
+      "prompt": "Fill in `[b1]` to combine `homelessness` with `census`."
+    },
+    {
+      "id": "fa25mt-3b-2",
+      "problem": "fa25mt-3",
+      "label": "(b) ii.",
+      "points": 1,
+      "topics": ["functions-groups"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "b2",
+      "prompt": "Fill in `[b2]` with the arguments to join `homelessness`'s `\"State\"` to `census`'s `\"Geographic Area\"`."
+    },
+    {
+      "id": "fa25mt-3b-3",
+      "problem": "fa25mt-3",
+      "label": "(b) iii.",
+      "points": 1,
+      "topics": ["expressions", "tables"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "b3",
+      "prompt": "Fill in `[b3]` to compute Homeless per 10,000 in 2024 using `fifty_states`."
+    },
+    {
+      "id": "fa25mt-3c-1",
+      "problem": "fa25mt-3",
+      "label": "(c) i.",
+      "points": 3,
+      "topics": ["viz"],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "In the histogram of 50 states (`[0, 20)` height 3.7, `[20, 60)` height 0.5, `[60, 100)` height 0.15), which bin is **most dense**?",
+      "choices": ["[0, 20)", "[20, 60)", "[60, 100)", "An answer cannot be determined."]
+    },
+    {
+      "id": "fa25mt-3c-2",
+      "problem": "fa25mt-3",
+      "label": "(c) ii.",
+      "points": 2,
+      "topics": ["viz"],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Roughly how many of the 50 states have between 20 and 60 people experiencing homelessness per 10,000?",
+      "choices": ["5", "10", "20", "40", "An answer cannot be determined."]
+    },
+    {
+      "id": "fa25mt-3c-3",
+      "problem": "fa25mt-3",
+      "label": "(c) iii.",
+      "points": 2,
+      "topics": ["viz"],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "Roughly what percentage of states have between 20 and 40 people experiencing homelessness per 10,000?",
+      "choices": ["0.5", "5", "10", "20", "An answer cannot be determined."]
+    },
+    {
+      "id": "fa25mt-3c-4",
+      "problem": "fa25mt-3",
+      "label": "(c) iv.",
+      "points": 1,
+      "topics": ["viz"],
+      "difficulty": "medium",
+      "type": "multi_select",
+      "prompt": "If `[0, 20)` is split into `[0, 10)` and `[10, 20)`, which statements are true? Select all that apply.",
+      "choices": [
+        "The combined area of [0,10) and [10, 20) equals the area of the original [0, 20) bin.",
+        "The height of the [0,10) bin may be 0 percent per 10,000 people.",
+        "The height of the [10,20) bin may be greater than the height of the original [0,20) bin."
+      ]
+    },
+    {
+      "id": "fa25mt-4a",
+      "problem": "fa25mt-4",
+      "label": "(a)",
+      "points": 4,
+      "topics": ["iteration-chance"],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "prompt": "In Game 1 (4 cards: 1, 2, 3, 4), what is the probability that in 5 rounds, Jaina **never** draws the 3 or 4? Write a math expression (e.g. `(1/2)**5`)."
+    },
+    {
+      "id": "fa25mt-4b",
+      "problem": "fa25mt-4",
+      "label": "(b)",
+      "points": 4,
+      "topics": ["viz"],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "A one-column table `results` stores `'Jaina'` or `'Toby'` for 1,000 rounds. Which plot is most appropriate?",
+      "choices": ["Line plot", "Bar chart", "Histogram", "Scatter plot", "Overlaid bar chart"]
+    },
+    {
+      "id": "fa25mt-4d-1",
+      "problem": "fa25mt-4",
+      "label": "(d) i.",
+      "points": 1,
+      "topics": ["expressions"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "d1",
+      "prompt": "Fill in `[d1]` inside `np.arange(...)` for cards numbered `1..10`."
+    },
+    {
+      "id": "fa25mt-4d-2",
+      "problem": "fa25mt-4",
+      "label": "(d) ii.",
+      "points": 1,
+      "topics": ["sampling"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "d2",
+      "prompt": "Fill in `[d2]` with the NumPy sampling function."
+    },
+    {
+      "id": "fa25mt-4d-3",
+      "problem": "fa25mt-4",
+      "label": "(d) iii.",
+      "points": 1,
+      "topics": ["sampling"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "d3",
+      "prompt": "Fill in `[d3]` (`True` or `False`) for drawing 3 distinct cards from the deck."
+    },
+    {
+      "id": "fa25mt-4d-4",
+      "problem": "fa25mt-4",
+      "label": "(d) iv.",
+      "points": 1,
+      "topics": ["expressions"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "d4",
+      "prompt": "Fill in `[d4]` for Toby's initial card (`cards_drawn` index 0)."
+    },
+    {
+      "id": "fa25mt-4d-5",
+      "problem": "fa25mt-4",
+      "label": "(d) v.",
+      "points": 1,
+      "topics": ["expressions"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "d5",
+      "prompt": "Fill in `[d5]` for Jaina's initial card (`cards_drawn` index 1)."
+    },
+    {
+      "id": "fa25mt-4d-6",
+      "problem": "fa25mt-4",
+      "label": "(d) vi.",
+      "points": 1,
+      "topics": ["iteration-chance"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "d6",
+      "prompt": "Fill in `[d6]` when Toby swaps his card for Jaina's card."
+    },
+    {
+      "id": "fa25mt-4d-7",
+      "problem": "fa25mt-4",
+      "label": "(d) vii.",
+      "points": 1,
+      "topics": ["iteration-chance"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "d7",
+      "prompt": "Fill in `[d7]` when Jaina takes the 3rd card (`cards_drawn` index 2)."
+    },
+    {
+      "id": "fa25mt-5a",
+      "problem": "fa25mt-5",
+      "label": "(a)",
+      "points": 4,
+      "topics": ["hypothesis-ab"],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "Which statement is a valid **null hypothesis** for Marissa's test?",
+      "choices": [
+        "In our sample, the distribution of scores is the same for contestants with and without Labubus.",
+        "In the population, the distribution of scores is the same for contestants with Labubus as without Labubus; any difference in our sample is due to chance.",
+        "In the population, contestants with Labubus have a higher score on average.",
+        "None of these statements represent correct null hypotheses."
+      ]
+    },
+    {
+      "id": "fa25mt-5b",
+      "problem": "fa25mt-5",
+      "label": "(b)",
+      "points": 3,
+      "topics": ["hypothesis-ab"],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "Which statement is a valid **alternative hypothesis** for Marissa's test?",
+      "choices": [
+        "In our sample, contestants with Labubus have a higher average score.",
+        "In the population, the distribution of scores is the same for both groups.",
+        "In the population, contestants with Labubus have a higher score, on average, than contestants without Labubus.",
+        "None of these represent correct alternative hypotheses."
+      ]
+    },
+    {
+      "id": "fa25mt-5d",
+      "problem": "fa25mt-5",
+      "label": "(d)",
+      "points": 3,
+      "topics": ["hypothesis-ab"],
+      "difficulty": "hard",
+      "type": "single_choice",
+      "prompt": "How should the Data 8 staff simulate one test statistic under the null hypothesis?",
+      "choices": [
+        "Create 90 'Labubu' and 90 'no Labubu' labels, sample with replacement 180 times, shuffle, and compute the statistic.",
+        "Create 90 'Labubu' and 90 'no Labubu' labels, shuffle among contestants, and compute the statistic.",
+        "From the original 80 'Labubu' and 100 'no Labubu' labels, sample with replacement 180 times, shuffle, and compute the statistic.",
+        "A correct method for simulating one test statistic under the null hypothesis is not listed here."
+      ]
+    },
+    {
+      "id": "fa25mt-5e",
+      "problem": "fa25mt-5",
+      "label": "(e)",
+      "points": 2,
+      "topics": ["hypothesis-ab"],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "Marissa gets `p = 0.06` (cutoff `0.05`). Which statement is true?",
+      "choices": [
+        "The probability that the null hypothesis is true, given the observed statistic, is 0.06.",
+        "The probability of observing a test statistic as rare as or rarer than Marissa's, given that the null hypothesis is true, is 0.06.",
+        "Marissa can adjust her p-value cutoff to 0.07 after seeing the data.",
+        "Carrying a Labubu doll directly causes a higher score."
+      ]
+    },
+    {
+      "id": "fa25mt-5f",
+      "problem": "fa25mt-5",
+      "label": "(f)",
+      "points": 2,
+      "topics": ["hypothesis-ab"],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "With cutoff `0.05`, what is the probability Marissa concludes the two groups differ when in reality they are the same (Type I error)?",
+      "choices": ["0", "0.01", "0.05", "0.06", "0.10", "An answer cannot be determined."]
+    }
+  ],
+  "answer_key": {
+    "fa25mt-1a": { "correct": 1, "explanation": "Randomly assigning users to current vs updated product versions is an A/B Test / Randomized Controlled Trial (RCT)." },
+    "fa25mt-1b": { "correct": 1, "explanation": "`pivot` only supports 2 grouping variables (rows and columns), whereas `group` accepts a list of any number of columns." },
+    "fa25mt-1c": { "correct": 3, "explanation": "`make_array(8, 24, 8)` has length 3, while `np.arange(8, 24, 8)` is `array([8, 16])` (length 2), raising a shape broadcast `ValueError`." },
+    "fa25mt-1d": { "correct": 2, "explanation": "`np.count_nonzero(make_array(True, False, False))` is `1`. Comparing `[False, False, True] == 1` compares `0==1, 0==1, 1==1`, yielding `array([False, False, True])`." },
+    "fa25mt-1e-1": { "correct": 3, "explanation": "Independent uniform die rolls correspond to sampling *with* replacement." },
+    "fa25mt-1e-2": { "correct": 1, "explanation": "Voluntary/flyer recruitment is a convenience sample." },
+    "fa25mt-1e-3": { "correct": 2, "explanation": "Selecting 5,000 unique students uniformly from a roster is a random sample *without* replacement." },
+    "fa25mt-2a": { "correct": [5, 6], "explanation": "Only `Latitude` and `Longitude` are meaningful numerical measurements (`ID` is an identifier, `Highway` is boolean)." },
+    "fa25mt-2b": { "correct": [0, 2], "explanation": "The table is a census of all 565 crashes in Jan–Sep 2025 (so no hypothesis test is needed for that 9-month population), and `Time` only stores coarse labels like `'Morning'`, not exact hours/minutes." },
+    "fa25mt-2d-1": { "accepted": ["where"], "explanation": "Filter non-highway rows with `.where(...)`." },
+    "fa25mt-2d-2": { "accepted": ["\"Highway\", False", "'Highway', False", "\"Highway\", are.equal_to(False)"], "explanation": "Keep rows where `Highway` is `False`." },
+    "fa25mt-2d-3": { "accepted": ["group"], "explanation": "Group by both road columns to count crashes per intersection." },
+    "fa25mt-2d-4": { "accepted": ["make_array(\"Road 1\", \"Road 2\")", "make_array('Road 1', 'Road 2')", "[\"Road 1\", \"Road 2\"]", "['Road 1', 'Road 2']"], "explanation": "Pass both `'Road 1'` and `'Road 2'` to `.group(...)`." },
+    "fa25mt-2d-5": { "accepted": ["sort"], "explanation": "Sort by crash count." },
+    "fa25mt-2d-6": { "accepted": ["\"count\", descending=True", "'count', descending=True"], "explanation": "Sort `'count'` in descending order." },
+    "fa25mt-2d-7": { "accepted": ["take"], "explanation": "Take the first 5 rows." },
+    "fa25mt-2d-8": { "accepted": ["np.arange(5)", "[0, 1, 2, 3, 4]"], "explanation": "`np.arange(5)` selects row indices 0..4." },
+    "fa25mt-3a": { "correct": [3, 7], "explanation": "Use `apply` to strip the leading `.` and `with_column` to store the cleaned `State` column." },
+    "fa25mt-3b-1": { "accepted": ["join"], "explanation": "Join `homelessness` with `census` on state name." },
+    "fa25mt-3b-2": { "accepted": ["\"State\", census, \"Geographic Area\"", "'State', census, 'Geographic Area'"], "explanation": "Join column `'State'` of `homelessness` with `'Geographic Area'` of `census`." },
+    "fa25mt-3b-3": { "accepted": ["fifty_states.column(\"Homeless Population\") / fifty_states.column(\"2024\") * 10000", "fifty_states.column('Homeless Population') / fifty_states.column('2024') * 10000", "(fifty_states.column(\"Homeless Population\") / fifty_states.column(\"2024\")) * 10000"], "explanation": "Divide `Homeless Population` by `2024` population and multiply by `10000`." },
+    "fa25mt-3c-1": { "correct": 0, "explanation": "In a density histogram, density is bar height directly; `[0, 20)` is tallest (`3.7`)." },
+    "fa25mt-3c-2": { "correct": 1, "explanation": "`[20, 60)` has width 40 and height 0.5, so area = `40 * 0.5 = 20%`. `20%` of 50 states = `10` states." },
+    "fa25mt-3c-3": { "correct": 4, "explanation": "We only know `[20, 60)` is a single flat bin; how the 20% is split between `[20, 40)` and `[40, 60)` cannot be determined." },
+    "fa25mt-3c-4": { "correct": [0, 1, 2], "explanation": "All three are true: total area in `[0, 20)` is conserved, one sub-bin could be empty (`height = 0`), and the other sub-bin could hold all of the states (doubling its height!)." },
+    "fa25mt-4a": { "accepted": ["(1/2)**5", "(0.5)**5", "0.5**5", "1/32", "0.03125", "(1/2)^5"], "explanation": "In each round, `P(card is 1 or 2) = 2/4 = 1/2`. Across 5 independent rounds, `(1/2)^5`." },
+    "fa25mt-4b": { "correct": 1, "explanation": "Winning player (`'Jaina'` / `'Toby'`) is categorical, so a Bar chart is appropriate." },
+    "fa25mt-4d-1": { "accepted": ["1, 11"], "explanation": "`np.arange(1, 11)` produces integers 1 through 10." },
+    "fa25mt-4d-2": { "accepted": ["np.random.choice"], "explanation": "`np.random.choice(deck, 3, replace=False)` draws 3 distinct cards." },
+    "fa25mt-4d-3": { "accepted": ["False"], "explanation": "Cards are dealt without replacement." },
+    "fa25mt-4d-4": { "accepted": ["cards_drawn.item(0)"], "explanation": "First card goes to Toby." },
+    "fa25mt-4d-5": { "accepted": ["cards_drawn.item(1)"], "explanation": "Second card goes to Jaina." },
+    "fa25mt-4d-6": { "accepted": ["jainas_card", "cards_drawn.item(1)"], "explanation": "Toby takes Jaina's card." },
+    "fa25mt-4d-7": { "accepted": ["cards_drawn.item(2)"], "explanation": "Jaina takes the third card that was set aside." },
+    "fa25mt-5a": { "correct": 1, "explanation": "Null hypotheses describe the *population* (no difference between groups; observed sample difference is due to chance)." },
+    "fa25mt-5b": { "correct": 2, "explanation": "Alternative hypotheses describe the *population* direction of interest (Labubu contestants score higher on average)." },
+    "fa25mt-5d": { "correct": 3, "explanation": "A permutation test shuffles the existing 80 'Labubu' and 100 'no Labubu' labels **without replacement** — none of the listed choices do that!" },
+    "fa25mt-5e": { "correct": 1, "explanation": "A p-value is `P(observed or more extreme statistic | H0 is true)`." },
+    "fa25mt-5f": { "correct": 2, "explanation": "By definition of a `0.05` p-value cutoff, if the null hypothesis is true, we falsely reject it 5% (`0.05`) of the time." }
+  }
+}
