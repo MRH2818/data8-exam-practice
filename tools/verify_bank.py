@@ -50,6 +50,11 @@ def main():
             seen_pids.add(pid)
             if p.get("exam") != eid:
                 errors.append(f"{pid}: exam field mismatch")
+            if "illustration" in p:
+                ill = p["illustration"]
+                src = ill.get("src") if isinstance(ill, dict) else None
+                if not src or not (ROOT / src).exists():
+                    errors.append(f"{pid}: missing illustration file {src}")
             code = p.get("code", "")
             blanks_in_code = set(TOKEN_RE.findall(code))
             linked_blanks = {q["blank"] for q in qs if q["problem"] == pid and "blank" in q}
@@ -59,6 +64,11 @@ def main():
             for b in blanks_in_code:
                 if b not in linked_blanks:
                     errors.append(f"{pid}: token ⟦{b}⟧ in code has no linked question part")
+            if bank.get("exam", {}).get("complete"):
+                q_pts = sum(q.get("points", 0) for q in qs if q["problem"] == pid)
+                p_pts = p.get("points", 0)
+                if abs(q_pts - p_pts) >= 1e-6:
+                    errors.append(f"{pid}: question points ({q_pts}) != problem.points ({p_pts})")
 
         for q in qs:
             qid = q["id"]
@@ -72,6 +82,11 @@ def main():
                     errors.append(f"{qid}: unknown topic {t}")
             if q.get("difficulty") not in ("easy", "medium", "hard"):
                 errors.append(f"{qid}: invalid difficulty {q.get('difficulty')}")
+            if "illustration" in q:
+                ill = q["illustration"]
+                src = ill.get("src") if isinstance(ill, dict) else None
+                if not src or not (ROOT / src).exists():
+                    errors.append(f"{qid}: missing illustration file {src}")
 
             key = ak.get(qid)
             if not key:

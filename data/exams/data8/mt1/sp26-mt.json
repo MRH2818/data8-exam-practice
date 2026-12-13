@@ -15,7 +15,12 @@
       "title": "Late Enrollment",
       "points": 16,
       "intro": "A course instructor compares Project and Final scores for students who `Enrolled` in Weeks 1, 2, 3, or 4. In the horizontal bar chart of averages by `Enrolled` week:\n• Week 1: Project avg ~90, Final avg ~70\n• Week 2: Project avg ~80, Final avg ~70\n• Week 3: Project avg ~70, Final avg ~70\n• Week 4: Project avg ~60, Final avg ~70",
-      "code": "from datascience import *\nimport numpy as np\n\nscores = Table().with_columns(\n    'Enrolled', make_array(1, 1, 2, 3, 4),\n    'Project', make_array(92, 88, 80, 70, 60),\n    'Final', make_array(72, 68, 70, 70, 70)\n)\n\n# Part (d): create the bar chart of averages by Enrolled week\n⟦d⟧"
+      "code": "from datascience import *\nimport numpy as np\n\nscores = Table().with_columns(\n    'Enrolled', make_array(1, 1, 2, 3, 4),\n    'Project', make_array(92, 88, 80, 70, 60),\n    'Final', make_array(72, 68, 70, 70, 70)\n)\n\n# Part (d)\n⟦d⟧",
+      "illustration": {
+        "src": "assets/figures/sp26-mt-1.png",
+        "alt": "Horizontal bar chart comparing Project and Final average scores across Enrolled Weeks 1 to 4.",
+        "caption": "Spring 2026 Midterm Q1: Average Project and Final scores by Enrolled week."
+      }
     },
     "sp26mt-2": {
       "exam": "sp26-mt",
@@ -31,7 +36,7 @@
       "title": "Study Groups",
       "points": 20,
       "intro": "Table `students` has columns `name` (str) and `study` (int, study group number). Table `rooms` has columns `location` (str) and `capacity` (int).",
-      "code": "from datascience import *\n\nstudents = Table().with_columns(\n    'name', make_array('Natalie', 'Missy', 'Alex', 'Collin', 'Maya', 'Leo'),\n    'study', make_array(2, 7, 2, 4, 2, 4)\n)\nrooms = Table().with_columns(\n    'location', make_array('Evans 60', 'Evans 71', 'Evans 87', 'Evans B5'),\n    'capacity', make_array(3, 6, 4, 2)\n)\n\n# Part (b)\ngroup2_size = ⟦b⟧\nprint('Group 2 size:', group2_size)\n\n# Parts (c)-(d)\nbig_rooms = rooms.where(⟦c⟧).column(⟦d⟧)\nprint('Rooms larger than group 2:', big_rooms)\n\n# Part (e): table fit where study group size == room capacity\nfit = ⟦e⟧\nprint(fit)"
+      "code": "from datascience import *\n\nstudents = Table().with_columns(\n    'name', make_array('Natalie', 'Missy', 'Alex', 'Collin', 'Maya', 'Leo'),\n    'study', make_array(2, 7, 2, 4, 2, 4)\n)\nrooms = Table().with_columns(\n    'location', make_array('Evans 60', 'Evans 71', 'Evans 87', 'Evans B5'),\n    'capacity', make_array(3, 6, 4, 2)\n)\n\n# Part (b)\ngroup2_size = ⟦b⟧\nprint('Group 2 size:', group2_size)\n\n# Parts (c)-(d)\nbig_rooms = rooms.where(⟦c⟧).column(⟦d⟧)\nprint('Rooms larger than group 2:', big_rooms)\n\n# Part (e)\nfit = ⟦e⟧\nprint(fit)"
     },
     "sp26mt-4": {
       "exam": "sp26-mt",
@@ -39,7 +44,12 @@
       "title": "Berkeley 5k",
       "points": 16,
       "intro": "200 runners finished the Berkeley 5k in times `[20, 50)` minutes, stored in table `t` (`Times`).\n\nLeft histogram of `t` (percent per minute, bin width 2 min):\n• `[20, 22)`: 1 | `[22, 24)`: 2 | `[24, 26)`: 2 | `[26, 28)`: 7 | `[28, 30)`: 6\n• `[30, 32)`: 8 | `[32, 34)`: 6 | `[34, 36)`: 4 | `[36, 38)`: 5 | `[38, 40)`: 4\n• `[40, 50]`: width 10, height 1.\n\nRight histogram of `t.where('Times', are.above_or_equal_to(40))`:\n• `[40, 42)`: 5 | `[42, 46)`: 15 | `[46, 48)`: 10 | `[48, 50]`: 5.\n\nPrizes: `< 26` min = Gold ($10), `[26, 28)` = Blue ($2), `>= 28` = Certificate ($1).",
-      "code": "from datascience import *\nimport numpy as np\n\nt = Table().with_column('Times', make_array(21.38, 23.56, 27.01, 31.2, 35.8, 41.0, 47.5))\nprizes = Table().with_columns(\n    'Min Time', make_array(0, 26, 28, 50),\n    'Prize', make_array('Gold Medallion', 'Blue Medallion', 'Certificate', 'Nothing'),\n    'Cost', make_array(10, 2, 1, 0)\n)\n\n# Part (e): compute total prize cost using t.bin\n# sum(t.⟦e1⟧('Times', ⟦e2⟧).column(1) * prizes.column('Cost'))"
+      "code": "from datascience import *\nimport numpy as np\n\nt = Table().with_column('Times', make_array(21.38, 23.56, 27.01, 31.2, 35.8, 41.0, 47.5))\nprizes = Table().with_columns(\n    'Min Time', make_array(0, 26, 28, 50),\n    'Prize', make_array('Gold Medallion', 'Blue Medallion', 'Certificate', 'Nothing'),\n    'Cost', make_array(10, 2, 1, 0)\n)\n\n# Part (e)\n# sum(t.⟦e1⟧('Times', ⟦e2⟧).column(1) * prizes.column('Cost'))",
+      "illustration": {
+        "src": "assets/figures/sp26-mt-4.png",
+        "alt": "Side-by-side density histograms for Berkeley 5k finishing times: all 200 runners (left) and times >= 40 min (right).",
+        "caption": "Spring 2026 Midterm Q4: Berkeley 5k Times density histograms."
+      }
     },
     "sp26mt-5": {
       "exam": "sp26-mt",
@@ -64,7 +74,10 @@
       "problem": "sp26mt-1",
       "label": "(a)",
       "points": 6,
-      "topics": ["viz", "causality"],
+      "topics": [
+        "viz",
+        "causality"
+      ],
       "difficulty": "medium",
       "type": "multi_select",
       "prompt": "What does the Enrolled vs Project/Final averages chart show? Select all that apply.",
@@ -82,7 +95,9 @@
       "problem": "sp26mt-1",
       "label": "(b)",
       "points": 4,
-      "topics": ["causality"],
+      "topics": [
+        "causality"
+      ],
       "difficulty": "easy",
       "type": "single_choice",
       "prompt": "Does this chart show that students who enrolled in Week 4 would have received a higher average project score if they had instead all enrolled in Week 1?",
@@ -98,7 +113,9 @@
       "problem": "sp26mt-1",
       "label": "(c)",
       "points": 2,
-      "topics": ["causality"],
+      "topics": [
+        "causality"
+      ],
       "difficulty": "easy",
       "type": "single_choice",
       "prompt": "Which experiment might show that the difference in average Project scores between Week 1 and Week 4 enrollees is **caused** by when they enroll?",
@@ -114,7 +131,10 @@
       "problem": "sp26mt-1",
       "label": "(d)",
       "points": 4,
-      "topics": ["functions-groups", "viz"],
+      "topics": [
+        "functions-groups",
+        "viz"
+      ],
       "difficulty": "medium",
       "type": "short_answer",
       "blank": "d",
@@ -125,7 +145,9 @@
       "problem": "sp26mt-2",
       "label": "(a)",
       "points": 2,
-      "topics": ["expressions"],
+      "topics": [
+        "expressions"
+      ],
       "difficulty": "easy",
       "type": "single_choice",
       "mono": true,
@@ -143,7 +165,9 @@
       "problem": "sp26mt-2",
       "label": "(b)",
       "points": 6,
-      "topics": ["tables"],
+      "topics": [
+        "tables"
+      ],
       "difficulty": "hard",
       "type": "short_answer",
       "blank": "b",
@@ -154,31 +178,47 @@
       "problem": "sp26mt-2",
       "label": "(c)",
       "points": 2,
-      "topics": ["tables"],
+      "topics": [
+        "tables"
+      ],
       "difficulty": "easy",
       "type": "single_choice",
       "mono": true,
       "blank": "c",
       "prompt": "Fill in blank `[c]`.",
-      "choices": ["column(c)", "column(c).diff()", "select(c)", "select(c).diff()"]
+      "choices": [
+        "column(c)",
+        "column(c).diff()",
+        "select(c)",
+        "select(c).diff()"
+      ]
     },
     {
       "id": "sp26mt-3a",
       "problem": "sp26mt-3",
       "label": "(a)",
       "points": 2,
-      "topics": ["tables"],
+      "topics": [
+        "tables"
+      ],
       "difficulty": "medium",
       "type": "multi_select",
       "prompt": "Which columns in `students` (`name`, `study`) and `rooms` (`location`, `capacity`) correspond to categorical variables? Select all that apply.",
-      "choices": ["name", "study", "location", "capacity"]
+      "choices": [
+        "name",
+        "study",
+        "location",
+        "capacity"
+      ]
     },
     {
       "id": "sp26mt-3b",
       "problem": "sp26mt-3",
       "label": "(b)",
       "points": 6,
-      "topics": ["tables"],
+      "topics": [
+        "tables"
+      ],
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "b",
@@ -189,7 +229,9 @@
       "problem": "sp26mt-3",
       "label": "(c)",
       "points": 2,
-      "topics": ["tables"],
+      "topics": [
+        "tables"
+      ],
       "difficulty": "easy",
       "type": "single_choice",
       "mono": true,
@@ -207,7 +249,9 @@
       "problem": "sp26mt-3",
       "label": "(d)",
       "points": 2,
-      "topics": ["tables"],
+      "topics": [
+        "tables"
+      ],
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "d",
@@ -218,7 +262,9 @@
       "problem": "sp26mt-3",
       "label": "(e)",
       "points": 8,
-      "topics": ["functions-groups"],
+      "topics": [
+        "functions-groups"
+      ],
       "difficulty": "medium",
       "type": "short_answer",
       "blank": "e",
@@ -229,29 +275,48 @@
       "problem": "sp26mt-4",
       "label": "(a)",
       "points": 2,
-      "topics": ["viz"],
+      "topics": [
+        "viz"
+      ],
       "difficulty": "easy",
       "type": "single_choice",
       "prompt": "What percentage of runners finished in `[30, 34)` minutes?",
-      "choices": ["14%", "16%", "24%", "28%", "48%"]
+      "choices": [
+        "14%",
+        "16%",
+        "24%",
+        "28%",
+        "48%"
+      ]
     },
     {
       "id": "sp26mt-4b",
       "problem": "sp26mt-4",
       "label": "(b)",
       "points": 2,
-      "topics": ["viz"],
+      "topics": [
+        "viz"
+      ],
       "difficulty": "medium",
       "type": "single_choice",
       "prompt": "If the left histogram had just one bin from 20 to 28, what would its height be?",
-      "choices": ["2", "3", "4", "6", "12", "24"]
+      "choices": [
+        "2",
+        "3",
+        "4",
+        "6",
+        "12",
+        "24"
+      ]
     },
     {
       "id": "sp26mt-4c",
       "problem": "sp26mt-4",
       "label": "(c)",
       "points": 4,
-      "topics": ["viz"],
+      "topics": [
+        "viz"
+      ],
       "difficulty": "hard",
       "type": "short_answer",
       "prompt": "How many of the 200 runners finished in less than 46 minutes?"
@@ -261,7 +326,9 @@
       "problem": "sp26mt-4",
       "label": "(d)",
       "points": 4,
-      "topics": ["viz"],
+      "topics": [
+        "viz"
+      ],
       "difficulty": "medium",
       "type": "short_answer",
       "prompt": "What is the total cost (in dollars, write just the number) to make the gold and blue medallions given to these 200 runners?"
@@ -271,7 +338,9 @@
       "problem": "sp26mt-4",
       "label": "(e) i.",
       "points": 2,
-      "topics": ["tables"],
+      "topics": [
+        "tables"
+      ],
       "difficulty": "hard",
       "type": "short_answer",
       "blank": "e1",
@@ -282,7 +351,9 @@
       "problem": "sp26mt-4",
       "label": "(e) ii.",
       "points": 2,
-      "topics": ["tables"],
+      "topics": [
+        "tables"
+      ],
       "difficulty": "hard",
       "type": "short_answer",
       "blank": "e2",
@@ -293,7 +364,10 @@
       "problem": "sp26mt-5",
       "label": "(a)",
       "points": 4,
-      "topics": ["causality", "viz"],
+      "topics": [
+        "causality",
+        "viz"
+      ],
       "difficulty": "medium",
       "type": "multi_select",
       "prompt": "Which of the following can be concluded from the Poland 1950–2020 fertility vs child mortality scatter chart? Select all that apply.",
@@ -302,14 +376,21 @@
         "In Poland, increasing childhood survival rates caused women to have fewer children on average.",
         "In Poland, as childhood survival rates increased over time, fertility rates decreased.",
         "In Poland, as childhood survival rates decreased over time, fertility rates increased."
-      ]
+      ],
+      "illustration": {
+        "src": "assets/figures/sp26-mt-5a.png",
+        "alt": "Scatter plot of Poland child mortality vs. fertility from 1950 to 2020 colored by Year.",
+        "caption": "Spring 2026 Midterm Q5(a): Poland fertility vs. child mortality (1950–2020)."
+      }
     },
     {
       "id": "sp26mt-5b-1",
       "problem": "sp26mt-5",
       "label": "(b) i.",
       "points": 2,
-      "topics": ["tables"],
+      "topics": [
+        "tables"
+      ],
       "difficulty": "medium",
       "type": "short_answer",
       "blank": "b1",
@@ -320,7 +401,9 @@
       "problem": "sp26mt-5",
       "label": "(b) ii.",
       "points": 2,
-      "topics": ["tables"],
+      "topics": [
+        "tables"
+      ],
       "difficulty": "medium",
       "type": "short_answer",
       "blank": "b2",
@@ -331,7 +414,9 @@
       "problem": "sp26mt-5",
       "label": "(b) iii.",
       "points": 2,
-      "topics": ["functions-groups"],
+      "topics": [
+        "functions-groups"
+      ],
       "difficulty": "medium",
       "type": "short_answer",
       "blank": "b3",
@@ -342,18 +427,28 @@
       "problem": "sp26mt-6",
       "label": "(a)",
       "points": 2,
-      "topics": ["iteration-chance"],
+      "topics": [
+        "iteration-chance"
+      ],
       "difficulty": "easy",
       "type": "single_choice",
       "prompt": "Assuming switching gives a `2/3` chance of winning each game, what is the chance of winning 3 games out of 3?",
-      "choices": ["2/3", "2/3 + 1/3", "(1/3)^3", "(2/3)^3", "3 * (2/3)"]
+      "choices": [
+        "2/3",
+        "2/3 + 1/3",
+        "(1/3)^3",
+        "(2/3)^3",
+        "3 * (2/3)"
+      ]
     },
     {
       "id": "sp26mt-6b",
       "problem": "sp26mt-6",
       "label": "(b)",
       "points": 2,
-      "topics": ["iteration-chance"],
+      "topics": [
+        "iteration-chance"
+      ],
       "difficulty": "medium",
       "type": "single_choice",
       "prompt": "What is the chance of winning **exactly 2** games out of 3?",
@@ -370,7 +465,9 @@
       "problem": "sp26mt-6",
       "label": "(c)",
       "points": 4,
-      "topics": ["iteration-chance"],
+      "topics": [
+        "iteration-chance"
+      ],
       "difficulty": "medium",
       "type": "short_answer",
       "prompt": "What is the chance of losing **at least 1** game out of 5? Write a Python/math expression (e.g. `1 - (2/3)**5`)."
@@ -380,7 +477,9 @@
       "problem": "sp26mt-6",
       "label": "(d)",
       "points": 2,
-      "topics": ["hypothesis-ab"],
+      "topics": [
+        "hypothesis-ab"
+      ],
       "difficulty": "easy",
       "type": "single_choice",
       "prompt": "Which is an appropriate **null hypothesis** for Monty's test?",
@@ -396,7 +495,9 @@
       "problem": "sp26mt-6",
       "label": "(e)",
       "points": 2,
-      "topics": ["hypothesis-ab"],
+      "topics": [
+        "hypothesis-ab"
+      ],
       "difficulty": "easy",
       "type": "single_choice",
       "prompt": "Which is an appropriate **alternative hypothesis** for Monty's test?",
@@ -412,7 +513,9 @@
       "problem": "sp26mt-6",
       "label": "(f)",
       "points": 2,
-      "topics": ["hypothesis-ab"],
+      "topics": [
+        "hypothesis-ab"
+      ],
       "difficulty": "medium",
       "type": "multi_select",
       "prompt": "What other test statistics would have been equally good choices for this one-sided hypothesis test? Select all that apply.",
@@ -428,7 +531,10 @@
       "problem": "sp26mt-6",
       "label": "(g)",
       "points": 8,
-      "topics": ["iteration-chance", "hypothesis-ab"],
+      "topics": [
+        "iteration-chance",
+        "hypothesis-ab"
+      ],
       "difficulty": "medium",
       "type": "short_answer",
       "blank": "g",
@@ -439,7 +545,9 @@
       "problem": "sp26mt-6",
       "label": "(h)",
       "points": 4,
-      "topics": ["hypothesis-ab"],
+      "topics": [
+        "hypothesis-ab"
+      ],
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "h",
@@ -450,7 +558,9 @@
       "problem": "sp26mt-6",
       "label": "(i)",
       "points": 2,
-      "topics": ["hypothesis-ab"],
+      "topics": [
+        "hypothesis-ab"
+      ],
       "difficulty": "medium",
       "type": "single_choice",
       "prompt": "With `p`-value ~`0.053` and cutoff `0.01`, can Monty conclude that the contestant was cheating?",
@@ -463,36 +573,184 @@
     }
   ],
   "answer_key": {
-    "sp26mt-1a": { "correct": [0, 3], "explanation": "Project average decreases steadily across weeks 1–4 (association), whereas Final average stays flat at ~70 across all enrollment weeks (no association with week, and no association between Project and Final averages across weeks)." },
-    "sp26mt-1b": { "correct": 3, "explanation": "Observational data shows association, not causation; students who enroll late may differ systematically (confounding factors)." },
-    "sp26mt-1c": { "correct": 0, "explanation": "Random assignment of students to enrollment week eliminates confounding factors and establishes causality." },
-    "sp26mt-1d": { "accepted": ["scores.group('Enrolled', np.average).barh('Enrolled')", "scores.group('Enrolled', np.mean).barh('Enrolled')"], "explanation": "Group by `'Enrolled'` using `np.average` (or `np.mean`), then plot `.barh('Enrolled')`." },
-    "sp26mt-2a": { "correct": 1, "explanation": "`changes` is already a NumPy array of `new - old`, so `100 * changes` multiplies every element by 100." },
-    "sp26mt-2b": { "accepted": ["take(np.arange(t.num_rows - 1))"], "explanation": "Take all rows except the last (`0` through `t.num_rows - 2`) so the denominator aligns with the `old` value of each adjacent pair." },
-    "sp26mt-2c": { "correct": 0, "explanation": "Extract column `c` as an array using `.column(c)` so element-wise division works." },
-    "sp26mt-3a": { "correct": [0, 1, 2], "explanation": "`name`, `study` (group ID), and `location` are categorical; `capacity` (headcount) is numerical." },
-    "sp26mt-3b": { "accepted": ["students.where('study', 2).num_rows", "students.where('study', are.equal_to(2)).num_rows"], "explanation": "Filter `students` to `study == 2` and count `.num_rows`." },
-    "sp26mt-3c": { "correct": 2, "explanation": "Pass column name string `'capacity'` and predicate `are.above(group2_size)`." },
-    "sp26mt-3d": { "accepted": ["'location'", "\"location\""], "explanation": "Extract the `'location'` column array." },
-    "sp26mt-3e": { "accepted": ["students.group('study').join('count', rooms, 'capacity')"], "explanation": "`students.group('study')` gives a `'count'` column equal to each group's size; joining `'count'` with `rooms` on `'capacity'` pairs every matching group and room." },
-    "sp26mt-4a": { "correct": 3, "explanation": "Areas: `[30, 32)` = `2 * 8 = 16%`, `[32, 34)` = `2 * 6 = 12%`. Total = `28%`." },
-    "sp26mt-4b": { "correct": 1, "explanation": "Total area in `[20, 28)` is `2*1 + 2*2 + 2*2 + 2*7 = 24%`. Over width 8 (`28 - 20`), height = `24 / 8 = 3`." },
-    "sp26mt-4c": { "accepted": ["194"], "explanation": "From the left plot, `[40, 50]` has `10 * 1 = 10%` = `20` runners. From the right plot (those >= 40), `[46, 50]` has `2*10 + 2*5 = 30%` of those 20 = `6` runners. So `200 - 6 = 194` runners finished < 46 minutes." },
-    "sp26mt-4d": { "accepted": ["256"], "explanation": "Gold (`< 26`): `(2+4+4)% = 10%` of 200 = 20 runners × $10 = $200. Blue (`[26, 28)`): `2*7 = 14%` of 200 = 28 runners × $2 = $56. Total = $256." },
-    "sp26mt-4e-1": { "accepted": ["bin"], "explanation": "`t.bin('Times', bins=prizes.column('Min Time'))` counts rows falling into each interval." },
-    "sp26mt-4e-2": { "accepted": ["bins=prizes.column('Min Time')", "bins=prizes.column(\"Min Time\")"], "explanation": "Use `bins=prizes.column('Min Time')` to specify the cutoffs `[0, 26, 28, 50]`." },
-    "sp26mt-5a": { "correct": [2], "explanation": "The plot shows a clear association over time (childhood survival increased as fertility decreased), but observational time-series data cannot prove causality." },
-    "sp26mt-5b-1": { "accepted": ["sort"], "explanation": "Sort `poverty` before grouping so `first` selects the latest year." },
-    "sp26mt-5b-2": { "accepted": ["'time', descending=True", "\"time\", descending=True"], "explanation": "Sort `'time'` in descending order so the most recent year is row 0 for each country." },
-    "sp26mt-5b-3": { "accepted": ["'geo', first", "\"geo\", first"], "explanation": "Group by `'geo'` using `first` to take the top (latest) year and poverty rate." },
-    "sp26mt-6a": { "correct": 3, "explanation": "Games are independent, so `P(win 3 of 3) = (2/3)^3`." },
-    "sp26mt-6b": { "correct": 3, "explanation": "There are 3 positions for the single loss (LWW, WLW, WWL), each with probability `(2/3)*(2/3)*(1/3)`." },
-    "sp26mt-6c": { "accepted": ["1 - (2/3)**5", "1 - (2/3)*(2/3)*(2/3)*(2/3)*(2/3)", "1 - (2/3)^5"], "explanation": "By the complement rule, `P(at least 1 loss) = 1 - P(win all 5) = 1 - (2/3)^5`." },
-    "sp26mt-6d": { "correct": 3, "explanation": "The null hypothesis states the game is played fairly (win chance = 2/3 per game, any excess wins are due to chance)." },
-    "sp26mt-6e": { "correct": 0, "explanation": "Monty suspects the contestant won more often than 2/3 because she has information about where the goats are." },
-    "sp26mt-6f": { "correct": [0, 2], "explanation": "Because the alternative is directional (winning *more* often), proportion won and `(prop - 2/3)` preserve direction; `abs(prop - 2/3)` is two-sided, and number of games played is constant (12)." },
-    "sp26mt-6g": { "accepted": ["sample_proportions(12, [1/3, 2/3]).item(1) * 12", "sample_proportions(12, make_array(1/3, 2/3)).item(1) * 12", "sum(np.random.choice([True, True, False], 12))", "np.count_nonzero(np.random.choice(make_array(1, 1, 0), 12))"], "explanation": "`sample_proportions(12, [1/3, 2/3]).item(1) * 12` or `sum(np.random.choice([True, True, False], 12))` simulates wins out of 12 fair games." },
-    "sp26mt-6h": { "accepted": ["sum(wins_array >= 11) / len(wins_array)", "np.count_nonzero(wins_array >= 11) / len(wins_array)", "np.mean(wins_array >= 11)"], "explanation": "Proportion of simulated fair outcomes with at least 11 wins." },
-    "sp26mt-6i": { "correct": 3, "explanation": "The p-value (~5.3%) exceeds Monty's 1% cutoff, so there is insufficient evidence to reject the null." }
+    "sp26mt-1a": {
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "Project average decreases steadily across weeks 1–4 (association), whereas Final average stays flat at ~70 across all enrollment weeks (no association with week, and no association between Project and Final averages across weeks)."
+    },
+    "sp26mt-1b": {
+      "correct": 3,
+      "explanation": "Observational data shows association, not causation; students who enroll late may differ systematically (confounding factors)."
+    },
+    "sp26mt-1c": {
+      "correct": 0,
+      "explanation": "Random assignment of students to enrollment week eliminates confounding factors and establishes causality."
+    },
+    "sp26mt-1d": {
+      "accepted": [
+        "scores.group('Enrolled', np.average).barh('Enrolled')",
+        "scores.group('Enrolled', np.mean).barh('Enrolled')"
+      ],
+      "explanation": "Group by `'Enrolled'` using `np.average` (or `np.mean`), then plot `.barh('Enrolled')`."
+    },
+    "sp26mt-2a": {
+      "correct": 1,
+      "explanation": "`changes` is already a NumPy array of `new - old`, so `100 * changes` multiplies every element by 100."
+    },
+    "sp26mt-2b": {
+      "accepted": [
+        "take(np.arange(t.num_rows - 1))"
+      ],
+      "explanation": "Take all rows except the last (`0` through `t.num_rows - 2`) so the denominator aligns with the `old` value of each adjacent pair."
+    },
+    "sp26mt-2c": {
+      "correct": 0,
+      "explanation": "Extract column `c` as an array using `.column(c)` so element-wise division works."
+    },
+    "sp26mt-3a": {
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "`name`, `study` (group ID), and `location` are categorical; `capacity` (headcount) is numerical."
+    },
+    "sp26mt-3b": {
+      "accepted": [
+        "students.where('study', 2).num_rows",
+        "students.where('study', are.equal_to(2)).num_rows"
+      ],
+      "explanation": "Filter `students` to `study == 2` and count `.num_rows`."
+    },
+    "sp26mt-3c": {
+      "correct": 2,
+      "explanation": "Pass column name string `'capacity'` and predicate `are.above(group2_size)`."
+    },
+    "sp26mt-3d": {
+      "accepted": [
+        "'location'",
+        "\"location\""
+      ],
+      "explanation": "Extract the `'location'` column array."
+    },
+    "sp26mt-3e": {
+      "accepted": [
+        "students.group('study').join('count', rooms, 'capacity')"
+      ],
+      "explanation": "`students.group('study')` gives a `'count'` column equal to each group's size; joining `'count'` with `rooms` on `'capacity'` pairs every matching group and room."
+    },
+    "sp26mt-4a": {
+      "correct": 3,
+      "explanation": "Areas: `[30, 32)` = `2 * 8 = 16%`, `[32, 34)` = `2 * 6 = 12%`. Total = `28%`."
+    },
+    "sp26mt-4b": {
+      "correct": 1,
+      "explanation": "Total area in `[20, 28)` is `2*1 + 2*2 + 2*2 + 2*7 = 24%`. Over width 8 (`28 - 20`), height = `24 / 8 = 3`."
+    },
+    "sp26mt-4c": {
+      "accepted": [
+        "194"
+      ],
+      "explanation": "From the left plot, `[40, 50]` has `10 * 1 = 10%` = `20` runners. From the right plot (those >= 40), `[46, 50]` has `2*10 + 2*5 = 30%` of those 20 = `6` runners. So `200 - 6 = 194` runners finished < 46 minutes."
+    },
+    "sp26mt-4d": {
+      "accepted": [
+        "256"
+      ],
+      "explanation": "Gold (`< 26`): `(2+4+4)% = 10%` of 200 = 20 runners × $10 = $200. Blue (`[26, 28)`): `2*7 = 14%` of 200 = 28 runners × $2 = $56. Total = $256."
+    },
+    "sp26mt-4e-1": {
+      "accepted": [
+        "bin"
+      ],
+      "explanation": "`t.bin('Times', bins=prizes.column('Min Time'))` counts rows falling into each interval."
+    },
+    "sp26mt-4e-2": {
+      "accepted": [
+        "bins=prizes.column('Min Time')",
+        "bins=prizes.column(\"Min Time\")"
+      ],
+      "explanation": "Use `bins=prizes.column('Min Time')` to specify the cutoffs `[0, 26, 28, 50]`."
+    },
+    "sp26mt-5a": {
+      "correct": [
+        2
+      ],
+      "explanation": "The plot shows a clear association over time (childhood survival increased as fertility decreased), but observational time-series data cannot prove causality."
+    },
+    "sp26mt-5b-1": {
+      "accepted": [
+        "sort"
+      ],
+      "explanation": "Sort `poverty` before grouping so `first` selects the latest year."
+    },
+    "sp26mt-5b-2": {
+      "accepted": [
+        "'time', descending=True",
+        "\"time\", descending=True"
+      ],
+      "explanation": "Sort `'time'` in descending order so the most recent year is row 0 for each country."
+    },
+    "sp26mt-5b-3": {
+      "accepted": [
+        "'geo', first",
+        "\"geo\", first"
+      ],
+      "explanation": "Group by `'geo'` using `first` to take the top (latest) year and poverty rate."
+    },
+    "sp26mt-6a": {
+      "correct": 3,
+      "explanation": "Games are independent, so `P(win 3 of 3) = (2/3)^3`."
+    },
+    "sp26mt-6b": {
+      "correct": 3,
+      "explanation": "There are 3 positions for the single loss (LWW, WLW, WWL), each with probability `(2/3)*(2/3)*(1/3)`."
+    },
+    "sp26mt-6c": {
+      "accepted": [
+        "1 - (2/3)**5",
+        "1 - (2/3)*(2/3)*(2/3)*(2/3)*(2/3)",
+        "1 - (2/3)^5"
+      ],
+      "explanation": "By the complement rule, `P(at least 1 loss) = 1 - P(win all 5) = 1 - (2/3)^5`."
+    },
+    "sp26mt-6d": {
+      "correct": 3,
+      "explanation": "The null hypothesis states the game is played fairly (win chance = 2/3 per game, any excess wins are due to chance)."
+    },
+    "sp26mt-6e": {
+      "correct": 0,
+      "explanation": "Monty suspects the contestant won more often than 2/3 because she has information about where the goats are."
+    },
+    "sp26mt-6f": {
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Because the alternative is directional (winning *more* often), proportion won and `(prop - 2/3)` preserve direction; `abs(prop - 2/3)` is two-sided, and number of games played is constant (12)."
+    },
+    "sp26mt-6g": {
+      "accepted": [
+        "sample_proportions(12, [1/3, 2/3]).item(1) * 12",
+        "sample_proportions(12, make_array(1/3, 2/3)).item(1) * 12",
+        "sum(np.random.choice([True, True, False], 12))",
+        "np.count_nonzero(np.random.choice(make_array(1, 1, 0), 12))"
+      ],
+      "explanation": "`sample_proportions(12, [1/3, 2/3]).item(1) * 12` or `sum(np.random.choice([True, True, False], 12))` simulates wins out of 12 fair games."
+    },
+    "sp26mt-6h": {
+      "accepted": [
+        "sum(wins_array >= 11) / len(wins_array)",
+        "np.count_nonzero(wins_array >= 11) / len(wins_array)",
+        "np.mean(wins_array >= 11)"
+      ],
+      "explanation": "Proportion of simulated fair outcomes with at least 11 wins."
+    },
+    "sp26mt-6i": {
+      "correct": 3,
+      "explanation": "The p-value (~5.3%) exceeds Monty's 1% cutoff, so there is insufficient evidence to reject the null."
+    }
   }
 }

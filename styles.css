@@ -1104,8 +1104,14 @@ kbd { font-family: var(--mono); font-size: 11px; border: 1px solid var(--line-st
   text-align: left; cursor: pointer; transition: transform .12s ease, box-shadow .12s ease;
 }
 .d8-hub-teaser:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,50,98,.1); }
-.d8-backdrop { z-index: 950; padding: 18px; }
+.d8-backdrop {
+  position: fixed; inset: 0; z-index: 950; padding: 18px;
+  background: rgba(20, 24, 33, 0.58);
+  display: flex; align-items: center; justify-content: center;
+}
 .d8-hub {
+  position: relative; background: var(--paper); border-radius: 14px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.32); border: 1px solid var(--line);
   width: min(1060px, 96vw); max-width: 96vw !important; height: min(88vh, 840px);
   display: flex; flex-direction: column; padding: 0 !important; overflow: hidden;
 }
@@ -1209,3 +1215,72 @@ kbd { font-family: var(--mono); font-size: 11px; border: 1px solid var(--line-st
 .run-plots { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
 .run-plot-card { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 8px; overflow: hidden; }
 .run-plot-card img { max-width: 100%; height: auto; display: block; border-radius: 4px; margin: 0 auto; }
+
+/* Always-accessible Data C8 Reference Sheet floating button & PDF viewer */
+.d8-ref-fab {
+  position: fixed; right: 18px; bottom: 56px; z-index: 820;
+  appearance: none; border: 1.5px solid #fdb515; background: #003262; color: #fff;
+  border-radius: 999px; padding: 9px 15px; font: 600 13px/1 var(--sans);
+  box-shadow: 0 6px 18px rgba(0, 30, 66, 0.28); cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px;
+  transition: transform .12s ease, box-shadow .12s ease, background-color .12s ease;
+}
+.d8-ref-fab:hover { background: #09427a; transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0, 30, 66, 0.34); }
+.d8-ref-fab:focus-visible { outline: 2px solid #fdb515; outline-offset: 2px; }
+@media (max-width: 640px) {
+  .d8-ref-fab { right: 12px; bottom: 52px; padding: 8px 12px; font-size: 12px; }
+}
+.d8-ref-toggle.active {
+  background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 700;
+}
+.d8-sheet-nav {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 12px;
+  position: sticky; top: 0; z-index: 3; background: var(--page); padding: 4px 0 8px;
+}
+.d8-sheet-pages { display: flex; flex-direction: column; gap: 16px; }
+.d8-sheet-page {
+  background: #fff; color: #161b22; border: 1px solid var(--line-strong); border-radius: 10px;
+  padding: 18px 20px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+.d8-sheet-head {
+  display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px;
+  border-bottom: 2px solid #003262; padding-bottom: 6px; margin-bottom: 14px;
+  font: 700 12px/1.2 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: #003262;
+}
+.d8-sheet-cols {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; align-items: start;
+}
+@media (max-width: 780px) {
+  .d8-sheet-cols { grid-template-columns: 1fr; }
+}
+.d8-sheet-sec { margin-bottom: 14px; }
+.d8-sheet-sec:last-child { margin-bottom: 0; }
+.d8-sheet-sec h4 {
+  margin: 0 0 6px; font: 700 14.5px/1.25 var(--serif); color: #003262;
+}
+.d8-sheet-sec p, .d8-sheet-sec li {
+  font-size: 13px; line-height: 1.48; color: #1f2328; margin: 0 0 4px;
+}
+.d8-sheet-sec ul { margin: 4px 0 6px; padding-left: 18px; }
+.d8-sheet-code {
+  margin: 4px 0 6px; padding: 7px 10px; border-radius: 6px; background: #f6f8fa;
+  border: 1px solid #d8dee4; font: 12px/1.45 var(--mono); color: #0b3c70; overflow-x: auto; white-space: pre;
+}
+.d8-formula {
+  margin: 6px 0; padding: 7px 10px; border-radius: 6px; background: #f8fafd;
+  border-left: 3px solid #fdb515; font: 600 13px/1.5 var(--sans); color: #003262;
+}
+.d8-sheet-table-wrap { overflow-x: auto; margin: 6px 0 12px; }
+.d8-sheet-table {
+  width: 100%; border-collapse: collapse; font-size: 12.5px; line-height: 1.4;
+}
+.d8-sheet-table th, .d8-sheet-table td {
+  border: 1px solid #cfd7e3; padding: 6px 8px; text-align: left; vertical-align: top;
+}
+.d8-sheet-table th { background: #f1f5fb; color: #003262; font-weight: 700; }
+.d8-sheet-group td {
+  background: #f8fafd; font-weight: 700; color: #003262; font-family: var(--serif);
+}
+.d8-sheet-table code {
+  font: 600 12px/1.35 var(--mono); color: #0b3c70; background: #f3f6fa; padding: 1px 4px; border-radius: 3px;
+}

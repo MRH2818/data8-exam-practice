@@ -30,15 +30,15 @@
       "title": "Help Laura Choose a Gateway Lab!",
       "points": 27,
       "intro": "Laura has a table `gateway` of Data 8 labs held in the Barbara and Gerson Bakar Gateway building with columns `TA Name` (str), `Room Number` (str), `Capacity` (int), `Day of the Week` (str), and `Remaining Seats` (int).",
-      "code": "from datascience import *\n\ngateway = Table().with_columns(\n    'TA Name', make_array('SJ', 'Andrew', 'Nao', 'Tracy', 'SJ', 'Alex'),\n    'Room Number', make_array('GATEB4019', 'GATEB3019', 'GATEB3016', 'GATEB1016', 'GATEB4019', 'GATEB3016'),\n    'Capacity', make_array(38, 42, 45, 41, 42, 40),\n    'Day of the Week', make_array('Thursday', 'Wednesday', 'Wednesday', 'Thursday', 'Wednesday', 'Thursday'),\n    'Remaining Seats', make_array(2, 11, 8, 3, 4, 6)\n)\n\n# Part (b)\ngateway_updated = gateway.⟦b1⟧(⟦b2⟧, ⟦b3⟧)\nprint(gateway_updated)\n\n# Part (c)\nlargest_ta = gateway.⟦c1⟧(⟦c2⟧, ⟦c3⟧).column('TA Name').item(0)\nprint('Largest capacity TA:', largest_ta)\n\n# Part (e)\nthursday = gateway.⟦e1⟧(⟦e2⟧, ⟦e3⟧).⟦e4⟧('TA Name', 'Remaining Seats')\nprint(thursday)"
+      "code": "from datascience import *\n\ngateway = Table().with_columns(\n    'TA Name', make_array('SJ', 'Andrew', 'Nao', 'Tracy', 'SJ', 'Alex'),\n    'Room Number', make_array('GATEB4019', 'GATEB3019', 'GATEB3016', 'GATEB1016', 'GATEB4019', 'GATEB3016'),\n    'Capacity', make_array(38, 42, 45, 41, 42, 40),\n    'Day of the Week', make_array('Thursday', 'Wednesday', 'Wednesday', 'Thursday', 'Wednesday', 'Thursday'),\n    'Remaining Seats', make_array(2, 11, 8, 3, 4, 6)\n)\n\n# Part (b)\ngateway_updated = gateway.⟦b1⟧(⟦b2⟧, ⟦b3⟧)\nprint(gateway_updated)\n\n# Part (c)\nlargest_ta = gateway.⟦c1⟧(⟦c2⟧, ⟦c3⟧).⟦c4⟧(⟦c5⟧).⟦c6⟧(⟦c7⟧)\nprint('Largest capacity TA:', largest_ta)\n\n# Part (e)\nthursday = gateway.⟦e1⟧(⟦e2⟧, ⟦e3⟧).⟦e4⟧(⟦e5⟧, ⟦e6⟧)\nprint(thursday)"
     },
     "fa26mt1-4": {
       "exam": "fa26-mt1",
       "number": "4",
       "title": "Video Game Sales",
-      "points": 24,
-      "intro": "Toby has a `vgsales` table of video games with columns `Name` (str), `Platform` (str), `Year` (int), `Genre` (str), `NA` (float, millions), `EU` (float, millions), and `Global` (float, millions).\n\nFor part (d), Toby also studies `puzzle_sales` (500 puzzle games selling < 1M copies globally) and creates a density histogram with `bins_arr = make_array(0.0, 0.05, 0.1, 0.2, 0.3, 1.0)`. The bar heights (percent per million copies) from left to right are:\n• `[0.0, 0.05)`: height `600`\n• `[0.05, 0.1)`: height `500`\n• `[0.1, 0.2)`: height `200`\n• `[0.2, 0.3)`: height `100`\n• `[0.3, 1.0]`: contains `15%` of the data.",
-      "code": "from datascience import *\n\nvgsales = Table().with_columns(\n    'Name', make_array('MLB 15: The Show', 'Real Heroes: Firefighter', 'Heatseeker', 'F1 2012', 'Skyward Quest'),\n    'Platform', make_array('PS4', 'Wii', 'Wii', 'PC', 'Wii'),\n    'Year', make_array(2015, 2009, 2007, 2012, 2011),\n    'Genre', make_array('Sports', 'Action', 'Action', 'Racing', 'Action'),\n    'NA', make_array(0.67, 0.56, 0.08, 0.01, 6.9),\n    'EU', make_array(0.08, 0.04, 0.00, 0.11, 9.2),\n    'Global', make_array(0.92, 0.65, 0.11, 0.15, 18.0)\n)\n\n# Part (c): Check if ALL games have Global sales > 0.1 (100,000 copies)\nall_over_100k = vgsales.⟦c1⟧(⟦c2⟧, ⟦c3⟧).⟦c4⟧ == 0\nprint('All > 100k:', all_over_100k)"
+      "points": 36,
+      "intro": "Toby has a `vgsales` table of video games with columns `Name` (str), `Platform` (str), `Year` (int), `Genre` (str), `NA` (float, millions), `EU` (float, millions), and `Global` (float, millions).\n\nFor part (b), Toby plots a scatter plot of Action games with `NA` on the x-axis (0–10) and `EU` on the y-axis (0–10). Most Action games cluster positively along an upward trend; several points (including near `NA=1.1, EU=5.0` and the topmost point near `NA=6.9, EU=9.2`) lie well above `EU = NA`.\n\nFor part (d), Toby also studies `puzzle_sales` (500 puzzle games selling < 1M copies globally) and creates a density histogram with `bins_arr = make_array(0.0, 0.05, 0.1, 0.2, 0.3, 1.0)`. The bar heights (percent per million copies) from left to right are:\n• `[0.0, 0.05)`: height `600`\n• `[0.05, 0.1)`: height `500`\n• `[0.1, 0.2)`: height `200`\n• `[0.2, 0.3)`: height `100`\n• `[0.3, 1.0]`: contains `15%` of the data.",
+      "code": "from datascience import *\n\nvgsales = Table().with_columns(\n    'Name', make_array('MLB 15: The Show', 'Real Heroes: Firefighter', 'Heatseeker', 'F1 2012', 'Skyward Quest'),\n    'Platform', make_array('PS4', 'Wii', 'Wii', 'PC', 'Wii'),\n    'Year', make_array(2015, 2009, 2007, 2012, 2011),\n    'Genre', make_array('Sports', 'Action', 'Action', 'Racing', 'Action'),\n    'NA', make_array(0.67, 0.56, 0.08, 0.01, 6.9),\n    'EU', make_array(0.08, 0.04, 0.00, 0.11, 9.2),\n    'Global', make_array(0.92, 0.65, 0.11, 0.15, 18.0)\n)\n\n# Part (c)\nall_over_100k = vgsales.⟦c1⟧(⟦c2⟧, ⟦c3⟧).⟦c4⟧ == 0\nprint('All > 100k:', all_over_100k)"
     },
     "fa26mt1-5": {
       "exam": "fa26-mt1",
@@ -46,7 +46,7 @@
       "title": "Matcha Break",
       "points": 20,
       "intro": "The Data 8 course staff team has a 38-row table `mind` with columns `Name` (str), `Favorite Drink` (str), and `Price` (float, pre-tax price in dollars).",
-      "code": "import numpy as np\nfrom datascience import *\n\nmind = Table().with_columns(\n    'Name', make_array('SangJun', 'Nao', 'Rinrada', 'Sarah', 'Alankrita', 'Mariah', 'Lena', 'Eliza'),\n    'Favorite Drink', make_array('Ceremonial Matcha Americano', 'Hojicha Latte', 'Ceremonial Matcha Latte', 'Ceremonial Matcha Latte', 'Iced Orange Blossom Latte', 'Dirty Colatini', 'Japanese Oolong Tea', 'Hojicha Latte'),\n    'Price', make_array(7.0, 6.95, 7.25, 7.25, 7.95, 8.5, 6.25, 6.95)\n)\n\n# Part (a)\nnum_matcha_lovers = mind.where(⟦a1⟧, ⟦a2⟧).num_rows\nprint('Matcha lovers:', num_matcha_lovers)\n\n# Part (b)\npost_tax = np.round(⟦b1⟧, 2)\ntaxed_mind = mind.⟦b2⟧('Price', post_tax)\n\n# Part (c)\ndef dollar_price(price):\n    return ⟦c1⟧ + ⟦c2⟧(price)\n\n# Part (d)\nformatted_prices = taxed_mind.⟦d1⟧(dollar_price, 'Price')\ntaxed_mind = taxed_mind.with_column('Dollar Price', formatted_prices)\nprint(taxed_mind)"
+      "code": "import numpy as np\nfrom datascience import *\n\nmind = Table().with_columns(\n    'Name', make_array('SangJun', 'Nao', 'Rinrada', 'Sarah', 'Alankrita', 'Mariah', 'Lena', 'Eliza'),\n    'Favorite Drink', make_array('Ceremonial Matcha Americano', 'Hojicha Latte', 'Ceremonial Matcha Latte', 'Ceremonial Matcha Latte', 'Iced Orange Blossom Latte', 'Dirty Colatini', 'Japanese Oolong Tea', 'Hojicha Latte'),\n    'Price', make_array(7.0, 6.95, 7.25, 7.25, 7.95, 8.5, 6.25, 6.95)\n)\n\n# Part (a)\nnum_matcha_lovers = mind.where(⟦a1⟧, ⟦a2⟧).⟦a3⟧\nprint('Matcha lovers:', num_matcha_lovers)\n\n# Part (b)\npost_tax = np.round(⟦b1⟧, ⟦b1b⟧)\ntaxed_mind = mind.⟦b2⟧(⟦b2b⟧, post_tax)\n\n# Part (c)\ndef dollar_price(price):\n    return ⟦c1⟧ + ⟦c2⟧(⟦c3⟧)\n\n# Part (d)\nformatted_prices = taxed_mind.⟦d1⟧(⟦d2⟧, ⟦d3⟧)\ntaxed_mind = taxed_mind.⟦d4⟧(⟦d5⟧, formatted_prices)\nprint(taxed_mind)"
     }
   },
   "questions": [
@@ -213,6 +213,50 @@
       "prompt": "Fill in blank `[c3]` so the largest capacity comes first."
     },
     {
+      "id": "fa26mt1-3c-4",
+      "problem": "fa26mt1-3",
+      "label": "(c) iv.",
+      "points": 1,
+      "topics": ["tables"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "c4",
+      "prompt": "Fill in blank `[c4]` with the method to extract a column array."
+    },
+    {
+      "id": "fa26mt1-3c-5",
+      "problem": "fa26mt1-3",
+      "label": "(c) v.",
+      "points": 1,
+      "topics": ["tables"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "c5",
+      "prompt": "Fill in blank `[c5]` with the column name or index for the TA's name."
+    },
+    {
+      "id": "fa26mt1-3c-6",
+      "problem": "fa26mt1-3",
+      "label": "(c) vi.",
+      "points": 1,
+      "topics": ["expressions"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "c6",
+      "prompt": "Fill in blank `[c6]` with the array method to select a single item."
+    },
+    {
+      "id": "fa26mt1-3c-7",
+      "problem": "fa26mt1-3",
+      "label": "(c) vii.",
+      "points": 1,
+      "topics": ["expressions"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "c7",
+      "prompt": "Fill in blank `[c7]` with the index of the first element."
+    },
+    {
       "id": "fa26mt1-3d",
       "problem": "fa26mt1-3",
       "label": "(d)",
@@ -277,6 +321,28 @@
       "prompt": "Fill in blank `[e4]` to keep only `\"TA Name\"` and `\"Remaining Seats\"`."
     },
     {
+      "id": "fa26mt1-3e-5",
+      "problem": "fa26mt1-3",
+      "label": "(e) v.",
+      "points": 1,
+      "topics": ["tables"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "e5",
+      "prompt": "Fill in blank `[e5]` with the first column to keep (`\"TA Name\"`)."
+    },
+    {
+      "id": "fa26mt1-3e-6",
+      "problem": "fa26mt1-3",
+      "label": "(e) vi.",
+      "points": 1,
+      "topics": ["tables"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "e6",
+      "prompt": "Fill in blank `[e6]` with the second column to keep (`\"Remaining Seats\"`)."
+    },
+    {
       "id": "fa26mt1-4a-1",
       "problem": "fa26mt1-4",
       "label": "(a) i.",
@@ -299,15 +365,43 @@
       "choices": ["Line Plot", "Scatter Plot", "Bar Chart", "Histogram", "Overlaid Line Plot", "Overlaid Scatter Plot", "Overlaid Bar Chart"]
     },
     {
+      "id": "fa26mt1-4b-1",
+      "problem": "fa26mt1-4",
+      "label": "(b) i.",
+      "points": 6,
+      "topics": ["viz"],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "mono": true,
+      "prompt": "Write one line of code using `vgsales` that creates the Action games scatter plot with `NA` on the x-axis and `EU` on the y-axis."
+    },
+    {
+      "id": "fa26mt1-4b-2",
+      "problem": "fa26mt1-4",
+      "label": "(b) ii.",
+      "points": 4,
+      "topics": ["viz"],
+      "difficulty": "medium",
+      "type": "multi_select",
+      "prompt": "Based only on the Action games `NA` vs. `EU` scatter plot described above, select **all** true statements.",
+      "choices": [
+        "Among Action games, games with greater North American sales generally tend to have greater European sales.",
+        "Every Action game sold more copies in North America than in Europe.",
+        "At least one Action game sold more copies in Europe than in North America.",
+        "No Action game sold more than 6 million copies in Europe.",
+        "None of the above"
+      ]
+    },
+    {
       "id": "fa26mt1-4b",
       "problem": "fa26mt1-4",
-      "label": "(b)",
+      "label": "(b) iii.",
       "points": 6,
       "topics": ["tables"],
       "difficulty": "medium",
       "type": "multi_select",
       "mono": true,
-      "prompt": "Toby wants the `Name` of the Action game with the highest `EU` sales as a string. Select all lines of code that evaluate to this game's name as a string.",
+      "prompt": "Toby is curious about the game represented by the topmost point in the visualization (`EU` highest). Select all lines of code that evaluate to this game's `Name` as a string.",
       "choices": [
         "vgsales.where(\"Genre\", \"Action\").sort(\"NA\", descending=True).column(\"Name\").item(0)",
         "vgsales.where(\"Genre\", \"Action\").sort(\"EU\", descending=True).column(\"Name\").item(0)",
@@ -427,6 +521,17 @@
       "prompt": "Fill in `[a2]` with the `are.*` predicate matching drinks containing `\"Matcha\"`."
     },
     {
+      "id": "fa26mt1-5a-3",
+      "problem": "fa26mt1-5",
+      "label": "(a) iii.",
+      "points": 1,
+      "topics": ["tables"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "a3",
+      "prompt": "Fill in `[a3]` to count the matching rows."
+    },
+    {
       "id": "fa26mt1-5b-1",
       "problem": "fa26mt1-5",
       "label": "(b) i.",
@@ -438,15 +543,37 @@
       "prompt": "Fill in `[b1]` to apply 10.25% sales tax to the `\"Price\"` column."
     },
     {
-      "id": "fa26mt1-5b-2",
+      "id": "fa26mt1-5b-1b",
       "problem": "fa26mt1-5",
       "label": "(b) ii.",
+      "points": 1,
+      "topics": ["expressions"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "b1b",
+      "prompt": "Fill in `[b1b]` to round to the nearest cent (2 decimal places)."
+    },
+    {
+      "id": "fa26mt1-5b-2",
+      "problem": "fa26mt1-5",
+      "label": "(b) iii.",
       "points": 2,
       "topics": ["tables"],
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "b2",
       "prompt": "Fill in `[b2]` with the table method to replace `\"Price\"` in `mind`."
+    },
+    {
+      "id": "fa26mt1-5b-2b",
+      "problem": "fa26mt1-5",
+      "label": "(b) iv.",
+      "points": 1,
+      "topics": ["tables"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "b2b",
+      "prompt": "Fill in `[b2b]` with the column name being replaced."
     },
     {
       "id": "fa26mt1-5c-1",
@@ -471,15 +598,70 @@
       "prompt": "Fill in `[c2]` to convert the float `price` to a string."
     },
     {
+      "id": "fa26mt1-5c-3",
+      "problem": "fa26mt1-5",
+      "label": "(c) iii.",
+      "points": 1,
+      "topics": ["expressions"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "c3",
+      "prompt": "Fill in `[c3]` with the parameter passed into `str(...)`."
+    },
+    {
       "id": "fa26mt1-5d",
       "problem": "fa26mt1-5",
-      "label": "(d)",
+      "label": "(d) i.",
       "points": 2,
       "topics": ["functions-groups"],
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "d1",
       "prompt": "Fill in `[d1]` with the table method that calls `dollar_price` on every entry of `\"Price\"`."
+    },
+    {
+      "id": "fa26mt1-5d-2",
+      "problem": "fa26mt1-5",
+      "label": "(d) ii.",
+      "points": 1,
+      "topics": ["functions-groups"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "d2",
+      "prompt": "Fill in `[d2]` with the function argument to `.apply(...)`."
+    },
+    {
+      "id": "fa26mt1-5d-3",
+      "problem": "fa26mt1-5",
+      "label": "(d) iii.",
+      "points": 1,
+      "topics": ["functions-groups"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "d3",
+      "prompt": "Fill in `[d3]` with the column label (or index) whose values are passed to `dollar_price`."
+    },
+    {
+      "id": "fa26mt1-5d-4",
+      "problem": "fa26mt1-5",
+      "label": "(d) iv.",
+      "points": 2,
+      "topics": ["tables"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "d4",
+      "prompt": "Fill in `[d4]` with the method to add the formatted column to `taxed_mind`."
+    },
+    {
+      "id": "fa26mt1-5d-5",
+      "problem": "fa26mt1-5",
+      "label": "(d) v.",
+      "points": 1,
+      "topics": ["tables"],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "d5",
+      "prompt": "Fill in `[d5]` with the new column label `\"Dollar Price\"`."
     }
   ],
   "answer_key": {
@@ -497,13 +679,21 @@
     "fa26mt1-3c-1": { "accepted": ["sort"], "explanation": "Use `.sort(...)` to bring the largest capacity row to index 0." },
     "fa26mt1-3c-2": { "accepted": ["\"Capacity\"", "'Capacity'", "2"], "explanation": "Sort by the `\"Capacity\"` column (or column index 2)." },
     "fa26mt1-3c-3": { "accepted": ["descending=True"], "explanation": "`descending=True` places the largest capacity at row 0." },
+    "fa26mt1-3c-4": { "accepted": ["column"], "explanation": "Use `.column(...)` to extract an array of TA names." },
+    "fa26mt1-3c-5": { "accepted": ["\"TA Name\"", "'TA Name'", "0"], "explanation": "Specify the `\"TA Name\"` column (or index 0)." },
+    "fa26mt1-3c-6": { "accepted": ["item"], "explanation": "Use `.item(0)` to extract a single scalar value from an array." },
+    "fa26mt1-3c-7": { "accepted": ["0"], "explanation": "Index `0` selects the first (largest capacity) lab." },
     "fa26mt1-3d": { "correct": [2, 5], "explanation": "`.select(\"TA Name\", \"Day of the Week\", \"Room Number\")` and `.select(0, 3, 1)` return a Table with those columns in that exact order. `.drop(...)` preserves the original column order (`Room Number` before `Day of the Week`)." },
     "fa26mt1-3e-1": { "accepted": ["where"], "explanation": "Filter rows using `.where(...)`." },
     "fa26mt1-3e-2": { "accepted": ["\"Day of the Week\"", "'Day of the Week'", "3"], "explanation": "Filter on the `\"Day of the Week\"` column." },
     "fa26mt1-3e-3": { "accepted": ["\"Thursday\"", "'Thursday'", "are.equal_to(\"Thursday\")", "are.equal_to('Thursday')"], "explanation": "Keep rows where `Day of the Week` equals `\"Thursday\"`." },
     "fa26mt1-3e-4": { "accepted": ["select"], "explanation": "Select the two requested columns in order." },
+    "fa26mt1-3e-5": { "accepted": ["\"TA Name\"", "'TA Name'", "0"], "explanation": "First column to select: `\"TA Name\"`." },
+    "fa26mt1-3e-6": { "accepted": ["\"Remaining Seats\"", "'Remaining Seats'", "4"], "explanation": "Second column to select: `\"Remaining Seats\"`." },
     "fa26mt1-4a-1": { "correct": 2, "explanation": "Platform is categorical and total global sales is numerical, so a Bar Chart is appropriate." },
     "fa26mt1-4a-2": { "correct": 3, "explanation": "Global sales is a single numerical variable, so a Histogram visualizes its distribution." },
+    "fa26mt1-4b-1": { "accepted": ["vgsales.where(\"Genre\", \"Action\").scatter(\"NA\", \"EU\")", "vgsales.where('Genre', 'Action').scatter('NA', 'EU')", "vgsales.where(3, \"Action\").scatter(\"NA\", \"EU\")", "vgsales.where(3, 'Action').scatter('NA', 'EU')"], "explanation": "First filter rows to `Genre == \"Action\"`, then call `.scatter(\"NA\", \"EU\")`." },
+    "fa26mt1-4b-2": { "correct": [0, 2], "explanation": "There is a positive linear trend (higher NA tends to go with higher EU), and multiple points (like the topmost point at ~`(6.9, 9.2)` and `(1.1, 5.0)`) have `EU > NA` (and `EU > 6`)." },
     "fa26mt1-4b": { "correct": [1, 2], "explanation": "Filtering to `Genre == 'Action'` and sorting by `EU` descending (in either order) puts the topmost point at index 0; `.column(\"Name\").item(0)` extracts its string name (`.take(0).column(\"Name\")` returns an array, not a string)." },
     "fa26mt1-4c-1": { "accepted": ["where"], "explanation": "Filter for counterexamples (games <= 0.1M) and check that 0 rows match." },
     "fa26mt1-4c-2": { "accepted": ["\"Global\"", "'Global'", "6"], "explanation": "The `\"Global\"` sales column (in millions)." },
@@ -515,10 +705,18 @@
     "fa26mt1-4d-4": { "accepted": ["225"], "explanation": "Bins >= 0.1 are `[0.1, 0.2)` (20%), `[0.2, 0.3)` (10%), and `[0.3, 1.0]` (15%), totaling `45%` of 500 games = `0.45 * 500 = 225`." },
     "fa26mt1-5a-1": { "accepted": ["\"Favorite Drink\"", "'Favorite Drink'", "1"], "explanation": "The column containing each person's favorite drink." },
     "fa26mt1-5a-2": { "accepted": ["are.containing(\"Matcha\")", "are.containing('Matcha')"], "explanation": "`are.containing(\"Matcha\")` matches any string containing the substring `\"Matcha\"`." },
+    "fa26mt1-5a-3": { "accepted": ["num_rows"], "explanation": "`.num_rows` gives the integer count of matching rows." },
     "fa26mt1-5b-1": { "accepted": ["mind.column(\"Price\") * 1.1025", "mind.column('Price') * 1.1025", "1.1025 * mind.column(\"Price\")", "1.1025 * mind.column('Price')"], "explanation": "Multiply the `Price` array by `1.1025` to add 10.25% sales tax." },
+    "fa26mt1-5b-1b": { "accepted": ["2"], "explanation": "Round to 2 decimal places for cents." },
     "fa26mt1-5b-2": { "accepted": ["with_column"], "explanation": "`with_column(\"Price\", post_tax)` replaces an existing column with the same label." },
+    "fa26mt1-5b-2b": { "accepted": ["\"Price\"", "'Price'"], "explanation": "Pass `\"Price\"` as the column label so the existing column is replaced." },
     "fa26mt1-5c-1": { "accepted": ["\"$\"", "'$'"], "explanation": "Prepend the dollar sign string `\"$\"`." },
     "fa26mt1-5c-2": { "accepted": ["str"], "explanation": "Convert the numeric float `price` to a string using `str(price)` before concatenating." },
-    "fa26mt1-5d": { "accepted": ["apply"], "explanation": "`taxed_mind.apply(dollar_price, 'Price')` applies `dollar_price` to every element in `'Price'`." }
+    "fa26mt1-5c-3": { "accepted": ["price"], "explanation": "Pass the function parameter `price` to `str(...)`." },
+    "fa26mt1-5d": { "accepted": ["apply"], "explanation": "`taxed_mind.apply(dollar_price, 'Price')` applies `dollar_price` to every element in `'Price'`." },
+    "fa26mt1-5d-2": { "accepted": ["dollar_price"], "explanation": "Pass the function object `dollar_price` without calling it." },
+    "fa26mt1-5d-3": { "accepted": ["\"Price\"", "'Price'", "2"], "explanation": "Pass the `\"Price\"` column (or column index `2`) as the input column to `apply`." },
+    "fa26mt1-5d-4": { "accepted": ["with_column"], "explanation": "Use `.with_column(...)` to return a copy of `taxed_mind` with the new column." },
+    "fa26mt1-5d-5": { "accepted": ["\"Dollar Price\"", "'Dollar Price'"], "explanation": "Name the new column `\"Dollar Price\"`." }
   }
 }

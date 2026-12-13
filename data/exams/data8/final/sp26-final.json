@@ -30,22 +30,22 @@
       "title": "Banana Slugs",
       "points": 14,
       "intro": "Mariel records `100` banana slugs in `slugs_table` (`Age`, `Length`, `Width`, `Building`, `Species`): `80` California slugs and `20` Pacific slugs.\n\nCalifornia Age histogram (width 1 yr): `[1,2): 10%`, `[2,3): 15%`, `[3,4): 15%`, `[4,5): 15%`, `[5,6): 20%`, `[6,7): 15%`, `[7,8]: 10%`.\nPacific Age histogram (width 1 yr): `[1,2): 30%`, `[2,3): 5%`, `[3,4): 5%`, `[4,5): 20%`, `[5,6): 20%`, `[6,7): 5%`, `[7,8]: 15%`.",
-      "code": "from datascience import *\nimport numpy as np\n\nslugs_table = Table().with_columns(\n    'Age', make_array(5, 4, 6, 5, 4),\n    'Length', make_array(21.9, 22.1, 13.1, 20.5, 18.0),\n    'Width', make_array(4.0, 3.8, 2.5, 3.5, 3.1),\n    'Building', make_array('Stevenson', 'Oakes', 'Porter', 'Stevenson', 'Oakes'),\n    'Species', make_array('California', 'California', 'California', 'Pacific', 'Pacific')\n)\n\n# Part (d): one row per unique Age, one column per unique Building, average Length\nage_bldg = slugs_table.⟦d⟧\nprint(age_bldg)"
+      "code": "from datascience import *\nimport numpy as np\n\nslugs_table = Table().with_columns(\n    'Age', make_array(5, 4, 6, 5, 4),\n    'Length', make_array(21.9, 22.1, 13.1, 20.5, 18.0),\n    'Width', make_array(4.0, 3.8, 2.5, 3.5, 3.1),\n    'Building', make_array('Stevenson', 'Oakes', 'Porter', 'Stevenson', 'Oakes'),\n    'Species', make_array('California', 'California', 'California', 'Pacific', 'Pacific')\n)\n\n# Part (d)\nage_bldg = slugs_table.⟦d⟧\nprint(age_bldg)"
     },
     "sp26f-4": {
       "exam": "sp26-final",
       "number": "4",
       "title": "Climb of Best Fit",
       "points": 21,
-      "intro": "Table `climbs` contains `55` climbing routes with `Holds` (int), `Type` (`'Overhang'` or `'Slab'`), and `Attempts` (int). In the scatter & residual plots predicting `Attempts` from `Holds`, there is a positive linear trend (`Attempts` rises from ~17 to ~70 as `Holds` goes from 1 to 30), and the residual plot shows fan-shaped heteroscedastic spread centered around 0 (`Overhang` sits systematically above `Slab`).",
+      "intro": "Table `climbs` contains `55` climbing routes with `Holds` (int), `Type` (`'Overhang'` or `'Slab'`), and `Attempts` (int). In the scatter & residual plots predicting `Attempts` from `Holds`, `Attempts` rises fairly linearly from ~`17` to ~`70` as `Holds` goes from `1` to `30` (predicted line at `Holds = 15` is ~`41`), while the residual plot shows `Overhang` routes lying tightly above `Slab` routes with smaller residuals when fit separately by `Type`.",
       "code": "from datascience import *\nimport numpy as np\n\nclimbs = Table().with_columns(\n    'Holds', make_array(5, 10, 15, 20, 25, 30),\n    'Type', make_array('Slab', 'Slab', 'Overhang', 'Overhang', 'Slab', 'Overhang'),\n    'Attempts', make_array(22, 30, 48, 60, 45, 78)\n)\n\ndef su(arr):\n    return (arr - np.mean(arr)) / np.std(arr)\n\nh = climbs.column('Holds')\na = climbs.column('Attempts')\n\nr = ⟦a1⟧\nslope = r * ⟦a2⟧\nintercept = ⟦a3⟧\nprint('r:', round(r, 3), 'slope:', round(slope, 3), 'intercept:', round(intercept, 3))"
     },
     "sp26f-5": {
       "exam": "sp26-final",
       "number": "5",
       "title": "A Table of Two Cities",
-      "points": 30,
-      "intro": "Table `patrons` records restaurant patrons' `Food` (float), `Drinks` (float), `Time` (int), and `City` (`'Berkeley'` or `'Oakland'`). `table_cost` maps `Stay` (`'Quick'`, `'Normal'`, `'Long'`) to serving `Cost` (`5`, `8`, `10`).",
+      "points": 32,
+      "intro": "Table `patrons` records a random sample of 100 restaurant patrons' `Food` (float), `Drinks` (float), `Time` (int), and `City` (`'Berkeley'` or `'Oakland'`). `table_cost` maps `Stay` (`'Quick'`, `'Normal'`, `'Long'`) to serving `Cost` (`5`, `8`, `10`).\n\nFor part (a), scatter plots show: `Food` vs. `Drinks` slopes downward; `Food` vs. `Time` is a shapeless cloud; filled dots (`Berkeley`) cluster at higher `Drinks` & lower `Food` while hollow dots (`Oakland`) cluster at higher `Food` & lower `Drinks`; and both cities overlap evenly across `Time` (45–80 min).",
       "code": "from datascience import *\nimport numpy as np\n\npatrons = Table().with_columns(\n    'Food', make_array(46.99, 44.45, 47.59, 36.50),\n    'Drinks', make_array(14.56, 15.44, 12.68, 21.00),\n    'Time', make_array(66, 53, 71, 58),\n    'City', make_array('Oakland', 'Oakland', 'Oakland', 'Berkeley')\n)\n\ndef length(minutes):\n    if minutes <= 60:\n        return 'Quick'\n    elif minutes <= 75:\n        return 'Normal'\n    else:\n        return 'Long'\n\npatrons = patrons.with_column('Length', ⟦c⟧)\ntable_cost = Table().with_columns('Stay', make_array('Quick', 'Normal', 'Long'), 'Cost', make_array(5, 8, 10))\n\nprofit = 0.5 * (⟦e⟧) - ⟦f⟧\ncity_profits = patrons.select('City').with_column('Profit', profit).⟦g⟧\nprint(city_profits)"
     },
     "sp26f-6": {
@@ -97,6 +97,22 @@
       ]
     },
     {
+      "id": "sp26f-1d",
+      "problem": "sp26f-1",
+      "label": "(d)",
+      "points": 3,
+      "topics": ["bayes"],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Which tree diagram branch probabilities accurately represent drawing 1 box out of 10 (1 otter, 9 non-otters), where `1/100` otters are golden and `1/50` other animals are golden?",
+      "choices": [
+        "otter (1/10) -> [golden 1/100, not golden 99/100]; not otter (9/10) -> [golden 1/50, not golden 49/50]",
+        "otter (1/100) -> [golden 1/10, not golden 9/10]; not otter (99/100) -> [golden 1/50, not golden 49/50]",
+        "otter (1/10) -> [golden 1/50, not golden 49/50]; not otter (9/10) -> [golden 1/100, not golden 99/100]",
+        "otter (1/9) -> [golden 1/100, not golden 99/100]; not otter (8/9) -> [golden 1/50, not golden 49/50]"
+      ]
+    },
+    {
       "id": "sp26f-1e-1",
       "problem": "sp26f-1",
       "label": "(e) i.",
@@ -113,9 +129,25 @@
       ]
     },
     {
-      "id": "sp26f-1e-2",
+      "id": "sp26f-1e-mid",
       "problem": "sp26f-1",
       "label": "(e) ii.",
+      "points": 1,
+      "topics": ["bayes"],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "What is the **likelihood**?",
+      "choices": [
+        "The probability that the animal is an otter before knowing whether it is golden or not",
+        "The probability that the animal is golden before knowing whether it is an otter or not",
+        "The probability that the animal is an otter given whether it is golden or not",
+        "The probability that the animal is golden given whether it is an otter or not"
+      ]
+    },
+    {
+      "id": "sp26f-1e-2",
+      "problem": "sp26f-1",
+      "label": "(e) iii.",
       "points": 1,
       "topics": ["bayes"],
       "difficulty": "easy",
@@ -205,6 +237,40 @@
       "prompt": "Fill in `[b2]` for the lower tail percentile `p` in terms of `level`."
     },
     {
+      "id": "sp26f-2c",
+      "problem": "sp26f-2",
+      "label": "(c)",
+      "points": 2,
+      "topics": ["bootstrap-ci"],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "What would you expect to be the relationship between `ci(95)` and `ci(99)`?",
+      "choices": [
+        "The low and high values would be about the same.",
+        "The low and high values would both be lower for ci(95).",
+        "The low and high values would both be lower for ci(99).",
+        "The low value would be lower and high value would be higher for ci(95).",
+        "The low value would be lower and high value would be higher for ci(99)."
+      ]
+    },
+    {
+      "id": "sp26f-2d",
+      "problem": "sp26f-2",
+      "label": "(d)",
+      "points": 2,
+      "topics": ["bootstrap-ci"],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "How would you expect the width of `ci(95)` to change if the number of bootstrapped resamples increased from `1000` to `4000`?",
+      "choices": [
+        "The interval returned would have about the same width.",
+        "The interval returned would be about one quarter as wide.",
+        "The interval returned would be about half as wide.",
+        "The interval returned would be about twice as wide.",
+        "The interval returned would be about four times as wide."
+      ]
+    },
+    {
       "id": "sp26f-2e",
       "problem": "sp26f-2",
       "label": "(e)",
@@ -218,6 +284,22 @@
         "Equal to 1/2 when using a p-value cut-off of 5%",
         "Not equal to 1/2 when using a p-value cut-off of 5%",
         "Not equal to 1/2 when using a p-value cut-off of 10%"
+      ]
+    },
+    {
+      "id": "sp26f-2f",
+      "problem": "sp26f-2",
+      "label": "(f)",
+      "points": 3,
+      "topics": ["bootstrap-ci"],
+      "difficulty": "hard",
+      "type": "multi_select",
+      "prompt": "Select **all** statements that are true about calling `ci(95)` multiple times (on Marissa's single 200-student sample).",
+      "choices": [
+        "Every call to ci(95) will return the exact same interval.",
+        "About 95% of calls to ci(95) will contain the population proportion of Berkeley students who prefer Top Dog.",
+        "About 95% of calls to ci(95) will contain the sample proportion of Berkeley students who prefer Top Dog.",
+        "None of these"
       ]
     },
     {
@@ -245,6 +327,22 @@
       "difficulty": "hard",
       "type": "short_answer",
       "prompt": "Marissa wants a 99.7% CI for a proportion with total width no wider than `0.1`. What is the minimum sample size `n` needed (write just the integer)?"
+    },
+    {
+      "id": "sp26f-2i",
+      "problem": "sp26f-2",
+      "label": "(i)",
+      "points": 2,
+      "topics": ["sampling"],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "Marissa asks **every** Berkeley student, they all respond, and `52%` prefer Artichoke Pizza! What should she do next to infer the proportion of Berkeley students who prefer Top Dog?",
+      "choices": [
+        "Sample from these responses many times to create a confidence interval.",
+        "Permute these responses many times to conduct a hypothesis test about whether the true proportion is 50%.",
+        "Compute the maximum SD of sample proportions to find the width of a confidence interval.",
+        "Subtract 52% from 100%."
+      ]
     },
     {
       "id": "sp26f-3a",
@@ -333,6 +431,34 @@
       "prompt": "Fill in `[a3]` to compute `intercept` using `np.mean`, `slope`, `h`, and `a`."
     },
     {
+      "id": "sp26f-4b",
+      "problem": "sp26f-4",
+      "label": "(b)",
+      "points": 4,
+      "topics": ["regression", "residuals-inference"],
+      "difficulty": "medium",
+      "type": "multi_select",
+      "prompt": "Based on the scatter and residual plots of `Attempts` vs. `Holds` described above, select **all** reasonable conclusions.",
+      "choices": [
+        "There is no association between the number of holds on a route and the number of attempts.",
+        "There is a positive association between the number of holds on a route and the number of attempts.",
+        "There is a positive linear association between the number of holds on a route and the number of attempts.",
+        "This residual plot is clearly impossible under linear regression, so there must be a bug in the code.",
+        "None of these"
+      ]
+    },
+    {
+      "id": "sp26f-4c",
+      "problem": "sp26f-4",
+      "label": "(c)",
+      "points": 2,
+      "topics": ["residuals-inference"],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "According to the plots (`Attempts` regression prediction around `41` when `Holds = 15`), is the residual **positive** or **negative** for a route with `15` holds and `60` attempts?",
+      "choices": ["Positive", "Negative", "Not enough information"]
+    },
+    {
       "id": "sp26f-4d",
       "problem": "sp26f-4",
       "label": "(d)",
@@ -347,6 +473,22 @@
         "The sum of residuals is minimized.",
         "The sum of squared residuals is minimized.",
         "None of these"
+      ]
+    },
+    {
+      "id": "sp26f-4e",
+      "problem": "sp26f-4",
+      "label": "(e)",
+      "points": 2,
+      "topics": ["residuals-inference"],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Nao groups the climbing routes by `Type` (`'Overhang'` vs `'Slab'`) and fits two separate regression lines. Will considering route type lead to more accurate predictions on average?",
+      "choices": [
+        "Yes, because residuals are smaller when considering the two types separately.",
+        "Yes, because using less data for a regression line tends to reduce prediction error.",
+        "No, because using less data for a regression line tends to increase prediction error.",
+        "No, because the original dataset already showed a clear linear trend."
       ]
     },
     {
@@ -377,6 +519,61 @@
       "choices": ["k-NN Classification", "Linear Regression", "Regression Inference", "Least Squares"]
     },
     {
+      "id": "sp26f-5a-1",
+      "problem": "sp26f-5",
+      "label": "(a) i.",
+      "points": 1,
+      "topics": ["regression", "viz"],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "What do the scatter plots show about the association between **Time and Food**?",
+      "choices": ["Positive", "Negative", "Very weak or none", "Not enough info"]
+    },
+    {
+      "id": "sp26f-5a-2",
+      "problem": "sp26f-5",
+      "label": "(a) ii.",
+      "points": 1,
+      "topics": ["regression", "viz"],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "What do the scatter plots show about the association between **Food and Drinks**?",
+      "choices": ["Positive", "Negative", "Very weak or none", "Not enough info"]
+    },
+    {
+      "id": "sp26f-5a-3",
+      "problem": "sp26f-5",
+      "label": "(a) iii.",
+      "points": 1,
+      "topics": ["viz"],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "What do the scatter plots show about the association between **Time and City**?",
+      "choices": ["Clear association", "Weak/no association", "Not enough info"]
+    },
+    {
+      "id": "sp26f-5a-4",
+      "problem": "sp26f-5",
+      "label": "(a) iv.",
+      "points": 1,
+      "topics": ["viz"],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "What do the scatter plots show about the association between **Food and City**?",
+      "choices": ["Clear association", "Weak/no association", "Not enough info"]
+    },
+    {
+      "id": "sp26f-5a-5",
+      "problem": "sp26f-5",
+      "label": "(a) v.",
+      "points": 1,
+      "topics": ["viz"],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "What do the scatter plots show about the association between **Drinks and City**?",
+      "choices": ["Clear association", "Weak/no association", "Not enough info"]
+    },
+    {
       "id": "sp26f-5b",
       "problem": "sp26f-5",
       "label": "(b)",
@@ -397,6 +594,23 @@
       "type": "short_answer",
       "blank": "c",
       "prompt": "Fill in `[c]` to apply `length` to each patron's `'Time'`."
+    },
+    {
+      "id": "sp26f-5d",
+      "problem": "sp26f-5",
+      "label": "(d)",
+      "points": 2,
+      "topics": ["functions-groups"],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "mono": true,
+      "prompt": "Running `t = patrons.with_column('X', patrons.column('City') == 'Oakland')` followed by `t.select('Length', 'X').group('Length', np.mean)` produces a table with how many rows, and what does `X mean` contain?",
+      "choices": [
+        "2 rows containing, for Oakland, the fraction of patrons that stayed for each length",
+        "2 rows containing, for each length, the fraction of patrons that were from Oakland",
+        "3 rows containing, for Oakland, the fraction of patrons that stayed for each length",
+        "3 rows containing, for each length, the fraction of patrons that were from Oakland"
+      ]
     },
     {
       "id": "sp26f-5e",
@@ -439,6 +653,38 @@
       "prompt": "Fill in `[g]` to compute average profit by `'City'` and plot a horizontal bar chart."
     },
     {
+      "id": "sp26f-5h",
+      "problem": "sp26f-5",
+      "label": "(h)",
+      "points": 2,
+      "topics": ["hypothesis-ab"],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "The owner notices average profit per patron is higher for Berkeley residents. To test whether this difference is due to chance, which null hypothesis should she test?",
+      "choices": [
+        "The patron profits for each city were drawn from the same underlying distribution.",
+        "The averages are drawn from a 50/50 distribution; any difference is due to chance.",
+        "The costs are drawn from the fixed distribution described in table_cost.",
+        "The average profit for patrons from each city in the population equals the sample average."
+      ]
+    },
+    {
+      "id": "sp26f-5i",
+      "problem": "sp26f-5",
+      "label": "(i)",
+      "points": 4,
+      "topics": ["causality", "hypothesis-ab"],
+      "difficulty": "medium",
+      "type": "multi_select",
+      "prompt": "If this null hypothesis is rejected, select **all** valid conclusions (at least one is correct).",
+      "choices": [
+        "Restaurants in Berkeley have higher profit than restaurants in Oakland.",
+        "Advertising in Berkeley to increase Berkeley patrons should increase profit per patron for her restaurant.",
+        "Among all patrons to her restaurant, those from Berkeley have a higher average profit than those from Oakland.",
+        "A larger sample size is needed to determine whether this difference in average profits is due to chance."
+      ]
+    },
+    {
       "id": "sp26f-5j",
       "problem": "sp26f-5",
       "label": "(j)",
@@ -451,6 +697,52 @@
         "Find k neighbors in the training set for each training example and look at misclassified examples.",
         "Find k neighbors in the training set for each test example and look at misclassified examples.",
         "Find k neighbors in the test set for each test example and look at misclassified examples."
+      ]
+    },
+    {
+      "id": "sp26f-5k",
+      "problem": "sp26f-5",
+      "label": "(k)",
+      "points": 2,
+      "topics": ["classification"],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "Using all three features (`Food`, `Drinks`, `Time`) gives higher test-set accuracy than only `Food` and `Drinks`. Assuming future patrons come from the same distribution, what can she conclude?",
+      "choices": [
+        "Using all three features will have higher accuracy than just using Food and Drinks when applied to future patrons.",
+        "Since the test set contains no future patrons, she cannot conclude anything about future patrons.",
+        "The observed difference in accuracy might be due to chance, so she should conduct a hypothesis test first."
+      ]
+    },
+    {
+      "id": "sp26f-5l",
+      "problem": "sp26f-5",
+      "label": "(l)",
+      "points": 2,
+      "topics": ["classification"],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "Patrons leave notes in the restaurant guest book. How can this text be processed by a neural network to provide attributes to the owner's k-NN classifier?",
+      "choices": [
+        "The bag of words in the note can be converted to embeddings; each word becomes a numerical attribute.",
+        "The whole note can be converted to a list of embeddings; an embedding is a numerical attribute.",
+        "The whole note can be converted to one embedding; an embedding is a list of numerical attributes."
+      ]
+    },
+    {
+      "id": "sp26f-6a",
+      "problem": "sp26f-6",
+      "label": "(a)",
+      "points": 3,
+      "topics": ["hypothesis-ab"],
+      "difficulty": "medium",
+      "type": "multi_select",
+      "prompt": "In Project 2, we tested whether Phoenix February temperatures in 2019–2021 were drawn from the same distribution as 1900–1960. What assumptions are needed to justify using this null hypothesis? Select all that apply.",
+      "choices": [
+        "Temperature variations from day to day act like random samples from a distribution rather than being fixed deterministically.",
+        "Temperatures are drawn from a bell-shaped normal distribution.",
+        "The fraction of values more than x SDs from the mean is at most 1/x^2.",
+        "None of these."
       ]
     },
     {
@@ -476,6 +768,17 @@
       "choices": ["10%", "3 of 12", "90%", "9 of 12"]
     },
     {
+      "id": "sp26f-6b-3",
+      "problem": "sp26f-6",
+      "label": "(b) iii.",
+      "points": 1,
+      "topics": ["hypothesis-ab"],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Fill in blank (iii): \"...even if the ___.\"",
+      "choices": ["null is true", "null is false", "sample size is too small", "sample size is adequate"]
+    },
+    {
       "id": "sp26f-6m",
       "problem": "sp26f-6",
       "label": "(c)",
@@ -491,7 +794,9 @@
     "sp26f-1a": { "accepted": ["3/10 + 2/10", "5/10", "1/2", "0.5"], "explanation": "Panda and raccoon are mutually exclusive, so `P = 3/10 + 2/10 = 5/10 = 1/2`." },
     "sp26f-1b": { "accepted": ["3/10 * 2/9", "6/90", "1/15"], "explanation": "Without replacement: `3/10` for panda first, then `2/9` for raccoon second." },
     "sp26f-1c": { "correct": 5, "explanation": "Complement rule without replacement: `1 - P(no owls in 3 boxes) = 1 - (8/10 * 7/9 * 6/8)`." },
+    "sp26f-1d": { "correct": 0, "explanation": "`1` of `10` boxes is an otter (`1/10`), leaving `9/10` non-otters. Conditional golden probabilities are `1/100` for otters and `1/50` for non-otters." },
     "sp26f-1e-1": { "correct": 0, "explanation": "The prior is `P(otter)` before seeing whether it is golden." },
+    "sp26f-1e-mid": { "correct": 3, "explanation": "The likelihood is `P(golden | otter)` (or `P(golden | not otter)`), the probability of observing the evidence given the hypothesis." },
     "sp26f-1e-2": { "correct": 2, "explanation": "The posterior is `P(otter | golden)` after observing that it is golden." },
     "sp26f-1f": { "accepted": ["1/19"], "explanation": "`P(otter | golden) = (1/100 * 1/10) / (1/100 * 1/10 + 1/50 * 9/10) = (1/1000) / (19/1000) = 1/19`." },
     "sp26f-1g": { "correct": 0, "explanation": "Increasing the likelihood `P(golden | otter)` raises the posterior `P(otter | golden)`." },
@@ -500,9 +805,13 @@
     "sp26f-2a-3": { "accepted": ["200"], "explanation": "Each bootstrap sample has the same size `200` as the original sample." },
     "sp26f-2b-1": { "accepted": ["np.append(props, one_bootstrapped_prop())"], "explanation": "Append the result of `one_bootstrapped_prop()` to `props`." },
     "sp26f-2b-2": { "accepted": ["(100 - level) / 2"], "explanation": "Split the remaining `100 - level` percent evenly between both tails." },
+    "sp26f-2c": { "correct": 4, "explanation": "A 99% CI is wider than a 95% CI, so its lower bound is lower and its upper bound is higher." },
+    "sp26f-2d": { "correct": 0, "explanation": "Increasing bootstrap repetitions only smooths simulation noise; interval width depends on original sample size `200`, not bootstrap count." },
     "sp26f-2e": { "correct": [2, 3], "explanation": "`0.5` falls outside `[0.525, 0.62]`, so we reject `p = 0.5` at 5% (and therefore also at the less strict 10% cutoff)." },
+    "sp26f-2f": { "correct": [3], "explanation": "Re-running `ci(95)` uses the *same* single 200-student sample (randomness causes small differences between runs, and it estimates around the fixed sample proportion rather than capturing the population proportion across independent samples)." },
     "sp26f-2g": { "correct": 3, "explanation": "About 95% of *random samples from the population* produce a 95% bootstrap CI capturing the true parameter." },
     "sp26f-2h": { "accepted": ["900"], "explanation": "99.7% CI width ≈ `6 * SD / sqrt(n)`. With max `SD = 0.5`, `6 * 0.5 / sqrt(n) <= 0.1` => `sqrt(n) >= 30` => `n = 900`." },
+    "sp26f-2i": { "correct": 3, "explanation": "Asking every Berkeley student gives the entire population census (`100% - 52% = 48%` prefer Top Dog), requiring no inference." },
     "sp26f-3a": { "correct": 1, "explanation": "`[2, 3)` = 5% and `[3, 4)` = 5%, totaling `10%`." },
     "sp26f-3b": { "accepted": ["14"], "explanation": "`10% * 80 + 30% * 20 = 8 + 6 = 14` slugs." },
     "sp26f-3c": { "accepted": ["13"], "explanation": "Slugs in `[2, 4)`: `30% * 80 + 5% * 20 = 24 + 2 = 26` out of 100 = `26%`. Divided by bin width `2` gives height `13`." },
@@ -511,17 +820,32 @@
     "sp26f-4a-1": { "accepted": ["np.mean(su(h) * su(a))"], "explanation": "`r` is the mean of the product of standard units." },
     "sp26f-4a-2": { "accepted": ["np.std(a) / np.std(h)"], "explanation": "Slope is `r * SD(y) / SD(x)`." },
     "sp26f-4a-3": { "accepted": ["np.mean(a) - slope * np.mean(h)"], "explanation": "Intercept is `mean(y) - slope * mean(x)`." },
+    "sp26f-4b": { "correct": [1, 2], "explanation": "Attempts rise roughly linearly as Holds increases, so there is a positive (and positive linear) association." },
+    "sp26f-4c": { "correct": 0, "explanation": "The regression prediction at `Holds = 15` is around `41`, so `residual = actual - predicted ≈ 60 - 41 = +19 > 0` (Positive)." },
     "sp26f-4d": { "correct": [0, 3], "explanation": "Least-squares regression always has residuals summing to `0` and minimizes the sum of *squared* residuals." },
+    "sp26f-4e": { "correct": 0, "explanation": "Because `Overhang` and `Slab` follow distinct steeper/flatter linear trends, fitting separate lines makes the residuals noticeably smaller." },
     "sp26f-4f": { "correct": [0], "explanation": "Correlation `r` is symmetric in `x` and `y`; slope, intercept, and fitted values all change when swapping predictor and response." },
     "sp26f-4g": { "correct": 0, "explanation": "Predicting a categorical label (`Overhang`/`Slab`) from numerical features is classification (k-NN)." },
+    "sp26f-5a-1": { "correct": 2, "explanation": "The `Food` vs. `Time` scatter plot forms a shapeless cloud (`Very weak or none`)." },
+    "sp26f-5a-2": { "correct": 1, "explanation": "`Food` and `Drinks` slope downward together (`Negative`)." },
+    "sp26f-5a-3": { "correct": 1, "explanation": "Filled and hollow dots intermingle across the same `Time` values (`Weak/no association`)." },
+    "sp26f-5a-4": { "correct": 0, "explanation": "Berkeley patrons consistently spend less on `Food` than Oakland patrons (`Clear association`)." },
+    "sp26f-5a-5": { "correct": 0, "explanation": "Berkeley patrons consistently spend more on `Drinks` than Oakland patrons (`Clear association`)." },
     "sp26f-5b": { "correct": 3, "explanation": "$50 and $10 are `2` SDs from $30 (`(50-30)/10 = 2`). By Chebyshev's bound, at most `1 / 2^2 = 1/4` of orders lie outside `2` SDs." },
     "sp26f-5c": { "accepted": ["patrons.apply(length, 'Time')", "patrons.apply(length, \"Time\")"], "explanation": "Apply `length` to `'Time'`." },
+    "sp26f-5d": { "correct": 3, "explanation": "There are `3` unique values in `'Length'` (`Quick`, `Normal`, `Long`), and taking the mean of boolean column `'X'` computes the fraction of patrons from Oakland for each stay length." },
     "sp26f-5e": { "correct": 3, "explanation": "Extract both `'Food'` and `'Drinks'` as NumPy arrays via `.column(...)` and add element-wise." },
     "sp26f-5f": { "accepted": ["patrons.join('Length', table_cost, 'Stay').column('Cost')", "patrons.join(\"Length\", table_cost, \"Stay\").column(\"Cost\")"], "explanation": "Join `patrons` on `'Length'` with `table_cost` on `'Stay'` and extract `'Cost'`." },
     "sp26f-5g": { "accepted": ["group('City', np.average).barh('City')", "group(\"City\", np.average).barh(\"City\")", "group('City', np.mean).barh('City')"], "explanation": "Group by `'City'` using `np.average` (or `np.mean`), then plot `.barh('City')`." },
+    "sp26f-5h": { "correct": 0, "explanation": "Under the null hypothesis, profits per patron for Berkeley and Oakland come from the same underlying distribution." },
+    "sp26f-5i": { "correct": [2], "explanation": "Rejecting the null allows inferring a difference in average profit among *all patrons to her restaurant* (random sample from her restaurant, not causal advertising effects or all Berkeley/Oakland restaurants)." },
     "sp26f-5j": { "correct": 1, "explanation": "Evaluate accuracy by finding the `k` nearest neighbors in the **training** set for each **test** example." },
+    "sp26f-5k": { "correct": 0, "explanation": "Because the test set evaluates generalization on unseen patrons from the same distribution, higher test accuracy implies better accuracy on future patrons." },
+    "sp26f-5l": { "correct": 2, "explanation": "A neural embedding maps the entire text note into a fixed-length vector (list) of numerical attributes." },
+    "sp26f-6a": { "correct": [0], "explanation": "Permutation/sampling tests assume observations behave like random samples from a distribution (no normality assumption is required)." },
     "sp26f-6b-1": { "correct": 0, "explanation": "Even when the null is true, 10% of independent tests at cutoff `0.10` will falsely reject the null." },
     "sp26f-6b-2": { "correct": 0, "explanation": "At a 90% confidence level (10% significance), about `10%` of tests reject a true null." },
+    "sp26f-6b-3": { "correct": 0, "explanation": "False rejections happen about 10% of the time even if the **null is true**." },
     "sp26f-6m": { "accepted": ["table.group(label).sort('count', descending=True).column(label).item(0)", "table.group(label).sort(\"count\", descending=True).column(label).item(0)"], "explanation": "Group by `label`, sort `'count'` descending, and return the top `label` value with `.item(0)`." }
   }
 }

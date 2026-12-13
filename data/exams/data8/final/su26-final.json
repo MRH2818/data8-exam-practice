@@ -1,0 +1,870 @@
+{
+  "schema_version": 1,
+  "language": "python",
+  "exam": {
+    "id": "su26-final",
+    "label": "Summer 2026 Final",
+    "kind": "final",
+    "url": "https://www.data8.org/su26/",
+    "complete": true
+  },
+  "problems": {
+    "su26final-1": {
+      "exam": "su26-final",
+      "number": "1",
+      "title": "General",
+      "points": 12,
+      "intro": "Mixed Data 8 concepts covering when to use a `for` loop, Python boolean/numeric equality inside conditionals, and Bayesian updating.\n\nIn part (c), Oski's SoundCloud followers are `70%` bots (`80%` send a promo message, `20%` send no message) and `30%` real music listeners (`10%` send a message, `90%` send no message).",
+      "code": "def f(x):\n    if sum(x) == True:\n        return 'A'\n    elif sum(x) == False:\n        return 'B'\n    else:\n        return 'C'\n\nprint(f(make_array(1, 0, -1)))"
+    },
+    "su26final-2": {
+      "exam": "su26-final",
+      "number": "2",
+      "title": "Licensed Squirrels",
+      "points": 24,
+      "intro": "Squirrels earn a campus license by taking one of two exams:\n- **Exam A**: mean `75`, SD `5`\n- **Exam B**: mean `80`, SD `6`\n\nOn each independent exam sitting, a squirrel is assigned Exam A with probability `1/2` and Exam B with probability `1/2`."
+    },
+    "su26final-3": {
+      "exam": "su26-final",
+      "number": "3",
+      "title": "Prediction",
+      "points": 15,
+      "intro": "Complete the train/test split helper `my_split(tbl, pct)` which splits `pct%` of rows randomly (without replacement) into `train` and puts the remaining rows into `test`, then answer questions about multiple linear regression and `minimize`.",
+      "code": "def my_split(tbl, pct):\n    tbl = tbl.with_column('Row Number', ⟦3a1⟧)\n    train_rows = np.random.choice(tbl.⟦3a2⟧, size=round(tbl.num_rows * (pct / 100)), replace=⟦3a3⟧)\n    train = tbl.⟦3a4⟧\n    test = tbl.⟦3a5⟧('Row Number', are.not_contained_in(⟦3a6⟧))\n    return make_array(train, test)"
+    },
+    "su26final-4": {
+      "exam": "su26-final",
+      "number": "4",
+      "title": "The pen is mightier than the word",
+      "points": 18,
+      "intro": "In Rutchick et al. (2010), 129 students were randomly assigned to grade essays using either a **red pen** (`n = 65`, mean score `76`) or a **blue pen** (`n = 64`, mean score `80`). We run a permutation test with test statistic `mean(Red) - mean(Blue)` (observed value `-4`) and a `0.05` p-value cutoff."
+    },
+    "su26final-5": {
+      "exam": "su26-final",
+      "number": "5",
+      "title": "Palmer Penguins",
+      "points": 30,
+      "intro": "The 333-row `penguins` table records measurements of Antarctica penguins with columns `Species` (`'Adelie'`, `'Chinstrap'`, `'Gentoo'`), `Island`, `Bill Length` (mm), `Bill Depth` (mm), `Flipper Length` (mm), `Body Mass` (g), and `Sex` (`'Male'`/`'Female'`)."
+    }
+  },
+  "questions": [
+    {
+      "id": "su26final-1a",
+      "problem": "su26final-1",
+      "label": "(a)",
+      "points": 6,
+      "topics": [
+        "iteration-chance"
+      ],
+      "difficulty": "medium",
+      "type": "multi_select",
+      "prompt": "Select **all** tasks where a `for` loop is necessary or directly useful in Data 8.",
+      "choices": [
+        "Bootstrapping to construct a confidence interval for the slope of a regression line",
+        "Computing Euclidean distances between a test point and each row in a training set for k-NN classification",
+        "Finding the average score for each category in a categorical column of a Table",
+        "Simulating 10,000 rolls of a fair six-sided die (or repeated chance experiments)",
+        "Generating 5,000 simulated test statistics under a null hypothesis",
+        "Creating a line plot of one table column versus another"
+      ]
+    },
+    {
+      "id": "su26final-1b",
+      "problem": "su26final-1",
+      "label": "(b)",
+      "points": 4,
+      "topics": [
+        "expressions"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "What does `f(make_array(1, 0, -1))` return?",
+      "choices": [
+        "\"A\"",
+        "\"B\"",
+        "\"C\"",
+        "An error occurs"
+      ]
+    },
+    {
+      "id": "su26final-1c",
+      "problem": "su26final-1",
+      "label": "(c)",
+      "points": 2,
+      "topics": [
+        "bayes"
+      ],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "Oski gets a new SoundCloud follower who sends **no** promo message. Based on Bayes' rule, is this follower more likely to be a real music listener or a bot?",
+      "choices": [
+        "Real music listener",
+        "Bot",
+        "Equally likely (50/50)"
+      ]
+    },
+    {
+      "id": "su26final-2a",
+      "problem": "su26final-2",
+      "label": "(a)",
+      "points": 5,
+      "topics": [
+        "iteration-chance"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "A squirrel takes the licensing exam 3 independent times. What is the probability it only gets assigned Exam A across all 3 sittings?",
+      "choices": [
+        "1/2",
+        "1/4",
+        "1/6",
+        "1/8",
+        "3/8"
+      ]
+    },
+    {
+      "id": "su26final-2b",
+      "problem": "su26final-2",
+      "label": "(b)",
+      "points": 4,
+      "topics": [
+        "normal-clt"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Ramisha scores `78` on Exam A (`mean 75, SD 5`) and Thomas scores `83` on Exam B (`mean 80, SD 6`). Who performed better relative to their exam?",
+      "choices": [
+        "Ramisha",
+        "Thomas",
+        "They performed equally well",
+        "Cannot be determined without knowing the distribution shapes"
+      ]
+    },
+    {
+      "id": "su26final-2c",
+      "problem": "su26final-2",
+      "label": "(c)",
+      "points": 3,
+      "topics": [
+        "normal-clt"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "mono": true,
+      "prompt": "If Ramisha (`78` on Exam A) had the exact same performance in standard units on Exam B (`mean 80, SD 6`), what score would she receive on Exam B?"
+    },
+    {
+      "id": "su26final-2d",
+      "problem": "su26final-2",
+      "label": "(d)",
+      "points": 2,
+      "topics": [
+        "normal-clt"
+      ],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "Edwin takes a random sample of `10,000` Exam A scores (`mean 75, SD 5`). By the Central Limit Theorem, roughly 95% of sample means from samples of this size fall in which interval?",
+      "choices": [
+        "75 ± 2 * 5",
+        "75 ± 2 * (5 / 10000)",
+        "75 ± (5 / 100)",
+        "75 ± 2 * (5 / sqrt(10))",
+        "75 ± 2 * (5 / 100)"
+      ]
+    },
+    {
+      "id": "su26final-2ei",
+      "problem": "su26final-2",
+      "label": "(e)(i)",
+      "points": 5,
+      "topics": [
+        "bootstrap-ci"
+      ],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "Mariel computes a 99% bootstrap confidence interval `[74, 76]` for the mean Exam B score using her random sample of `10,000` scores. Which interpretation is correct?",
+      "choices": [
+        "99% of all squirrels in the university database scored between 74 and 76 on Exam B.",
+        "There is a 99% chance that the next random sample mean lies between 74 and 76.",
+        "Mariel is 99% confident that the true mean Exam B score in the university database lies between 74 and 76.",
+        "99% of Mariel's 10,000 sampled scores were between 74 and 76."
+      ]
+    },
+    {
+      "id": "su26final-2eii",
+      "problem": "su26final-2",
+      "label": "(e)(ii)",
+      "points": 3,
+      "topics": [
+        "bootstrap-ci"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "If Mariel instead collected a larger initial random sample (still computing a 99% confidence interval), what would happen to the width of the interval?",
+      "choices": [
+        "It would always double.",
+        "It would increase.",
+        "It would stay the same because sample size only affects bootstrap resamples.",
+        "It would decrease."
+      ]
+    },
+    {
+      "id": "su26final-2f",
+      "problem": "su26final-2",
+      "label": "(f)",
+      "points": 1,
+      "topics": [
+        "normal-clt"
+      ],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "To pass Exam A (`mean 75, SD 5`, shape unknown), a squirrel must score in the **top 87.5%** of all Exam A takers. Jeremy scored `64`. Using Chebyshev's inequality, can Jeremy be **sure** he passed?",
+      "choices": [
+        "Yes",
+        "No"
+      ]
+    },
+    {
+      "id": "su26final-2g",
+      "problem": "su26final-2",
+      "label": "(g)",
+      "points": 1,
+      "topics": [
+        "normal-clt"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Suppose Exam B scores (`mean 80, SD 6`) follow a normal distribution. Using the shaded curve, what is the probability a randomly selected Exam B score falls between `80` and `86`?",
+      "choices": [
+        "0.68",
+        "0.50",
+        "0.16",
+        "0.95",
+        "The correct answer is not here."
+      ],
+      "illustration": {
+        "src": "assets/figures/su26-final-2g.png",
+        "alt": "Normal distribution with mean 80 and SD 6 shaded between 80 and 86.",
+        "caption": "Summer 2026 Final Q2(g): Exam B scores N(80, 6^2) shaded between 80 and 86."
+      }
+    },
+    {
+      "id": "su26final-3a1",
+      "problem": "su26final-3",
+      "label": "(a) [1]",
+      "points": 1,
+      "blank": "3a1",
+      "topics": [
+        "expressions"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "mono": true,
+      "prompt": "Fill in blank `3a1` to assign row indices `0, 1, ..., tbl.num_rows - 1` to `'Row Number'`."
+    },
+    {
+      "id": "su26final-3a2",
+      "problem": "su26final-3",
+      "label": "(a) [2]",
+      "points": 1,
+      "blank": "3a2",
+      "topics": [
+        "tables"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "mono": true,
+      "prompt": "Fill in blank `3a2` to extract the `'Row Number'` array from `tbl`."
+    },
+    {
+      "id": "su26final-3a3",
+      "problem": "su26final-3",
+      "label": "(a) [3]",
+      "points": 1,
+      "blank": "3a3",
+      "topics": [
+        "sampling"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "mono": true,
+      "prompt": "Fill in blank `3a3` so rows are sampled **without** replacement."
+    },
+    {
+      "id": "su26final-3a4",
+      "problem": "su26final-3",
+      "label": "(a) [4]",
+      "points": 1,
+      "blank": "3a4",
+      "topics": [
+        "tables"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "mono": true,
+      "prompt": "Fill in blank `3a4` to select the chosen `train_rows` from `tbl`."
+    },
+    {
+      "id": "su26final-3a5",
+      "problem": "su26final-3",
+      "label": "(a) [5]",
+      "points": 1,
+      "blank": "3a5",
+      "topics": [
+        "tables"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "mono": true,
+      "prompt": "Fill in blank `3a5` with the `Table` method used to keep remaining rows."
+    },
+    {
+      "id": "su26final-3a6",
+      "problem": "su26final-3",
+      "label": "(a) [6]",
+      "points": 1,
+      "blank": "3a6",
+      "topics": [
+        "tables"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "mono": true,
+      "prompt": "Fill in blank `3a6` inside `are.not_contained_in(...)`."
+    },
+    {
+      "id": "su26final-3b",
+      "problem": "su26final-3",
+      "label": "(b)",
+      "points": 4,
+      "topics": [
+        "classification"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "What is the primary purpose of `my_split(tbl, pct)` in predictive modeling?",
+      "choices": [
+        "To train/fit the model on `train` and evaluate how accurately it generalizes to unseen rows in `test`.",
+        "To eliminate outliers by discarding `test` rows completely.",
+        "To increase the sample size by duplicating `train` and `test`.",
+        "To ensure every row appears in both `train` and `test`."
+      ]
+    },
+    {
+      "id": "su26final-3ci",
+      "problem": "su26final-3",
+      "label": "(c)(i)",
+      "points": 3,
+      "topics": [
+        "residuals-inference"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Which equation represents a multiple linear regression model predicting `y` from four features `x_1, x_2, x_3, x_4`?",
+      "choices": [
+        "y = a + b*x_1 + c*x_2 + d*x_3 + e*x_4",
+        "y = a + b*x_1^2 + c*x_2 + d*x_3 + e*x_4",
+        "y = a * x_1 * x_2 * x_3 * x_4",
+        "y = a + b/x_1 + c/x_2 + d/x_3 + e/x_4"
+      ]
+    },
+    {
+      "id": "su26final-3cii",
+      "problem": "su26final-3",
+      "label": "(c)(ii)",
+      "points": 2,
+      "topics": [
+        "residuals-inference"
+      ],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "How should you use `minimize` together with `train` and `test` when fitting and evaluating this multiple linear regression model?",
+      "choices": [
+        "Call `minimize` on a function that calculates RMSE on the training set, then use the resulting slopes to compute RMSE on the testing set.",
+        "Call `minimize` separately on both the training set and the testing set and compare the two sets of slopes.",
+        "Compute the slopes on `test` using `minimize`, then evaluate RMSE on `train`.",
+        "Combine `train` and `test` before calling `minimize` so RMSE is smaller."
+      ]
+    },
+    {
+      "id": "su26final-4a",
+      "problem": "su26final-4",
+      "label": "(a)",
+      "points": 4,
+      "topics": [
+        "hypothesis-ab"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "What is the best null hypothesis for the Rutchick et al. (2010) pen-color experiment?",
+      "choices": [
+        "The distribution of potential red pen scores is the same as the distribution of potential blue pen scores.",
+        "Red pens cause graders to assign lower essay scores than blue pens.",
+        "In this sample, the average score with a red pen (76) is lower than with a blue pen (80).",
+        "The mean score for every student is exactly 78 regardless of essay quality."
+      ]
+    },
+    {
+      "id": "su26final-4b",
+      "problem": "su26final-4",
+      "label": "(b)",
+      "points": 3,
+      "topics": [
+        "hypothesis-ab"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "How do we simulate one value of the test statistic under the null hypothesis?",
+      "choices": [
+        "Bootstrap the red-pen rows with replacement and subtract the blue-pen mean.",
+        "Shuffle the `Pen Color` labels without replacement and recompute `mean(Red) - mean(Blue)` on the shuffled table.",
+        "Draw 129 scores from `N(78, 5^2)` and ignore `Pen Color`.",
+        "Compute `76 - 80` after adding random normal noise to each score."
+      ]
+    },
+    {
+      "id": "su26final-4c",
+      "problem": "su26final-4",
+      "label": "(c)",
+      "points": 3,
+      "topics": [
+        "hypothesis-ab"
+      ],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "Given the observed difference `mean(Red) - mean(Blue) = -4`, which region of the simulated null distribution corresponds to the p-value (for testing whether red pens give lower scores)?",
+      "choices": [
+        "The left tail at or below `-4` (area to the left of `-4`).",
+        "The right tail at or above `4`.",
+        "Only the center bin containing `0`.",
+        "The entire histogram area minus the `-4` bin."
+      ],
+      "illustration": {
+        "src": "assets/figures/su26-final-4c.png",
+        "alt": "Histogram of simulated differences mean(Red) - mean(Blue) under the null hypothesis, with observed value -4 marked.",
+        "caption": "Summer 2026 Final Q4(c): Simulated null distribution of mean(Red) - mean(Blue)."
+      }
+    },
+    {
+      "id": "su26final-4d",
+      "problem": "su26final-4",
+      "label": "(d)",
+      "points": 3,
+      "topics": [
+        "hypothesis-ab"
+      ],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "Suppose the researchers compute a p-value of `0.048` and use a `0.05` cutoff. Choose the most accurate option:\n\n(0) Reject $H_0$: for the population of all graders, red pens score lower.\n(1) Fail to reject $H_0$ because `0.048` is close to `0.05`.\n(2) Prove with certainty that among all students everywhere red pens reduce scores by 4 points.",
+      "choices": [
+        "(0) Reject H0 and generalize to all graders everywhere",
+        "(1) Fail to reject H0 because 0.048 is close to 0.05",
+        "(2) Prove with certainty that red pens lower scores by 4 points",
+        "An appropriate conclusion is not here."
+      ]
+    },
+    {
+      "id": "su26final-4e",
+      "problem": "su26final-4",
+      "label": "(e)",
+      "points": 5,
+      "topics": [
+        "causality"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Based on this study's design, can the researchers conclude that grading with a red pen **caused** lower essay scores among these 129 students?",
+      "choices": [
+        "Yes, because pen color was randomly assigned to graders, balancing other factors across the two groups.",
+        "No, because 129 students is too small a sample size for any causal conclusion.",
+        "No, because this was a purely observational study with self-selected pen colors.",
+        "Only if they first took a simple random sample of all students in the United States."
+      ]
+    },
+    {
+      "id": "su26final-5a",
+      "problem": "su26final-5",
+      "label": "(a)",
+      "points": 2,
+      "topics": [
+        "viz"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "mono": true,
+      "prompt": "Write one line of Python using `penguins` to generate the horizontal bar chart of `Species` counts sorted from largest (`Adelie`) to smallest (`Chinstrap`).",
+      "illustration": {
+        "src": "assets/figures/su26-final-5a.png",
+        "alt": "Horizontal bar chart of Species counts sorted descending: Adelie 146, Gentoo 119, Chinstrap 68.",
+        "caption": "Summer 2026 Final Q5(a): Penguin species counts sorted descending."
+      }
+    },
+    {
+      "id": "su26final-5b",
+      "problem": "su26final-5",
+      "label": "(b)",
+      "points": 2,
+      "topics": [
+        "viz"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "mono": true,
+      "prompt": "Write one line of Python using `penguins` to generate the density histogram of `'Bill Depth'` (`unit='millimeter'`) for `'Adelie'` penguins with the exact shown bin edges.",
+      "illustration": {
+        "src": "assets/figures/su26-final-5b.png",
+        "alt": "Density histogram of Adelie Bill Depth (mm) with unequal bin edges 15, 17, 19, 20, 24.",
+        "caption": "Summer 2026 Final Q5(b): Density histogram of Adelie Bill Depth (mm)."
+      }
+    },
+    {
+      "id": "su26final-5c",
+      "problem": "su26final-5",
+      "label": "(c)",
+      "points": 2,
+      "topics": [
+        "functions-groups"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "mono": true,
+      "prompt": "Write one line of Python using `penguins` to produce a pivot table with `Species` as rows, `Sex` as columns, and mean `Body Mass` as cell values."
+    },
+    {
+      "id": "su26final-5d",
+      "problem": "su26final-5",
+      "label": "(d)",
+      "points": 2,
+      "topics": [
+        "viz"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "mono": true,
+      "prompt": "Write one line of Python using `penguins` to generate the grouped scatter plot shown below (`Bill Length` on horizontal axis, `Flipper Length` on vertical axis).",
+      "illustration": {
+        "src": "assets/figures/su26-final-5d.png",
+        "alt": "Grouped scatter plot of Bill Length vs. Flipper Length colored by Species (Adelie, Chinstrap, Gentoo).",
+        "caption": "Summer 2026 Final Q5(d): Bill Length vs. Flipper Length by Species."
+      }
+    },
+    {
+      "id": "su26final-5ei",
+      "problem": "su26final-5",
+      "label": "(e)(i)",
+      "points": 4,
+      "topics": [
+        "classification"
+      ],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "Cody the penguin has `Bill Length = 43` mm and `Flipper Length = 205` mm. Using a `k = 3` nearest-neighbors classifier with Euclidean distance on this 10-row training sample:\n`[(Gentoo, 44, 205), (Adelie, 41, 205), (Adelie, 41, 205), (Adelie, 38, 190), (Chinstrap, 48, 193), (Chinstrap, 50, 196), (Gentoo, 49, 220), (Gentoo, 50, 225), (Adelie, 37, 184), (Chinstrap, 52, 198)]`\nWhat species is Cody predicted to be?",
+      "choices": [
+        "Adelie",
+        "Gentoo",
+        "Chinstrap",
+        "Tie / Cannot be determined"
+      ]
+    },
+    {
+      "id": "su26final-5eii",
+      "problem": "su26final-5",
+      "label": "(e)(ii)",
+      "points": 3,
+      "topics": [
+        "classification"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "mono": true,
+      "prompt": "Across `100` test penguins, a confusion matrix records `(Actual -> Predicted)`: Adelie `[41 Adelie, 1 Gentoo, 2 Chinstrap]`, Gentoo `[1 Adelie, 15 Gentoo, 1 Chinstrap]`, Chinstrap `[1 Adelie, 0 Gentoo, 38 Chinstrap]`. What is the classifier's **error rate** (misclassification rate)?"
+    },
+    {
+      "id": "su26final-5fi1",
+      "problem": "su26final-5",
+      "label": "(f)(i) [slope]",
+      "points": 2,
+      "topics": [
+        "regression"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "mono": true,
+      "prompt": "For `Gentoo` penguins, `Bill Length` has mean `47` and SD `3`; `Flipper Length` has mean `217` and SD `7`; correlation is `r = 0.66`. Compute the **slope** of the least-squares regression line predicting `Flipper Length` from `Bill Length`."
+    },
+    {
+      "id": "su26final-5fi2",
+      "problem": "su26final-5",
+      "label": "(f)(i) [intercept]",
+      "points": 2,
+      "topics": [
+        "regression"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "mono": true,
+      "prompt": "Using the same `Gentoo` summary statistics (`mean_x = 47`, `mean_y = 217`, `SD_x = 3`, `SD_y = 7`, `r = 0.66`), what is the **intercept** of the least-squares regression line?"
+    },
+    {
+      "id": "su26final-5fii",
+      "problem": "su26final-5",
+      "label": "(f)(ii)",
+      "points": 4,
+      "topics": [
+        "regression"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Which statement correctly interprets the regression slope in part (f)(i)?",
+      "choices": [
+        "Increasing a Gentoo penguin's bill length by 1 mm causes its flipper length to grow by the slope value.",
+        "For every one millimeter increase in bill length, we expect a Gentoo penguin's flipper length to increase on average by the slope value in millimeters.",
+        "For every one millimeter increase in flipper length, bill length increases by 1.54 millimeters.",
+        "The intercept guarantees every penguin with 0 mm bill has a 144.6 mm flipper."
+      ]
+    },
+    {
+      "id": "su26final-5fiii1",
+      "problem": "su26final-5",
+      "label": "(f)(iii) [1]",
+      "points": 4,
+      "topics": [
+        "residuals-inference"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "mono": true,
+      "prompt": "Suppose the table `gentoo` already includes a `'Residual'` column from this regression. Write one line of Python to plot the residuals against `'Bill Length'`."
+    },
+    {
+      "id": "su26final-5fiii2",
+      "problem": "su26final-5",
+      "label": "(f)(iii) [2]",
+      "points": 3,
+      "topics": [
+        "residuals-inference"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "What should we look for in the residual plot to verify that linear regression is appropriate for Gentoo bill vs. flipper lengths?",
+      "choices": [
+        "A strong upward diagonal line confirming positive correlation",
+        "A curved U-shaped parabolic arc",
+        "No pattern between `Bill Length` and `Residual` (a shapeless cloud centered around 0)",
+        "Heteroscedasticity (fan shape widening monotonically to the right)"
+      ]
+    }
+  ],
+  "answer_key": {
+    "su26final-1a": {
+      "correct": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "explain": "Loops are used to repeat simulations, bootstrap resamples, or null-model iterations (and when manually accumulating k-NN distances). Category averages use `.group(...)` and line graphs use `.plot(...)` without explicit loops."
+    },
+    "su26final-1b": {
+      "correct": 1,
+      "explain": "`sum(make_array(1, 0, -1))` equals `0`. Because `0 == True` is `False` and `0 == False` is `True`, the `elif` branch runs and returns `'B'`."
+    },
+    "su26final-1c": {
+      "correct": 0,
+      "explain": "$P(\\text{Real},\\text{No Msg}) = 0.30 \\times 0.90 = 0.27$, while $P(\\text{Bot},\\text{No Msg}) = 0.70 \\times 0.20 = 0.14$. The posterior favors Real music listener ($\\frac{27}{41}$)."
+    },
+    "su26final-2a": {
+      "correct": 3,
+      "explain": "$(1/2)^3 = 1/8$."
+    },
+    "su26final-2b": {
+      "correct": 0,
+      "explain": "Ramisha's z-score is $(78 - 75)/5 = 0.6$, which is greater than Thomas's z-score $(83 - 80)/6 = 0.5$."
+    },
+    "su26final-2c": {
+      "accepted": [
+        "83.6",
+        "80 + (3/5)*6",
+        "80 + 0.6*6",
+        "80 + 18/5"
+      ],
+      "explain": "$\\text{mean}_B + z \\cdot \\text{SD}_B = 80 + 0.6 \\times 6 = 83.6$."
+    },
+    "su26final-2d": {
+      "correct": 4,
+      "explain": "The SD of sample means is $\\text{SD} / \\sqrt{n} = 5 / \\sqrt{10000} = 5 / 100$. By CLT, 95% of sample means lie within $75 \\pm 2 \\cdot (5 / 100)$."
+    },
+    "su26final-2ei": {
+      "correct": 2,
+      "explain": "A 99% confidence interval estimates the **population parameter** (mean Exam B score in the university database), not individual scores or future sample means."
+    },
+    "su26final-2eii": {
+      "correct": 3,
+      "explain": "A larger sample size reduces SE ($\\propto 1/\\sqrt{n}$), narrowing the confidence interval."
+    },
+    "su26final-2f": {
+      "correct": 1,
+      "explain": "By Chebyshev's inequality, at least $1 - 1/2^2 = 75\\%$ of scores lie within $[65, 85]$, so up to $12.5\\%$ (half of $25\\%$) could lie below $65$. Since Jeremy scored $64 < 65$ and the distribution may be skewed left, he could fall in the bottom $12.5\\%$."
+    },
+    "su26final-2g": {
+      "correct": 4,
+      "explain": "Between $0$ and $+1$ SD of a normal curve lies $\\frac{0.68}{2} = 0.34$, which is not among the choices (`0.68, 0.50, 0.16, 0.95`)."
+    },
+    "su26final-3a1": {
+      "accepted": [
+        "np.arange(tbl.num_rows)"
+      ],
+      "explain": "`np.arange(tbl.num_rows)` produces `0, 1, ..., tbl.num_rows - 1`."
+    },
+    "su26final-3a2": {
+      "accepted": [
+        "column('Row Number')",
+        "column(\"Row Number\")"
+      ],
+      "explain": "Extract the `'Row Number'` column array with `.column('Row Number')`."
+    },
+    "su26final-3a3": {
+      "accepted": [
+        "False"
+      ],
+      "explain": "Pass `replace=False` so no row appears twice in `train`."
+    },
+    "su26final-3a4": {
+      "accepted": [
+        "take(train_rows)"
+      ],
+      "explain": "Select rows at indices `train_rows` with `.take(train_rows)`."
+    },
+    "su26final-3a5": {
+      "accepted": [
+        "where"
+      ],
+      "explain": "Filter rows not in `train_rows` using `.where('Row Number', are.not_contained_in(train_rows))`."
+    },
+    "su26final-3a6": {
+      "accepted": [
+        "train_rows"
+      ],
+      "explain": "Pass `train_rows` so `test` contains every row index not in the training split."
+    },
+    "su26final-3b": {
+      "correct": 0,
+      "explain": "Train/test splitting prevents overfitting by evaluating fitted parameters on held-out unseen data."
+    },
+    "su26final-3ci": {
+      "correct": 0,
+      "explain": "Linear regression models `y` as an intercept plus a linear combination of the predictors."
+    },
+    "su26final-3cii": {
+      "correct": 0,
+      "explain": "Fit optimal slopes on `train` via `minimize(train_rmse)` and evaluate generalization error using those slopes on `test`."
+    },
+    "su26final-4a": {
+      "correct": 0,
+      "explain": "Under random assignment and the sharp null, potential essay scores are unaffected by whether a grader holds a red or blue pen."
+    },
+    "su26final-4b": {
+      "correct": 1,
+      "explain": "Permutation testing shuffles group labels across the observed scores and recomputes `mean(Red) - mean(Blue)`."
+    },
+    "su26final-4c": {
+      "correct": 0,
+      "explain": "Because `mean(Red) - mean(Blue) = -4`, values at or more extreme in the red-pen-lower direction fall at or to the left of `-4`."
+    },
+    "su26final-4d": {
+      "correct": 3,
+      "explain": "With `p = 0.048 < 0.05` in an experiment on 129 students, we reject $H_0$ in favor of red pens lowering scores among these participants—we do not generalize automatically to all graders globally or claim proof."
+    },
+    "su26final-4e": {
+      "correct": 0,
+      "explain": "Random assignment creates comparable treatment and control groups, supporting a causal conclusion."
+    },
+    "su26final-5a": {
+      "accepted": [
+        "penguins.group('Species').sort('count', descending=True).barh('Species')",
+        "penguins.group(\"Species\").sort(\"count\", descending=True).barh(\"Species\")",
+        "penguins.group('Species').sort(1, descending=True).barh('Species')"
+      ],
+      "explain": "Group by `'Species'`, sort `'count'` descending, and call `.barh('Species')`."
+    },
+    "su26final-5b": {
+      "accepted": [
+        "penguins.where('Species', 'Adelie').hist('Bill Depth', unit='millimeter', bins=make_array(15, 17, 19, 20, 24))",
+        "penguins.where('Species', 'Adelie').hist('Bill Depth', bins=make_array(15, 17, 19, 20, 24), unit='millimeter')",
+        "penguins.where('Species', 'Adelie').hist('Bill Depth', unit='millimeter', bins=make_array(15, 17, 19, 22, 24))",
+        "penguins.where('Species', 'Adelie').hist('Bill Depth', bins=make_array(15, 17, 19, 22, 24), unit='millimeter')",
+        "penguins.where(\"Species\", \"Adelie\").hist(\"Bill Depth\", unit=\"millimeter\", bins=make_array(15, 17, 19, 20, 24))",
+        "penguins.where(\"Species\", \"Adelie\").hist(\"Bill Depth\", unit=\"millimeter\", bins=make_array(15, 17, 19, 22, 24))"
+      ],
+      "explain": "Filter `'Species' == 'Adelie'`, then call `.hist('Bill Depth', unit='millimeter', bins=make_array(15, 17, 19, 20, 24))`."
+    },
+    "su26final-5c": {
+      "accepted": [
+        "penguins.pivot('Sex', 'Species', 'Body Mass', np.average)",
+        "penguins.pivot('Sex', 'Species', 'Body Mass', np.mean)",
+        "penguins.pivot('Sex', 'Species', values='Body Mass', collect=np.average)",
+        "penguins.pivot('Sex', 'Species', values='Body Mass', collect=np.mean)",
+        "penguins.pivot(\"Sex\", \"Species\", \"Body Mass\", np.average)",
+        "penguins.pivot(\"Sex\", \"Species\", \"Body Mass\", np.mean)"
+      ],
+      "explain": "Call `penguins.pivot('Sex', 'Species', 'Body Mass', np.average)` (`columns`, `rows`, `values`, `collect`)."
+    },
+    "su26final-5d": {
+      "accepted": [
+        "penguins.scatter('Bill Length', 'Flipper Length', group='Species')",
+        "penguins.scatter(\"Bill Length\", \"Flipper Length\", group=\"Species\")"
+      ],
+      "explain": "Plot `'Bill Length'` vs. `'Flipper Length'` grouped by `'Species'`."
+    },
+    "su26final-5ei": {
+      "correct": 0,
+      "explain": "The 3 closest penguins to `(43, 205)` are `(Gentoo, 44, 205)` ($d=1$), `(Adelie, 41, 205)` ($d=2$), and `(Adelie, 41, 205)` ($d=2$), giving 2 Adelie vs. 1 Gentoo -> majority prediction `Adelie`."
+    },
+    "su26final-5eii": {
+      "accepted": [
+        "6/100",
+        "0.06",
+        ".06",
+        "6%",
+        "3/50"
+      ],
+      "explain": "Off-diagonal misclassifications sum to $1 + 2 + 1 + 1 + 1 = 6$ out of $100$ test points, giving error rate $6/100 = 0.06$."
+    },
+    "su26final-5fi1": {
+      "accepted": [
+        "1.54",
+        "0.66 * 7 / 3",
+        "0.66 * (7/3)",
+        "14/9",
+        "1.56"
+      ],
+      "explain": "$\\text{slope} = r \\cdot \\frac{\\text{SD}_y}{\\text{SD}_x} = 0.66 \\times \\frac{7}{3} = 1.54$ (note rounding $r \\approx 2/3$ yields $14/9 \\approx 1.56$)."
+    },
+    "su26final-5fi2": {
+      "accepted": [
+        "144.62",
+        "217 - (0.66 * 7 / 3) * 47",
+        "217 - 1.54 * 47",
+        "217 - (14/9) * 47",
+        "217 - 47 * 14 / 9",
+        "143.89"
+      ],
+      "explain": "$\\text{intercept} = \\text{mean}_y - \\text{slope} \\cdot \\text{mean}_x = 217 - 1.54 \\times 47 = 144.62$."
+    },
+    "su26final-5fii": {
+      "correct": 1,
+      "explain": "Regression slope expresses the expected change in $y$ (`Flipper Length`) per $+1$ unit in $x$ (`Bill Length`) across the observed sample—never causation."
+    },
+    "su26final-5fiii1": {
+      "accepted": [
+        "gentoo.scatter('Bill Length', 'Residual')",
+        "gentoo.scatter(\"Bill Length\", \"Residual\")"
+      ],
+      "explain": "Scatter plot the predictor `'Bill Length'` against `'Residual'`."
+    },
+    "su26final-5fiii2": {
+      "correct": 2,
+      "explain": "A valid linear fit produces residuals scattered randomly around 0 with no trend, curvature, or changing spread."
+    }
+  }
+}

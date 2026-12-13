@@ -1,0 +1,1045 @@
+{
+  "schema_version": 1,
+  "language": "python",
+  "exam": {
+    "id": "su25-mt",
+    "label": "Summer 2025 Midterm",
+    "kind": "mt1",
+    "url": "https://www.data8.org/sp26/exams/Su25_Midterm.pdf",
+    "complete": true
+  },
+  "problems": {
+    "su25mt-1": {
+      "exam": "su25-mt",
+      "number": "1",
+      "title": "General",
+      "points": 20,
+      "intro": "Conceptual and Python fundamentals covering facets of Data Science, array comparisons, grouping vs. pivoting, potential outcomes, and interpreting histograms.\n\nFor part (c), a `cones` pivot table has `Color` (`dark brown`, `light brown`, `pink`) crossed with `bubblegum`, `chocolate`, `strawberry`, where nonzero cells are `dark brown + chocolate = 2`, `light brown + chocolate = 1`, `pink + bubblegum = 1`, `pink + strawberry = 2` (and all other cells are `0`).\n\nFor part (e), the `feedback` table (1,400 rows) has `Lab` (`Regular` or `Self-Service`), `Lecture` (`Yes` or `No`), `Ed` (integer 1–5), and `Assignments` (integer count).\n\nFor part (f), the histogram of `RetailPrice` (dollars per gram) for 93 vegetable products has bins `[0, 2)` at height ~29, `[2, 4)` at height ~18, and `[4, 8]` at height ~1.5 (Percent per unit)."
+    },
+    "su25mt-2": {
+      "exam": "su25-mt",
+      "number": "2",
+      "title": "Data Tea-8",
+      "points": 18,
+      "intro": "Richard has two tables for Berkeley tea shops: `drinks` with columns `Shop` (str), `Price` (float), and `Rating` (float, out of 5.0); and `businesses` with columns `Business` (str), `Neighborhood` (str), `Minutes` (int walking time from Evans Hall), and `Late Night` (bool).",
+      "code": "import numpy as np\nfrom datascience import *\n\ndrinks = Table().with_columns(\n    'Shop', make_array('Asha Tea House', 'Ti-Bear', 'Happy Lemon', 'TP Tea', 'Plentea'),\n    'Price', make_array(5.75, 6.75, 7.75, 6.25, 6.50),\n    'Rating', make_array(4.0, 4.5, 4.0, 4.3, 4.4)\n)\n\nbusinesses = Table().with_columns(\n    'Business', make_array('Asha Tea House', 'TP Tea', 'Plentea', 'Ti-Bear', 'Happy Lemon'),\n    'Neighborhood', make_array('Downtown', 'Southside', 'Southside', 'Downtown', 'Southside'),\n    'Minutes', make_array(16, 11, 11, 14, 12),\n    'Late Night', make_array(False, False, True, False, True)\n)\n\n# Part (a)\nprint(businesses.⟦2a1⟧(⟦2a2⟧))\n\n# Part (b)\nprint(drinks.⟦2b1⟧(⟦2b2⟧).⟦2b3⟧(⟦2b4⟧).⟦2b5⟧)\n\n# Part (c)\nprint(drinks.⟦2c1⟧(⟦2c2⟧).select(⟦2c3⟧).⟦2c4⟧(⟦2c5⟧))\n\n# Part (d)\nd_and_b = drinks.⟦2d1⟧(⟦2d2⟧)\nd_and_b = d_and_b.⟦2d3⟧(⟦2d4⟧).sort('Price per minute')\nprint(d_and_b.⟦2d5⟧('Shop').item(⟦2d6⟧))"
+    },
+    "su25mt-3": {
+      "exam": "su25-mt",
+      "number": "3",
+      "title": "Rock, Paper, Scissors",
+      "points": 15,
+      "intro": "Rock-paper-scissors games last four rounds. Bing always chooses `\"rock\"`, while his opponents choose uniformly at random among `\"rock\"` (tie), `\"paper\"` (Bing loses), and `\"scissors\"` (Bing wins), independently across rounds.\n\nIn part (e), `rps` is a 1,000-row table with columns `Day` (`1` through `1000`) and `Rounds Won` (int), and Bing computes cumulative proportions for each day.",
+      "code": "import numpy as np\nfrom datascience import *\n\n# Part (b)\ndef one_game():\n    options = make_array(\"rock\", \"paper\", \"scissors\")\n    number_of_wins = ⟦3b1⟧\n    for ⟦3b2⟧:\n        opponent_choice = np.random.choice(⟦3b3⟧)\n        if ⟦3b4⟧:\n            number_of_wins = ⟦3b5⟧\n    return ⟦3b6⟧\n\nprint('Sample game wins:', one_game())\n\n# Part (e)\ndef one_thousand_days():\n    out = make_array()\n    for i in np.arange(1000):\n        out = np.append(out, one_game())\n    return out\n\nrps = Table().with_columns('Day', np.arange(1, 1001), 'Rounds Won', one_thousand_days())\n\ndef cumulative_proportion(row_number):\n    numer = ⟦3e1⟧(⟦3e2⟧.column('Rounds Won'))\n    denom = ⟦3e3⟧\n    return numer / denom\n\nrps = rps.with_column('At Least One Rate', ⟦3e4⟧)\nprint(rps.take(np.arange(5)))"
+    },
+    "su25mt-4": {
+      "exam": "su25-mt",
+      "number": "4",
+      "title": "There's a lot of potential for...aggressive expansion!",
+      "points": 18,
+      "intro": "A company evaluates whether a new AI resume screener discriminates by gender. Statisticians collect two random samples of 24 resumes each (24 Male, 24 Female, 48 rows total) and record `Gender` (`Male`/`Female`) and `Approved` (`Yes`/`No`) in table `resumes`, testing at a 0.05 p-value cutoff.\n\nFor part (c), the bar chart of a randomly generated table shows `Female`: 5 No, 17 Yes (22 total) and `Male`: 5 No, 21 Yes (26 total).\n\nFor part (d), the histogram of simulated test statistics under the null has bars over `[0.0, 0.1)`, `[0.1, 0.2)`, and `[0.2, 0.3)` (with the observed statistic `0.29` near the right edge of `[0.2, 0.3)`)."
+    }
+  },
+  "questions": [
+    {
+      "id": "su25mt-1a",
+      "problem": "su25mt-1",
+      "label": "(a)",
+      "points": 5,
+      "topics": [
+        "expressions",
+        "causality"
+      ],
+      "difficulty": "easy",
+      "type": "multi_select",
+      "prompt": "Which of the facets of data science have been the primary focus of the first half of the course? Select all that apply.",
+      "choices": [
+        "Prediction",
+        "Coding",
+        "Conceptual",
+        "Inference",
+        "Exploration",
+        "A facet(s) not listed here."
+      ]
+    },
+    {
+      "id": "su25mt-1b",
+      "problem": "su25mt-1",
+      "label": "(b)",
+      "points": 4,
+      "topics": [
+        "expressions"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "What will `make_array(0, 0, 0) == False` output?",
+      "choices": [
+        "False",
+        "True",
+        "array([True, True, True])",
+        "array([False, False, False])",
+        "An error will be produced."
+      ]
+    },
+    {
+      "id": "su25mt-1c",
+      "problem": "su25mt-1",
+      "label": "(c)",
+      "points": 3,
+      "topics": [
+        "functions-groups"
+      ],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "What would be the dimensions (`rows x columns`) of `cones.group(['Color', 'Flavor'])` displaying the same nonzero combinations as the `cones` pivot table?",
+      "choices": [
+        "4 x 3",
+        "4 x 2",
+        "9 x 3",
+        "9 x 2",
+        "3 x 4",
+        "3 x 9",
+        "2 x 4",
+        "2 x 9"
+      ]
+    },
+    {
+      "id": "su25mt-1d",
+      "problem": "su25mt-1",
+      "label": "(d)",
+      "points": 1,
+      "topics": [
+        "causality"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Prof Jeremy randomly assigns half of 200 students to midterm version A and the other half to version B. How many potential outcomes does he end up observing in his experiment?",
+      "choices": [
+        "400",
+        "200",
+        "100",
+        "50",
+        "25",
+        "None of these."
+      ]
+    },
+    {
+      "id": "su25mt-1ei",
+      "problem": "su25mt-1",
+      "label": "(e)(i)",
+      "points": 2,
+      "topics": [
+        "tables",
+        "functions-groups",
+        "viz"
+      ],
+      "difficulty": "medium",
+      "type": "multi_select",
+      "prompt": "Cyrus wants to see whether there is a difference in Spring 2025 lecture attendance between the two lab format groups (`feedback` contains all Spring 2025 responses). Which procedures/code are appropriate? Select all that apply.",
+      "choices": [
+        "Perform a hypothesis test where the null hypothesis is that Spring 2025 students in Regular and Self-Service labs belong to the same underlying lecture attendance distribution.",
+        "feedback.group(['Lab', 'Lecture'])",
+        "feedback.pivot('Lab', 'Lecture', 'Ed', np.median)",
+        "Visualize the Lab and Lecture attributes using a bar chart.",
+        "Visualize the Lab and Lecture attributes using a histogram."
+      ]
+    },
+    {
+      "id": "su25mt-1eii",
+      "problem": "su25mt-1",
+      "label": "(e)(ii)",
+      "points": 2,
+      "topics": [
+        "viz"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Which statement is true regarding the `Ed` (integer 1–5) and `Assignments` (count turned in) attributes?",
+      "choices": [
+        "Both attributes are equally appropriate for visualization with a histogram.",
+        "Neither attribute is appropriate for visualization with a histogram.",
+        "Ed is more appropriate than Assignments for visualization with a histogram.",
+        "Assignments is more appropriate than Ed for visualization with a histogram."
+      ]
+    },
+    {
+      "id": "su25mt-1f",
+      "problem": "su25mt-1",
+      "label": "(f)",
+      "points": 3,
+      "topics": [
+        "viz"
+      ],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "Using the histogram of `RetailPrice` (`[0, 2)` height ~29, `[2, 4)` height ~18, `[4, 8]` height ~1.5), evaluate: roughly 75 percent of these vegetable products are priced between 0 and 3 dollars per gram.",
+      "choices": [
+        "True",
+        "False",
+        "We cannot determine an answer."
+      ],
+      "illustration": {
+        "src": "assets/figures/su25-mt-1f.png",
+        "alt": "Density histogram of RetailPrice with uneven bins [0,2), [2,4), [4,8].",
+        "caption": "Summer 2025 Midterm Q1(f): RetailPrice (Dollars per gram) density histogram."
+      }
+    },
+    {
+      "id": "su25mt-2a1",
+      "problem": "su25mt-2",
+      "label": "(a) A",
+      "points": 3,
+      "topics": [
+        "functions-groups"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "2a1",
+      "mono": true,
+      "prompt": "Fill in blank `2a1` to produce a 3-column table counting tea shops by `Neighborhood` and `Late Night`."
+    },
+    {
+      "id": "su25mt-2a2",
+      "problem": "su25mt-2",
+      "label": "(a) B",
+      "points": 2,
+      "topics": [
+        "functions-groups"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "2a2",
+      "mono": true,
+      "prompt": "Fill in blank `2a2` with the column list argument for `group`."
+    },
+    {
+      "id": "su25mt-2b1",
+      "problem": "su25mt-2",
+      "label": "(b) A",
+      "points": 1,
+      "topics": [
+        "tables"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "2b1",
+      "mono": true,
+      "prompt": "Fill in blank `2b1` to begin filtering `drinks` for rating above 4.0 and price below 7."
+    },
+    {
+      "id": "su25mt-2b2",
+      "problem": "su25mt-2",
+      "label": "(b) B",
+      "points": 1,
+      "topics": [
+        "tables"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "2b2",
+      "mono": true,
+      "prompt": "Fill in blank `2b2` for rating strictly above `4.0`."
+    },
+    {
+      "id": "su25mt-2b3",
+      "problem": "su25mt-2",
+      "label": "(b) C",
+      "points": 1,
+      "topics": [
+        "tables"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "2b3",
+      "mono": true,
+      "prompt": "Fill in blank `2b3` to apply the second filter."
+    },
+    {
+      "id": "su25mt-2b4",
+      "problem": "su25mt-2",
+      "label": "(b) D",
+      "points": 1,
+      "topics": [
+        "tables"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "2b4",
+      "mono": true,
+      "prompt": "Fill in blank `2b4` for price strictly below `7` dollars."
+    },
+    {
+      "id": "su25mt-2b5",
+      "problem": "su25mt-2",
+      "label": "(b) E",
+      "points": 1,
+      "topics": [
+        "tables"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "2b5",
+      "mono": true,
+      "prompt": "Fill in blank `2b5` to return the number of matching tea shops."
+    },
+    {
+      "id": "su25mt-2c1",
+      "problem": "su25mt-2",
+      "label": "(c) A",
+      "points": 0.6,
+      "topics": [
+        "functions-groups"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "blank": "2c1",
+      "mono": true,
+      "prompt": "Fill in blank `2c1` to combine `drinks` and `businesses` for neighborhood average price."
+    },
+    {
+      "id": "su25mt-2c2",
+      "problem": "su25mt-2",
+      "label": "(c) B",
+      "points": 0.6,
+      "topics": [
+        "functions-groups"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "blank": "2c2",
+      "mono": true,
+      "prompt": "Fill in blank `2c2` with the join arguments matching `Shop` to `Business` in `businesses`."
+    },
+    {
+      "id": "su25mt-2c3",
+      "problem": "su25mt-2",
+      "label": "(c) C",
+      "points": 0.6,
+      "topics": [
+        "tables"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "2c3",
+      "mono": true,
+      "prompt": "Fill in blank `2c3` to select the two needed columns."
+    },
+    {
+      "id": "su25mt-2c4",
+      "problem": "su25mt-2",
+      "label": "(c) D",
+      "points": 0.6,
+      "topics": [
+        "functions-groups"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "2c4",
+      "mono": true,
+      "prompt": "Fill in blank `2c4` to aggregate by neighborhood."
+    },
+    {
+      "id": "su25mt-2c5",
+      "problem": "su25mt-2",
+      "label": "(c) E",
+      "points": 0.6,
+      "topics": [
+        "functions-groups"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "2c5",
+      "mono": true,
+      "prompt": "Fill in blank `2c5` with the grouping column and aggregation function."
+    },
+    {
+      "id": "su25mt-2d1",
+      "problem": "su25mt-2",
+      "label": "(d) A",
+      "points": 0.2,
+      "topics": [
+        "functions-groups"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "2d1",
+      "mono": true,
+      "prompt": "Fill in blank `2d1` to join `drinks` and `businesses`."
+    },
+    {
+      "id": "su25mt-2d2",
+      "problem": "su25mt-2",
+      "label": "(d) B",
+      "points": 0.1,
+      "topics": [
+        "functions-groups"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "2d2",
+      "mono": true,
+      "prompt": "Fill in blank `2d2` with the join arguments."
+    },
+    {
+      "id": "su25mt-2d3",
+      "problem": "su25mt-2",
+      "label": "(d) C",
+      "points": 0.1,
+      "topics": [
+        "tables"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "2d3",
+      "mono": true,
+      "prompt": "Fill in blank `2d3` to add the `'Price per minute'` column."
+    },
+    {
+      "id": "su25mt-2d4",
+      "problem": "su25mt-2",
+      "label": "(d) D",
+      "points": 0.4,
+      "topics": [
+        "tables",
+        "expressions"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "blank": "2d4",
+      "mono": true,
+      "prompt": "Fill in blank `2d4` with `'Price per minute'` and its array expression."
+    },
+    {
+      "id": "su25mt-2d5",
+      "problem": "su25mt-2",
+      "label": "(d) E",
+      "points": 0.1,
+      "topics": [
+        "tables"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "2d5",
+      "mono": true,
+      "prompt": "Fill in blank `2d5` to extract the `'Shop'` column array."
+    },
+    {
+      "id": "su25mt-2d6",
+      "problem": "su25mt-2",
+      "label": "(d) F",
+      "points": 0.1,
+      "topics": [
+        "tables"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "2d6",
+      "mono": true,
+      "prompt": "Fill in blank `2d6` to get the shop with the lowest price per minute."
+    },
+    {
+      "id": "su25mt-2e",
+      "problem": "su25mt-2",
+      "label": "(e)",
+      "points": 4,
+      "topics": [
+        "viz"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Richard wants to visualize the relationship between walking time (`Minutes`) and iced black tea `Price`. Which visualization is most appropriate?",
+      "choices": [
+        "Bar chart",
+        "Histogram",
+        "Scatter plot",
+        "Line plot"
+      ]
+    },
+    {
+      "id": "su25mt-3a",
+      "problem": "su25mt-3",
+      "label": "(a)",
+      "points": 4,
+      "topics": [
+        "iteration-chance"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "mono": true,
+      "prompt": "What is the probability that Bing wins at least one round in a 4-round rock-paper-scissors game?"
+    },
+    {
+      "id": "su25mt-3b1",
+      "problem": "su25mt-3",
+      "label": "(b) A",
+      "points": 0.5,
+      "topics": [
+        "iteration-chance"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "3b1",
+      "mono": true,
+      "prompt": "Fill in blank `3b1` to initialize `number_of_wins`."
+    },
+    {
+      "id": "su25mt-3b2",
+      "problem": "su25mt-3",
+      "label": "(b) B",
+      "points": 0.5,
+      "topics": [
+        "iteration-chance"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "3b2",
+      "mono": true,
+      "prompt": "Fill in blank `3b2` to loop over 4 rounds."
+    },
+    {
+      "id": "su25mt-3b3",
+      "problem": "su25mt-3",
+      "label": "(b) C",
+      "points": 0.5,
+      "topics": [
+        "iteration-chance"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "3b3",
+      "mono": true,
+      "prompt": "Fill in blank `3b3` with the array passed to `np.random.choice`."
+    },
+    {
+      "id": "su25mt-3b4",
+      "problem": "su25mt-3",
+      "label": "(b) D",
+      "points": 0.5,
+      "topics": [
+        "iteration-chance"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "3b4",
+      "mono": true,
+      "prompt": "Fill in blank `3b4` for the condition when Bing wins."
+    },
+    {
+      "id": "su25mt-3b5",
+      "problem": "su25mt-3",
+      "label": "(b) E",
+      "points": 0.5,
+      "topics": [
+        "iteration-chance"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "3b5",
+      "mono": true,
+      "prompt": "Fill in blank `3b5` to increment `number_of_wins`."
+    },
+    {
+      "id": "su25mt-3b6",
+      "problem": "su25mt-3",
+      "label": "(b) F",
+      "points": 0.5,
+      "topics": [
+        "iteration-chance"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "3b6",
+      "mono": true,
+      "prompt": "Fill in blank `3b6` to return the wins count."
+    },
+    {
+      "id": "su25mt-3c",
+      "problem": "su25mt-3",
+      "label": "(c)",
+      "points": 5,
+      "topics": [
+        "iteration-chance"
+      ],
+      "difficulty": "medium",
+      "type": "code",
+      "prompt": "Write the function `one_thousand_days()` that simulates 1,000 days of `one_game()` and returns an array containing the number of rounds Bing won on each day."
+    },
+    {
+      "id": "su25mt-3d",
+      "problem": "su25mt-3",
+      "label": "(d)",
+      "points": 2,
+      "topics": [
+        "sampling",
+        "viz"
+      ],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "In a line plot of `Day` (1 to 1000) vs. `At Least One Rate`, what long-run behavior does the Law of Large Numbers predict?",
+      "choices": [
+        "The line fluctuates early on and eventually concentrates around 1 - (2/3)^4 ≈ 0.8025.",
+        "The line stays strictly at 0.5 after Day 500.",
+        "The line increases linearly toward 1.0 by Day 1000.",
+        "The line oscillates uniformly between 0 and 1 regardless of Day."
+      ]
+    },
+    {
+      "id": "su25mt-3e1",
+      "problem": "su25mt-3",
+      "label": "(e) A",
+      "points": 0.25,
+      "topics": [
+        "expressions"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "3e1",
+      "mono": true,
+      "prompt": "Fill in blank `3e1` to count days with at least one win."
+    },
+    {
+      "id": "su25mt-3e2",
+      "problem": "su25mt-3",
+      "label": "(e) B",
+      "points": 0.25,
+      "topics": [
+        "tables"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "blank": "3e2",
+      "mono": true,
+      "prompt": "Fill in blank `3e2` to take the first `row_number` rows of `rps`."
+    },
+    {
+      "id": "su25mt-3e3",
+      "problem": "su25mt-3",
+      "label": "(e) C",
+      "points": 0.25,
+      "topics": [
+        "expressions"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "3e3",
+      "mono": true,
+      "prompt": "Fill in blank `3e3` for the denominator of `cumulative_proportion`."
+    },
+    {
+      "id": "su25mt-3e4",
+      "problem": "su25mt-3",
+      "label": "(e) D",
+      "points": 0.25,
+      "topics": [
+        "functions-groups"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "blank": "3e4",
+      "mono": true,
+      "prompt": "Fill in blank `3e4` to apply `cumulative_proportion` across `rps`'s `Day` column."
+    },
+    {
+      "id": "su25mt-4ai",
+      "problem": "su25mt-4",
+      "label": "(a)(i)",
+      "points": 3,
+      "topics": [
+        "hypothesis-ab"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Select the appropriate null hypothesis.",
+      "choices": [
+        "In the population, the distribution of AI approvals among Male applicants is the same as the distribution of AI approvals among Female applicants.",
+        "In the population, the distribution of AI approvals among Male applicants is different from the distribution of AI approvals among Female applicants.",
+        "The distribution of AI approvals among Male applicants in the resumes table is different from the distribution of AI approvals among Female applicants in the resumes table.",
+        "The distribution of AI approvals among Male applicants in the resumes table is the same as the distribution of AI approvals among Female applicants in the resumes table."
+      ]
+    },
+    {
+      "id": "su25mt-4aii",
+      "problem": "su25mt-4",
+      "label": "(a)(ii)",
+      "points": 2,
+      "topics": [
+        "hypothesis-ab"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Select the appropriate alternative hypothesis.",
+      "choices": [
+        "In the population, the distribution of AI approvals among Male applicants is the same as the distribution of AI approvals among Female applicants.",
+        "In the population, the distribution of AI approvals among Male applicants is different from the distribution of AI approvals among Female applicants.",
+        "The distribution of AI approvals among Male applicants in the resumes table is different from the distribution of AI approvals among Female applicants in the resumes table.",
+        "The distribution of AI approvals among Male applicants in the resumes table is the same as the distribution of AI approvals among Female applicants in the resumes table."
+      ]
+    },
+    {
+      "id": "su25mt-4b",
+      "problem": "su25mt-4",
+      "label": "(b)",
+      "points": 3,
+      "topics": [
+        "hypothesis-ab"
+      ],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "Identify an appropriate test statistic for this hypothesis test.",
+      "choices": [
+        "The proportion of AI approved applicants",
+        "The difference in the proportions of AI approved Male applicants and of AI approved Female applicants",
+        "The proportion of Female applicants",
+        "The absolute difference in the proportions of AI approved Male applicants and of AI approved Female applicants"
+      ]
+    },
+    {
+      "id": "su25mt-4c",
+      "problem": "su25mt-4",
+      "label": "(c)",
+      "points": 2,
+      "topics": [
+        "hypothesis-ab"
+      ],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "True or False: The generated table (22 Female, 26 Male instead of 24 and 24) has been correctly simulated under the null hypothesis.",
+      "choices": [
+        "True",
+        "False"
+      ]
+    },
+    {
+      "id": "su25mt-4d",
+      "problem": "su25mt-4",
+      "label": "(d)",
+      "points": 3,
+      "topics": [
+        "hypothesis-ab"
+      ],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "Which region of the simulated test-statistic histogram corresponds to the p-value when the observed test statistic is `0.29`?",
+      "choices": [
+        "The area to the right of 0.29 (simulated statistics >= 0.29)",
+        "The area to the left of 0.29 (simulated statistics <= 0.29)",
+        "Only the bar [0.2, 0.3)",
+        "The area between 0.0 and 0.1"
+      ],
+      "illustration": {
+        "src": "assets/figures/su25-mt-4d.png",
+        "alt": "Histogram of simulated absolute mean differences with a red dot at the observed statistic 0.29.",
+        "caption": "Summer 2025 Midterm Q4(d): Simulated test statistics under the null."
+      }
+    },
+    {
+      "id": "su25mt-4e",
+      "problem": "su25mt-4",
+      "label": "(e)",
+      "points": 2,
+      "topics": [
+        "hypothesis-ab"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "The p-value obtained is `0.049`. Interpret this value.",
+      "choices": [
+        "Given our observed test statistic, the probability that the alternative hypothesis is true is 0.049.",
+        "Assuming that the alternative hypothesis is true, the probability of seeing the observed test statistic or something larger is 0.049.",
+        "Given our observed test statistic, the probability that the null hypothesis is true is 0.049.",
+        "Assuming that the null hypothesis is true, the probability of seeing the observed test statistic or something larger is 0.049.",
+        "Assuming that the null hypothesis is true, the probability of seeing the observed test statistic or something smaller is 0.049."
+      ]
+    },
+    {
+      "id": "su25mt-4f",
+      "problem": "su25mt-4",
+      "label": "(f)",
+      "points": 3,
+      "topics": [
+        "hypothesis-ab"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Using a p-value cutoff of `0.05` and an obtained p-value of `0.049`, select the appropriate conclusion.",
+      "choices": [
+        "We reject the null hypothesis. The evidence is consistent with the idea that in the population, the distributions of AI approvals among Male and Female applicants differ.",
+        "We retain the null hypothesis. The evidence is consistent with the idea that in the population, the distributions of AI approvals among Male and Female applicants are the same.",
+        "We reject the null hypothesis. The evidence is consistent with the idea that in the resumes table, the distributions of AI approvals among Male and Female applicants differ.",
+        "We reject the null hypothesis and confirm that in the population, the distributions of AI approvals among Male and Female applicants differ."
+      ]
+    }
+  ],
+  "answer_key": {
+    "su25mt-1a": {
+      "correct": [
+        3,
+        4
+      ],
+      "explain": "Data 8 focuses on Exploration (first half) and Inference before moving to Prediction."
+    },
+    "su25mt-1b": {
+      "correct": 2,
+      "explain": "`0 == False` is `True` in Python; comparing an array to `False` compares elementwise."
+    },
+    "su25mt-1c": {
+      "correct": 0,
+      "explain": "`cones.group(['Color', 'Flavor'])` omits 0-count combinations (4 nonzero pairs) and has 3 columns: `Color`, `Flavor`, `count`."
+    },
+    "su25mt-1d": {
+      "correct": 1,
+      "explain": "Each of the 200 students takes only one exam version, so 200 outcomes are observed."
+    },
+    "su25mt-1ei": {
+      "correct": [
+        1,
+        3
+      ],
+      "explain": "All Spring 2025 responses are present, so `feedback.group(['Lab', 'Lecture'])` and a bar chart summarize the two categorical distributions directly."
+    },
+    "su25mt-1eii": {
+      "correct": 3,
+      "explain": "`Assignments` takes a wider numerical range than `Ed` (1–5 scale), making a histogram much more informative."
+    },
+    "su25mt-1f": {
+      "correct": 2,
+      "explain": "The bin `[2, 4)` spans 2 to 4 dollars (~36% total), so we cannot know how much of `[2, 4)` falls below 3 vs. above 3."
+    },
+    "su25mt-2a1": {
+      "accepted": [
+        "group"
+      ],
+      "explain": "`businesses.group(['Neighborhood', 'Late Night'])` produces the 3-column counts table."
+    },
+    "su25mt-2a2": {
+      "accepted": [
+        "['Neighborhood', 'Late Night']",
+        "[\"Neighborhood\", \"Late Night\"]",
+        "make_array('Neighborhood', 'Late Night')"
+      ],
+      "explain": "Pass the two categorical column names as a list/array to `group`."
+    },
+    "su25mt-2b1": {
+      "accepted": [
+        "where"
+      ],
+      "explain": "Use `.where(...)` to filter rows."
+    },
+    "su25mt-2b2": {
+      "accepted": [
+        "'Rating', are.above(4.0)",
+        "'Rating', are.above(4)",
+        "\"Rating\", are.above(4.0)"
+      ],
+      "explain": "`are.above(4.0)` keeps rows strictly above 4.0."
+    },
+    "su25mt-2b3": {
+      "accepted": [
+        "where"
+      ],
+      "explain": "Chain a second `.where(...)` for price."
+    },
+    "su25mt-2b4": {
+      "accepted": [
+        "'Price', are.below(7.0)",
+        "'Price', are.below(7)",
+        "\"Price\", are.below(7)"
+      ],
+      "explain": "`are.below(7)` keeps rows strictly below 7 dollars."
+    },
+    "su25mt-2b5": {
+      "accepted": [
+        "num_rows"
+      ],
+      "explain": "`.num_rows` returns the integer row count."
+    },
+    "su25mt-2c1": {
+      "accepted": [
+        "join"
+      ],
+      "explain": "Use `.join(...)` to attach neighborhood info from `businesses`."
+    },
+    "su25mt-2c2": {
+      "accepted": [
+        "'Shop', businesses, 'Business'",
+        "\"Shop\", businesses, \"Business\""
+      ],
+      "explain": "Match `drinks`'s `'Shop'` column with `businesses`'s `'Business'` column."
+    },
+    "su25mt-2c3": {
+      "accepted": [
+        "'Price', 'Neighborhood'",
+        "'Neighborhood', 'Price'",
+        "\"Price\", \"Neighborhood\""
+      ],
+      "explain": "Select `'Price'` and `'Neighborhood'` before grouping."
+    },
+    "su25mt-2c4": {
+      "accepted": [
+        "group"
+      ],
+      "explain": "Group by `'Neighborhood'` with `np.average`."
+    },
+    "su25mt-2c5": {
+      "accepted": [
+        "'Neighborhood', np.average",
+        "\"Neighborhood\", np.average"
+      ],
+      "explain": "Group by `'Neighborhood'` using `np.average`."
+    },
+    "su25mt-2d1": {
+      "accepted": [
+        "join"
+      ],
+      "explain": "Join `drinks` with `businesses`."
+    },
+    "su25mt-2d2": {
+      "accepted": [
+        "'Shop', businesses, 'Business'",
+        "\"Shop\", businesses, \"Business\""
+      ],
+      "explain": "Match `'Shop'` to `businesses` `'Business'`."
+    },
+    "su25mt-2d3": {
+      "accepted": [
+        "with_column"
+      ],
+      "explain": "Add `'Price per minute'` using `.with_column(...)`."
+    },
+    "su25mt-2d4": {
+      "accepted": [
+        "'Price per minute', d_and_b.column('Price') / d_and_b.column('Minutes')",
+        "'Price per minute', d_and_b.column('Price')/d_and_b.column('Minutes')"
+      ],
+      "explain": "Compute price divided by walking minutes."
+    },
+    "su25mt-2d5": {
+      "accepted": [
+        "column"
+      ],
+      "explain": "Extract the sorted `'Shop'` array via `.column('Shop')`."
+    },
+    "su25mt-2d6": {
+      "accepted": [
+        "0"
+      ],
+      "explain": "`.sort('Price per minute')` sorts ascending, so index `0` is the best value."
+    },
+    "su25mt-2e": {
+      "correct": 2,
+      "explain": "Both `Minutes` and `Price` are numerical, so a scatter plot is best."
+    },
+    "su25mt-3a": {
+      "accepted": [
+        "1 - (2/3)**4",
+        "1-(2/3)**4",
+        "65/81",
+        "0.8025",
+        "0.80247"
+      ],
+      "explain": "By the complement rule, $1 - P(\\text{no wins in 4 rounds}) = 1 - (2/3)^4 = 65/81 \\approx 0.8025$."
+    },
+    "su25mt-3b1": {
+      "accepted": [
+        "0"
+      ],
+      "explain": "Start the win counter at `0`."
+    },
+    "su25mt-3b2": {
+      "accepted": [
+        "i in np.arange(4)",
+        "_ in np.arange(4)",
+        "round_num in np.arange(4)"
+      ],
+      "explain": "Loop 4 times (once per round)."
+    },
+    "su25mt-3b3": {
+      "accepted": [
+        "options"
+      ],
+      "explain": "Pick randomly from `options`."
+    },
+    "su25mt-3b4": {
+      "accepted": [
+        "opponent_choice == \"scissors\"",
+        "opponent_choice == 'scissors'"
+      ],
+      "explain": "Bing's `'rock'` beats `'scissors'`."
+    },
+    "su25mt-3b5": {
+      "accepted": [
+        "number_of_wins + 1"
+      ],
+      "explain": "Increment `number_of_wins` by 1 on a win."
+    },
+    "su25mt-3b6": {
+      "accepted": [
+        "number_of_wins"
+      ],
+      "explain": "Return total wins from the game."
+    },
+    "su25mt-3c": {
+      "accepted": [
+        "def one_thousand_days():\n    number_of_rounds = make_array()\n    for i in np.arange(1000):\n        one_day = one_game()\n        number_of_rounds = np.append(number_of_rounds, one_day)\n    return number_of_rounds"
+      ],
+      "explain": "Initialize an empty array with `make_array()`, loop `np.arange(1000)` calling `one_game()`, `np.append` each result, and return the array."
+    },
+    "su25mt-3d": {
+      "correct": 0,
+      "explain": "By the Law of Large Numbers, the running empirical proportion converges toward the theoretical probability $1 - (2/3)^4 \\approx 0.8025$."
+    },
+    "su25mt-3e1": {
+      "accepted": [
+        "np.count_nonzero"
+      ],
+      "explain": "Count nonzero `Rounds Won` entries in the prefix."
+    },
+    "su25mt-3e2": {
+      "accepted": [
+        "rps.take(np.arange(row_number))"
+      ],
+      "explain": "`rps.take(np.arange(row_number))` selects days `1..row_number`."
+    },
+    "su25mt-3e3": {
+      "accepted": [
+        "row_number"
+      ],
+      "explain": "Divide by the number of days elapsed (`row_number`)."
+    },
+    "su25mt-3e4": {
+      "accepted": [
+        "rps.apply(cumulative_proportion, 'Day')",
+        "rps.apply(cumulative_proportion, \"Day\")"
+      ],
+      "explain": "Apply `cumulative_proportion` to the `'Day'` column."
+    },
+    "su25mt-4ai": {
+      "correct": 0,
+      "explain": "The null hypothesis states that in the population, Male and Female AI approval distributions are the same."
+    },
+    "su25mt-4aii": {
+      "correct": 1,
+      "explain": "The alternative hypothesis states that in the population, the two distributions differ."
+    },
+    "su25mt-4b": {
+      "correct": 3,
+      "explain": "Because the alternative is two-sided ('differ'), use the absolute difference in approval proportions."
+    },
+    "su25mt-4c": {
+      "correct": 1,
+      "explain": "False: under permutation shuffling of `Gender`, group totals must stay fixed at 24 Female and 24 Male, whereas the chart shows 22 Female and 26 Male."
+    },
+    "su25mt-4d": {
+      "correct": 0,
+      "explain": "Large absolute differences favor the alternative, so the p-value is the area in the right tail $\\ge 0.29$."
+    },
+    "su25mt-4e": {
+      "correct": 3,
+      "explain": "The p-value is the probability, assuming $H_0$ is true, of observing a test statistic as large or larger than the observed one."
+    },
+    "su25mt-4f": {
+      "correct": 0,
+      "explain": "Since $p = 0.049 < 0.05$, we reject $H_0$; evidence is consistent with the population distributions differing (never 'confirm' $H_1$)."
+    }
+  }
+}

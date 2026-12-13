@@ -1,0 +1,947 @@
+{
+  "schema_version": 1,
+  "language": "python",
+  "exam": {
+    "id": "su26-mt",
+    "label": "Summer 2026 Midterm",
+    "kind": "mt1",
+    "url": "https://www.data8.org/su26/",
+    "complete": true
+  },
+  "problems": {
+    "su26mt-1": {
+      "exam": "su26-mt",
+      "number": "1",
+      "title": "General",
+      "points": 26,
+      "intro": "Mixed Data 8 fundamentals: hypothesis test appropriateness, array arithmetic, table row-reducing methods, expression types, grouped vs. pivot tables, John Snow's cholera study, and chance.\n\nIn part (e), an 8-row summary table of `farmers_markets` has columns `Bakedgoods` (`True`/`False`), `Vegetables` (`True`/`False`), `Seafood` (`True`/`False`), and `count` (showing how many markets fall into each of the 8 combinations).",
+      "code": "import numpy as np\nfrom datascience import *\n\n# Part (b)\nprint(make_array(-1, -2, -3) + make_array(1, 2, 3) * 6)\n\n# Part (d)\nprint(type((4.0 != (True * 8) / 2) + 1))"
+    },
+    "su26mt-2": {
+      "exam": "su26-mt",
+      "number": "2",
+      "title": "FIFA World Cup",
+      "points": 33,
+      "intro": "The 48-row table `teams` contains the 48 qualifying nations for the 2026 FIFA World Cup with columns `Team` (str), `Region` (str), `Population` (int), `Group` (int, 1–12), `Debutant` (str, `'Yes'`/`'No'`), `Ranking` (int, FIFA rank), and `Titles` (int, past World Cup titles).\n\nFor parts (g)–(h), a histogram shows the distribution of total goals scored across 72 group stage games (lower-inclusive, upper-exclusive bins: `[0, 1)`, `[1, 3)`, `[3, 5)`, `[5, 9]`).\n\nFor part (i), a second table `players` lists the top 100 players with columns `Name` (str), `Nation` (str), `Age` (int), and `Position` (str: `'Defender'`, `'Forward'`, `'Goalkeeper'`, `'Midfielder'`).",
+      "code": "# Part (f): convert Population to millions and add 'Population (millions)'\npop_millions = ⟦2f1⟧\nteams = teams.⟦2f2⟧\n\n# Part (i)(iii): table with Nation, Top 100, and Ranking\nplayer_counts_table = ⟦2i3_1⟧\nteams = teams.⟦2i3_2⟧"
+    },
+    "su26mt-3": {
+      "exam": "su26-mt",
+      "number": "3",
+      "title": "Do try this at home",
+      "points": 17,
+      "intro": "A box contains 2 white balls (`'W'`) and 2 red balls (`'R'`). You play a game as follows:\n1. Draw one ball at random from the box and keep it in your hand.\n2. If the first ball is `'W'`, put a replacement `'W'` back into the box (so the box still has 2 `'W'` and 2 `'R'`). If the first ball is `'R'`, do not replace it (so 2 `'W'` and 1 `'R'` remain).\n3. Draw a second ball at random from the box and keep it in your hand.\n\nEach game outcome is the number of white balls drawn in total (0, 1, or 2).",
+      "code": "def game():\n    box = make_array('W', 'W', 'R', 'R')\n    first_ball = np.⟦3b1⟧\n    if ⟦3b2⟧:\n        box = ⟦3b3⟧\n    second_ball = ⟦3b4⟧\n    hand = make_array(first_ball, second_ball)\n    return ⟦3b5⟧\n\n# Part (c): simulate 1,000 repetitions\ngame_results = ⟦3c1⟧\nfor i in ⟦3c2⟧:\n    game_results = np.append(⟦3c3⟧)"
+    },
+    "su26mt-4": {
+      "exam": "su26-mt",
+      "number": "4",
+      "title": "Jury Duty",
+      "points": 14,
+      "intro": "In *Taylor v. Louisiana* (1975), Billy Taylor was convicted of aggravated kidnapping by an all-male jury in St. Tammany Parish, Louisiana, where 53% of jury-eligible residents were women. Out of 1,800 residents summoned to appear for jury service during that period, only 12 were women. We test whether the jury selection process systematically underrepresented women."
+    },
+    "su26mt-5": {
+      "exam": "su26-mt",
+      "number": "5",
+      "title": "Skittles",
+      "points": 10,
+      "intro": "Dylan buys a large bag of Skittles and inspects its color proportions: `Red` `0.14`, `Orange` `0.22`, `Yellow` `0.18`, `Green` `0.20`, and `Purple` `0.26`. He tests the null hypothesis that the 5 Skittles colors are equally likely (`0.20` each) against the alternative that they are not equally likely, using Total Variation Distance (TVD) as the test statistic and a `0.10` p-value cutoff."
+    }
+  },
+  "questions": [
+    {
+      "id": "su26mt-1a",
+      "problem": "su26mt-1",
+      "label": "(a)",
+      "points": 6,
+      "topics": [
+        "hypothesis-ab"
+      ],
+      "difficulty": "medium",
+      "type": "multi_select",
+      "prompt": "Select **all** scenarios in which performing a hypothesis test is appropriate.",
+      "choices": [
+        "In our solar system there are 8 planets. We categorize them into rocky planets or gaseous planets and determine if there are equal numbers of each.",
+        "Nao teaches a large lecture class and wants to test a new midterm format. She randomly assigns half of her class to take the new format and the other half to take the old format, and checks whether the new format changes exam scores.",
+        "Cynthia collects a sample of 100 Berkeley students by approaching the first 100 people who pass by the student union and asking if they like coffee.",
+        "Tai takes a random sample of 100 Berkeley students and asks whether they prefer online or in-person lectures to test if the two formats are equally preferred.",
+        "Elizabeth spins a digital wheel to select a student each discussion. After the same student is picked 3 times in a row, she tests if the wheel selects students with equal chance.",
+        "Lena uses past Data C8 enrollment numbers and declared majors to predict upcoming fall Data C8 enrollment."
+      ]
+    },
+    {
+      "id": "su26mt-1b",
+      "problem": "su26mt-1",
+      "label": "(b)",
+      "points": 5,
+      "topics": [
+        "expressions"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "mono": true,
+      "prompt": "What does `make_array(-1, -2, -3) + make_array(1, 2, 3) * 6` evaluate to?"
+    },
+    {
+      "id": "su26mt-1c",
+      "problem": "su26mt-1",
+      "label": "(c)",
+      "points": 5,
+      "topics": [
+        "tables"
+      ],
+      "difficulty": "easy",
+      "type": "multi_select",
+      "prompt": "Which of the following `Table` methods called on `raghavans_table` may result in a table with **fewer** rows than `raghavans_table`? Select all that apply.",
+      "choices": [
+        "select(...)",
+        "where(...)",
+        "take(...)",
+        "join(...)",
+        "sample(...)"
+      ]
+    },
+    {
+      "id": "su26mt-1d",
+      "problem": "su26mt-1",
+      "label": "(d)",
+      "points": 3,
+      "topics": [
+        "expressions"
+      ],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "What is the data type of `(4.0 != (True * 8) / 2) + 1`?",
+      "choices": [
+        "bool",
+        "float",
+        "numpy array",
+        "str",
+        "Something else"
+      ]
+    },
+    {
+      "id": "su26mt-1e",
+      "problem": "su26mt-1",
+      "label": "(e)",
+      "points": 3,
+      "topics": [
+        "functions-groups"
+      ],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "An 8-row `farmers_markets` summary table has columns `Bakedgoods`, `Vegetables`, `Seafood`, and `count`. Fill in the blanks: This is a `_____` table. A `_____` table `_____` be used to display this information.",
+      "choices": [
+        "grouped; pivot; could",
+        "grouped; pivot; could not",
+        "pivot; grouped; could",
+        "pivot; grouped; could not"
+      ]
+    },
+    {
+      "id": "su26mt-1f",
+      "problem": "su26mt-1",
+      "label": "(f)",
+      "points": 2,
+      "topics": [
+        "causality"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "How did Dr. John Snow conclude that contaminated water caused cholera?",
+      "choices": [
+        "Snow randomly assigned London households to one of two water suppliers and compared subsequent cholera cases.",
+        "Snow analyzed a part of London where residents received water from one of two suppliers: one drew water downstream of sewage discharge and the other upstream, and the downstream supplier's customers were hit much harder.",
+        "Snow compared London's cholera outbreak directly against Paris, concluding the Thames caused the difference.",
+        "Snow surveyed London physicians about neighborhoods with poor air quality versus clean water."
+      ]
+    },
+    {
+      "id": "su26mt-1g",
+      "problem": "su26mt-1",
+      "label": "(g)",
+      "points": 2,
+      "topics": [
+        "iteration-chance"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "mono": true,
+      "prompt": "Prof. Jeremy and a chess robot play 3 independent games, and Prof. Jeremy has a 60% chance of winning each game (no ties). What is the probability that **neither** Prof. Jeremy nor the robot wins all 3 games?"
+    },
+    {
+      "id": "su26mt-2a",
+      "problem": "su26mt-2",
+      "label": "(a)",
+      "points": 5,
+      "topics": [
+        "viz"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "How many of the 7 variables in `teams` (`Team`, `Region`, `Population`, `Group`, `Debutant`, `Ranking`, `Titles`) are numerical?",
+      "choices": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ]
+    },
+    {
+      "id": "su26mt-2b",
+      "problem": "su26mt-2",
+      "label": "(b)",
+      "points": 4,
+      "topics": [
+        "tables"
+      ],
+      "difficulty": "medium",
+      "type": "multi_select",
+      "prompt": "Which of the following questions can be answered using **only** the `teams` table? Select all that apply.",
+      "choices": [
+        "In which year did Spain win the FIFA World Cup?",
+        "Which team has a good shot at winning the 2026 FIFA World Cup?",
+        "Which regions represented in the table have won the FIFA World Cup?",
+        "What is the total population of Africa?"
+      ]
+    },
+    {
+      "id": "su26mt-2c",
+      "problem": "su26mt-2",
+      "label": "(c)",
+      "points": 5,
+      "topics": [
+        "viz"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "mono": true,
+      "prompt": "Write one line of Python to generate a visualization showing the distribution of `Region` across the teams in `teams`."
+    },
+    {
+      "id": "su26mt-2d",
+      "problem": "su26mt-2",
+      "label": "(d)",
+      "points": 4,
+      "topics": [
+        "tables"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "mono": true,
+      "prompt": "Write an expression evaluating to the number of debutant countries (`Debutant == 'Yes'`) in `teams` as a single integer."
+    },
+    {
+      "id": "su26mt-2e",
+      "problem": "su26mt-2",
+      "label": "(e)",
+      "points": 3,
+      "topics": [
+        "tables"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "mono": true,
+      "prompt": "Assume one nation uniquely holds the maximum `Titles` count. Write an expression that evaluates to the name of that nation as a string."
+    },
+    {
+      "id": "su26mt-2f1",
+      "problem": "su26mt-2",
+      "label": "(f)(i)",
+      "points": 1.5,
+      "blank": "2f1",
+      "topics": [
+        "expressions"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "mono": true,
+      "prompt": "Fill in blank `2f1` so `pop_millions` is an array of each country's population in millions."
+    },
+    {
+      "id": "su26mt-2f2",
+      "problem": "su26mt-2",
+      "label": "(f)(ii)",
+      "points": 1.5,
+      "blank": "2f2",
+      "topics": [
+        "tables"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "mono": true,
+      "prompt": "Fill in blank `2f2` to add `'Population (millions)'` to `teams`."
+    },
+    {
+      "id": "su26mt-2g",
+      "problem": "su26mt-2",
+      "label": "(g)",
+      "points": 2,
+      "topics": [
+        "viz"
+      ],
+      "difficulty": "medium",
+      "type": "multi_select",
+      "prompt": "The histogram uses bins `make_array(0, 1, 3, 5, 9)`. Using the histogram, for which of the following can we determine the **exact** proportion of group stage games with...",
+      "choices": [
+        "no goals scored?",
+        "between 1 and 5 goals scored (`[1, 5)`)?",
+        "3 goals scored?",
+        "less than 7 goals scored?",
+        "at least 3 goals scored?"
+      ],
+      "illustration": {
+        "src": "assets/figures/su26-mt-2g.png",
+        "alt": "Histogram of goals per game across 72 group stage games with bins [0,1), [1,3), [3,5), [5,9].",
+        "caption": "Summer 2026 Midterm Q2(g): Histogram of group stage goals per game."
+      }
+    },
+    {
+      "id": "su26mt-2h",
+      "problem": "su26mt-2",
+      "label": "(h)",
+      "points": 1,
+      "topics": [
+        "viz"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Which of the following is an effective **takeaway** title (at most 10 words) for the Q2(g) histogram?",
+      "choices": [
+        "The highest percentage of games saw 1 or 2 goals",
+        "Histogram of Goals Scored per Group Stage Game",
+        "Every FIFA World Cup game has 0 to 9 goals",
+        "Percent per goal versus Total Goals Scored"
+      ]
+    },
+    {
+      "id": "su26mt-2i1",
+      "problem": "su26mt-2",
+      "label": "(i)(i)",
+      "points": 3,
+      "topics": [
+        "functions-groups"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "mono": true,
+      "prompt": "Using `players`, write a line of code evaluating to a 2-column table showing each `Position` and the average `Age` (`'Age average'`) of players at that position."
+    },
+    {
+      "id": "su26mt-2i2",
+      "problem": "su26mt-2",
+      "label": "(i)(ii)",
+      "points": 2,
+      "topics": [
+        "functions-groups"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "mono": true,
+      "prompt": "Using `players`, write an expression evaluating to the single-row pivot table `Nation | Defender | Forward | Goalkeeper | Midfielder` displaying `'France' | 2 | 8 | 4 | 1`."
+    },
+    {
+      "id": "su26mt-2i3_1",
+      "problem": "su26mt-2",
+      "label": "(i)(iii) [1]",
+      "points": 0.5,
+      "blank": "2i3_1",
+      "topics": [
+        "functions-groups"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "mono": true,
+      "prompt": "Fill in blank `2i3_1` to build `player_counts_table` with columns `'Nation'` and `'Top 100'` from `players`."
+    },
+    {
+      "id": "su26mt-2i3_2",
+      "problem": "su26mt-2",
+      "label": "(i)(iii) [2]",
+      "points": 0.5,
+      "blank": "2i3_2",
+      "topics": [
+        "functions-groups"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "mono": true,
+      "prompt": "Fill in blank `2i3_2` to join `teams` with `player_counts_table` and select only `'Nation'`, `'Top 100'`, and `'Ranking'`."
+    },
+    {
+      "id": "su26mt-3a",
+      "problem": "su26mt-3",
+      "label": "(a)",
+      "points": 3,
+      "topics": [
+        "iteration-chance"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "mono": true,
+      "prompt": "What is the exact probability of ending the game with **1** white ball in your hand?"
+    },
+    {
+      "id": "su26mt-3b1",
+      "problem": "su26mt-3",
+      "label": "(b) [1]",
+      "points": 0.9,
+      "blank": "3b1",
+      "topics": [
+        "iteration-chance"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "mono": true,
+      "prompt": "Fill in blank `3b1` after `np.` to randomly draw `first_ball` from `box`."
+    },
+    {
+      "id": "su26mt-3b2",
+      "problem": "su26mt-3",
+      "label": "(b) [2]",
+      "points": 0.6,
+      "blank": "3b2",
+      "topics": [
+        "iteration-chance"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "mono": true,
+      "prompt": "Fill in blank `3b2` for the `if` condition when the box composition needs to change."
+    },
+    {
+      "id": "su26mt-3b3",
+      "problem": "su26mt-3",
+      "label": "(b) [3]",
+      "points": 0.6,
+      "blank": "3b3",
+      "topics": [
+        "expressions"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "mono": true,
+      "prompt": "Fill in blank `3b3` to update `box` when the first ball drawn was `'R'`."
+    },
+    {
+      "id": "su26mt-3b4",
+      "problem": "su26mt-3",
+      "label": "(b) [4]",
+      "points": 0.3,
+      "blank": "3b4",
+      "topics": [
+        "iteration-chance"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "mono": true,
+      "prompt": "Fill in blank `3b4` to draw `second_ball` from the updated `box`."
+    },
+    {
+      "id": "su26mt-3b5",
+      "problem": "su26mt-3",
+      "label": "(b) [5]",
+      "points": 0.6,
+      "blank": "3b5",
+      "topics": [
+        "expressions"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "mono": true,
+      "prompt": "Fill in blank `3b5` to return the number of `'W'` balls in `hand`."
+    },
+    {
+      "id": "su26mt-3c1",
+      "problem": "su26mt-3",
+      "label": "(c) [1]",
+      "points": 1.5,
+      "blank": "3c1",
+      "topics": [
+        "iteration-chance"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "mono": true,
+      "prompt": "Fill in blank `3c1` to initialize `game_results` before the loop."
+    },
+    {
+      "id": "su26mt-3c2",
+      "problem": "su26mt-3",
+      "label": "(c) [2]",
+      "points": 1.5,
+      "blank": "3c2",
+      "topics": [
+        "iteration-chance"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "mono": true,
+      "prompt": "Fill in blank `3c2` to repeat the simulation 1,000 times."
+    },
+    {
+      "id": "su26mt-3c3",
+      "problem": "su26mt-3",
+      "label": "(c) [3]",
+      "points": 2.0,
+      "blank": "3c3",
+      "topics": [
+        "iteration-chance"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "mono": true,
+      "prompt": "Fill in blank `3c3` inside `np.append(...)` to append each simulated game outcome."
+    },
+    {
+      "id": "su26mt-3d",
+      "problem": "su26mt-3",
+      "label": "(d)",
+      "points": 2,
+      "topics": [
+        "viz"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Which plot is most appropriate for displaying the simulated frequency of 0, 1, and 2 white balls across `game_results`?",
+      "choices": [
+        "Bar chart",
+        "Scatter plot",
+        "Line plot",
+        "Box plot"
+      ]
+    },
+    {
+      "id": "su26mt-3e1",
+      "problem": "su26mt-3",
+      "label": "(e)(i)",
+      "points": 2,
+      "topics": [
+        "sampling"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "mono": true,
+      "prompt": "Roughly how many of the 1,000 simulated games should end with **1** white ball (`np.count_nonzero(game_results == 1)` / `sum(game_results == 1)`)? Give an exact expression or rounded value."
+    },
+    {
+      "id": "su26mt-3e2",
+      "problem": "su26mt-3",
+      "label": "(e)(ii)",
+      "points": 2,
+      "topics": [
+        "sampling"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Why does the number of games ending with 1 white ball lie close to `1000 * (7/12)`?",
+      "choices": [
+        "By the Law of Averages (Law of Large Numbers), across 1,000 independent games the empirical proportion of 1-white-ball outcomes converges near the true probability 7/12.",
+        "Because every set of 12 games is guaranteed to produce 7 ones and 5 zeros.",
+        "Because `np.random.choice` guarantees equal counts of each outcome.",
+        "By the Central Limit Theorem, any sum of 1,000 numbers equals 500."
+      ]
+    },
+    {
+      "id": "su26mt-4a",
+      "problem": "su26mt-4",
+      "label": "(a)",
+      "points": 5,
+      "topics": [
+        "hypothesis-ab"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "What is the best null hypothesis for this investigation?",
+      "choices": [
+        "Only 12 women were selected out of 1,800 people for jury duty in St. Tammany Parish.",
+        "The 1,800 persons selected for jury duty in St. Tammany Parish during the given time period were chosen at random from the eligible population (where 53% are women).",
+        "The jury selection system in St. Tammany Parish was biased against women.",
+        "Fifty-three percent of jury panels should consist of men and women equally."
+      ]
+    },
+    {
+      "id": "su26mt-4b",
+      "problem": "su26mt-4",
+      "label": "(b)",
+      "points": 3,
+      "topics": [
+        "hypothesis-ab"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Using the proportion of women selected as the test statistic, what is the **observed** value of the test statistic?",
+      "choices": [
+        "0.53",
+        "12 / 1800 (roughly 0.0067)",
+        "0.53 - 12/1800",
+        "12"
+      ]
+    },
+    {
+      "id": "su26mt-4c",
+      "problem": "su26mt-4",
+      "label": "(c)",
+      "points": 3,
+      "topics": [
+        "hypothesis-ab"
+      ],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "How do we simulate one repetition under the null hypothesis?",
+      "choices": [
+        "Shuffle the gender labels of the 1,800 selected jurors and recompute the proportion of women.",
+        "Draw 100 people at random with replacement from the 1,800 jurors and find the proportion of women.",
+        "Draw a random sample of 1,800 people from a population where 53% are women and compute the proportion of women in the sample.",
+        "Draw a random sample of 1,800 people from a 50% male / 50% female population and count the women."
+      ]
+    },
+    {
+      "id": "su26mt-4d",
+      "problem": "su26mt-4",
+      "label": "(d)",
+      "points": 3,
+      "topics": [
+        "hypothesis-ab"
+      ],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "We compute a p-value close to `0` and reject the null hypothesis. What does this conclusion mean?",
+      "choices": [
+        "The null hypothesis is definitely 100% false and the alternative is proven with certainty.",
+        "If the null hypothesis were true, observing a panel of 1,800 people with at most 12 women would be extraordinarily unlikely by chance alone.",
+        "If the alternative hypothesis were true, there is a 0% chance that 12 women would be chosen.",
+        "The p-value equals the probability that the jury selection was fair."
+      ]
+    },
+    {
+      "id": "su26mt-5b",
+      "problem": "su26mt-5",
+      "label": "(b)",
+      "points": 2,
+      "topics": [
+        "hypothesis-ab"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "mono": true,
+      "prompt": "Given Dylan's bag proportions (`Red 0.14`, `Orange 0.22`, `Yellow 0.18`, `Green 0.20`, `Purple 0.26`) vs. an equal distribution (`0.20` each), what is the Total Variation Distance (TVD)?"
+    },
+    {
+      "id": "su26mt-5ci",
+      "problem": "su26mt-5",
+      "label": "(c)(i)",
+      "points": 4,
+      "topics": [
+        "hypothesis-ab"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "mono": true,
+      "prompt": "On a new bag, Dylan observes a TVD of `0.07`. Ten simulated TVDs under the null model are `[0.07, 0.06, 0.05, 0.09, 0.11, 0.08, 0.08, 0.08, 0.04, 0.03]`. What is the empirical p-value?"
+    },
+    {
+      "id": "su26mt-5cii",
+      "problem": "su26mt-5",
+      "label": "(c)(ii)",
+      "points": 4,
+      "topics": [
+        "hypothesis-ab"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Using a p-value cutoff of `0.10`, what should Dylan conclude from the p-value in part (c)(i)?",
+      "choices": [
+        "Reject the null hypothesis and conclude that the colors in his bag are unevenly distributed.",
+        "Accept the alternative hypothesis because `0.07 < 0.10`.",
+        "Prove the null hypothesis is true.",
+        "Fail to reject (retain) the null hypothesis and conclude the data are consistent with equal proportions of Skittles colors."
+      ]
+    }
+  ],
+  "answer_key": {
+    "su26mt-1a": {
+      "correct": [
+        1,
+        3,
+        4
+      ],
+      "explain": "A hypothesis test applies when comparing randomized treatment/control groups, testing a random sample against a chance model, or assessing whether a wheel is fair. Counting all 8 planets is a complete census without chance, the student-union sample is convenience sampling, and enrollment forecasting is regression/prediction."
+    },
+    "su26mt-1b": {
+      "accepted": [
+        "array([5, 10, 15])",
+        "array([ 5, 10, 15])",
+        "np.array([5, 10, 15])",
+        "[5, 10, 15]",
+        "make_array(5, 10, 15)"
+      ],
+      "explain": "`make_array(1, 2, 3) * 6` gives `array([6, 12, 18])`, and adding `make_array(-1, -2, -3)` elementwise yields `array([5, 10, 15])`."
+    },
+    "su26mt-1c": {
+      "correct": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "explain": "`select` only changes columns, whereas `where`, `take`, `join`, and `sample` can all reduce row count."
+    },
+    "su26mt-1d": {
+      "correct": 4,
+      "explain": "`(True * 8) / 2` evaluates to `4.0`, so `4.0 != 4.0` is `False`, and `False + 1` is `0 + 1 = 1`, whose type is `int` ('Something else')."
+    },
+    "su26mt-1e": {
+      "correct": 1,
+      "explain": "An 8-row multi-column category combination table is produced by `.group(['Bakedgoods', 'Vegetables', 'Seafood'])`. A pivot table only puts one categorical variable on rows and one on columns, so it cannot cross three categorical columns cleanly."
+    },
+    "su26mt-1f": {
+      "correct": 1,
+      "explain": "John Snow studied a natural experiment in London where neighboring households received water from two different suppliers—one downstream of sewage discharge and one upstream."
+    },
+    "su26mt-1g": {
+      "accepted": [
+        "1 - (0.6**3 + 0.4**3)",
+        "1 - (0.6 ** 3 + 0.4 ** 3)",
+        "1 - ((6/10)**3 + (4/10)**3)",
+        "1 - ((0.6)**3 + (0.4)**3)",
+        "0.72",
+        ".72",
+        "18/25",
+        "72%"
+      ],
+      "explain": "By the complement rule: $1 - (0.6^3 + 0.4^3) = 1 - (0.216 + 0.064) = 0.72$."
+    },
+    "su26mt-2a": {
+      "correct": 2,
+      "explain": "Only 3 attributes are meaningful quantitative measurements: `Population`, `Ranking`, and `Titles` (`Group` 1–12 is a categorical identifier)."
+    },
+    "su26mt-2b": {
+      "correct": [
+        2
+      ],
+      "explain": "`teams` shows `Region` and `Titles > 0`, so we can see which regions represented have won titles. It lacks winning years, future probabilities, and non-qualifying countries."
+    },
+    "su26mt-2c": {
+      "accepted": [
+        "teams.group('Region').barh('Region')",
+        "teams.group(\"Region\").barh(\"Region\")",
+        "teams.group('Region').sort('count', descending=True).barh('Region')",
+        "teams.group(\"Region\").sort(\"count\", descending=True).barh(\"Region\")"
+      ],
+      "explain": "Because `Region` is categorical, count occurrences with `.group('Region')` and plot with `.barh('Region')`."
+    },
+    "su26mt-2d": {
+      "accepted": [
+        "teams.where('Debutant', 'Yes').num_rows",
+        "teams.where(\"Debutant\", \"Yes\").num_rows",
+        "teams.where('Debutant', are.equal_to('Yes')).num_rows",
+        "teams.where(\"Debutant\", are.equal_to(\"Yes\")).num_rows",
+        "np.count_nonzero(teams.column('Debutant') == 'Yes')",
+        "sum(teams.column('Debutant') == 'Yes')"
+      ],
+      "explain": "Filter rows where `'Debutant'` equals `'Yes'` and read `.num_rows`."
+    },
+    "su26mt-2e": {
+      "accepted": [
+        "teams.sort('Titles', descending=True).column('Team').item(0)",
+        "teams.sort(\"Titles\", descending=True).column(\"Team\").item(0)",
+        "teams.where('Titles', max(teams.column('Titles'))).column('Team').item(0)",
+        "teams.where('Titles', are.equal_to(max(teams.column('Titles')))).column('Team').item(0)"
+      ],
+      "explain": "Sort descending by `'Titles'` and take `.column('Team').item(0)`."
+    },
+    "su26mt-2f1": {
+      "accepted": [
+        "teams.column('Population') / 1e6",
+        "teams.column('Population') / 10**6",
+        "teams.column('Population') / 1000000",
+        "teams.column('Population') / 1_000_000",
+        "teams.column(\"Population\") / 1e6",
+        "teams.column(\"Population\") / 10**6",
+        "teams.column(\"Population\") / 1000000"
+      ],
+      "explain": "Divide the `'Population'` array by $10^6$ (`1e6`)."
+    },
+    "su26mt-2f2": {
+      "accepted": [
+        "with_column('Population (millions)', pop_millions)",
+        "with_column(\"Population (millions)\", pop_millions)"
+      ],
+      "explain": "Use `.with_column('Population (millions)', pop_millions)`."
+    },
+    "su26mt-2g": {
+      "correct": [
+        0,
+        1,
+        4
+      ],
+      "explain": "Exact percentages can only be summed over collections of complete bins bounded at `0`, `1`, `3`, `5`, and `9`: `[0, 1)` gives 0 goals, `[1, 5)` gives `[1, 3) + [3, 5)`, and `>= 3` gives `[3, 5) + [5, 9]`. Both `3` alone and `< 7` split a bin."
+    },
+    "su26mt-2h": {
+      "correct": 0,
+      "explain": "A takeaway title states the main empirical finding directly rather than repeating the axis labels."
+    },
+    "su26mt-2i1": {
+      "accepted": [
+        "players.group('Position', np.average).select('Position', 'Age average')",
+        "players.group('Position', np.mean).select('Position', 'Age average')",
+        "players.select('Position', 'Age').group('Position', np.average)",
+        "players.select('Position', 'Age').group('Position', np.mean)",
+        "players.group('Position', np.average).drop('Name average', 'Nation average')"
+      ],
+      "explain": "Select `'Position'` and `'Age'` (or drop the string averages afterward) and `.group('Position', np.average)`."
+    },
+    "su26mt-2i2": {
+      "accepted": [
+        "players.pivot('Position', 'Nation').where('Nation', 'France')",
+        "players.where('Nation', 'France').pivot('Position', 'Nation')",
+        "players.pivot(\"Position\", \"Nation\").where(\"Nation\", \"France\")"
+      ],
+      "explain": "Pivot `'Position'` across `'Nation'` and filter to `'France'`."
+    },
+    "su26mt-2i3_1": {
+      "accepted": [
+        "players.group('Nation').relabeled('count', 'Top 100')",
+        "players.group('Nation').relabeled(1, 'Top 100')",
+        "players.group(\"Nation\").relabeled(\"count\", \"Top 100\")"
+      ],
+      "explain": "Count each nation in `players` and relabel `'count'` to `'Top 100'`."
+    },
+    "su26mt-2i3_2": {
+      "accepted": [
+        "join('Team', player_counts_table, 'Nation').relabeled('Team', 'Nation').select('Nation', 'Top 100', 'Ranking')",
+        "join('Team', player_counts_table, 'Nation').select('Team', 'Top 100', 'Ranking').relabeled('Team', 'Nation')"
+      ],
+      "explain": "Join `teams` (`'Team'`) with `player_counts_table` (`'Nation'`), relabel `'Team'` to `'Nation'`, and select `'Nation'`, `'Top 100'`, `'Ranking'`."
+    },
+    "su26mt-3a": {
+      "accepted": [
+        "7/12",
+        "(1/2)*(1/2) + (1/2)*(2/3)",
+        "1/4 + 1/3",
+        "0.5833",
+        "0.583"
+      ],
+      "explain": "$P(W_1, R_2) + P(R_1, W_2) = \\frac{1}{2}\\cdot\\frac{1}{2} + \\frac{1}{2}\\cdot\\frac{2}{3} = \\frac{1}{4} + \\frac{1}{3} = \\frac{7}{12}$."
+    },
+    "su26mt-3b1": {
+      "accepted": [
+        "random.choice(box)"
+      ],
+      "explain": "Sample one ball uniformly using `np.random.choice(box)`."
+    },
+    "su26mt-3b2": {
+      "accepted": [
+        "first_ball == 'R'",
+        "first_ball == \"R\"",
+        "first_ball != 'W'",
+        "first_ball != \"W\""
+      ],
+      "explain": "The box composition only changes when `first_ball == 'R'`."
+    },
+    "su26mt-3b3": {
+      "accepted": [
+        "make_array('W', 'W', 'R')",
+        "make_array(\"W\", \"W\", \"R\")",
+        "np.array(['W', 'W', 'R'])"
+      ],
+      "explain": "Removing one `'R'` leaves two `'W'` balls and one `'R'` ball."
+    },
+    "su26mt-3b4": {
+      "accepted": [
+        "np.random.choice(box)"
+      ],
+      "explain": "Draw `second_ball` uniformly from the updated `box`."
+    },
+    "su26mt-3b5": {
+      "accepted": [
+        "sum(hand == 'W')",
+        "np.count_nonzero(hand == 'W')",
+        "np.sum(hand == 'W')",
+        "sum(hand == \"W\")",
+        "np.count_nonzero(hand == \"W\")"
+      ],
+      "explain": "Count how many entries in `hand` equal `'W'`."
+    },
+    "su26mt-3c1": {
+      "accepted": [
+        "make_array()",
+        "np.array([])"
+      ],
+      "explain": "Initialize an empty collection array with `make_array()`."
+    },
+    "su26mt-3c2": {
+      "accepted": [
+        "np.arange(1000)"
+      ],
+      "explain": "Iterate 1,000 times with `np.arange(1000)`."
+    },
+    "su26mt-3c3": {
+      "accepted": [
+        "game_results, game()"
+      ],
+      "explain": "Append each call `game()` onto `game_results`."
+    },
+    "su26mt-3d": {
+      "correct": 0,
+      "explain": "There are 3 discrete counts (`0`, `1`, `2`), so a bar chart cleanly plots each count's frequency."
+    },
+    "su26mt-3e1": {
+      "accepted": [
+        "1000 * 7/12",
+        "1000 * (7/12)",
+        "583.33",
+        "583.3",
+        "583"
+      ],
+      "explain": "With 1,000 independent repetitions and theoretical probability $7/12$ of drawing 1 white ball, we expect about $1000 \\times \\frac{7}{12} \\approx 583.3$ such games."
+    },
+    "su26mt-3e2": {
+      "correct": 0,
+      "explain": "By the Law of Averages (Law of Large Numbers), repeating an experiment 1,000 times makes the empirical average approach the theoretical expectation."
+    },
+    "su26mt-4a": {
+      "correct": 1,
+      "explain": "The null model specifies that each jury member was chosen at random from an eligible population in which 53% are women."
+    },
+    "su26mt-4b": {
+      "correct": 1,
+      "explain": "In the actual St. Tammany Parish sample, `12 / 1800` (approx. `0.0067`) of summoned residents were women."
+    },
+    "su26mt-4c": {
+      "correct": 2,
+      "explain": "Simulate under the null by drawing 1,800 individuals at random from a 53% female population (e.g., `sample_proportions(1800, make_array(0.53, 0.47)).item(0)`)."
+    },
+    "su26mt-4d": {
+      "correct": 1,
+      "explain": "A tiny p-value means observing `<= 12/1800` women would be extremely rare if jury selection were truly random from a 53% female pool."
+    },
+    "su26mt-5b": {
+      "accepted": [
+        "0.08",
+        ".08",
+        "0.080"
+      ],
+      "explain": "$\\text{TVD} = \\frac{1}{2}(|0.14-0.2| + |0.22-0.2| + |0.18-0.2| + |0.20-0.2| + |0.26-0.2|) = \\frac{0.16}{2} = 0.08$."
+    },
+    "su26mt-5ci": {
+      "accepted": [
+        "0.6",
+        "0.60",
+        ".6",
+        "6/10",
+        "3/5",
+        "60%"
+      ],
+      "explain": "6 of the 10 simulated TVDs are $\\ge 0.07$ (`0.07, 0.09, 0.11, 0.08, 0.08, 0.08`), giving p-value $6/10 = 0.6$."
+    },
+    "su26mt-5cii": {
+      "correct": 3,
+      "explain": "Because `p = 0.60 >= 0.10`, we fail to reject (retain) the null hypothesis."
+    }
+  }
+}

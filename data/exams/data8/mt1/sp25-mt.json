@@ -1,0 +1,1335 @@
+{
+  "schema_version": 1,
+  "language": "python",
+  "exam": {
+    "id": "sp25-mt",
+    "label": "Spring 2025 Midterm",
+    "kind": "mt1",
+    "url": "https://www.data8.org/sp26/exams/Sp25_Midterm.pdf",
+    "complete": true
+  },
+  "problems": {
+    "sp25mt-1": {
+      "exam": "sp25-mt",
+      "number": "1",
+      "title": "Multiple Choice",
+      "points": 23,
+      "intro": "Mixed multiple-choice problems spanning Data 8 fundamentals: hypothesis testing vs. direct summary, NumPy array arithmetic, `join` and table slicing, probability, test statistics, `sample_proportions` case studies, facets of data science, and identifying visualizations.\n\nIn part (i), a vertical bar chart from the `du_bois` table plots `Income Class` (`100-200`, `200-300`, ..., `1000 and over`) on the horizontal axis and `Pct of income spent on food` on the vertical axis.",
+      "code": "import numpy as np\nfrom datascience import *\n\n# Part (b)\nprint('Part (b):', 3 * make_array(0, 1, 2, 3) ** 2 - 1)\n\n# Part (d)\nmy_table = Table().with_columns(\n    'letters', make_array('a', 'b', 'c', 'd'),\n    'numbers', np.arange(4)\n)\nres = my_table.select('numbers').where('numbers', are.above(2))\nprint('Part (d) rows, cols:', res.num_rows, res.num_columns)"
+    },
+    "sp25mt-2": {
+      "exam": "sp25-mt",
+      "number": "2",
+      "title": "Movie Night",
+      "points": 12,
+      "intro": "Dagny compiles a 400-row table `imdb` with columns `ID` (int URL code), `Title` (str), `Year` (int), `Genre` (str), `Critics` (float, out of 10), `Fans` (int, out of 100), and `Runtime` (int, minutes).\n\nFor part (c)(i), the `hist()` of `Runtime` uses 10-minute-wide bins from `80` to `190` (`[80, 90)`, `[90, 100)`, ..., `[140, 150)`, `[150, 160)`, `[160, 170)`, `[170, 180)`, `[180, 190]`).",
+      "code": "import numpy as np\nfrom datascience import *\n\nimdb = Table().with_columns(\n    'ID', make_array(7286456, 1517268, 133093, 94721),\n    'Title', make_array('Joker', 'Barbie', 'The Matrix', 'Beetlejuice'),\n    'Year', make_array(2019, 2023, 1999, 1988),\n    'Genre', make_array('Crime', 'Adventure', 'Action', 'Comedy'),\n    'Critics', make_array(8.4, 6.8, 8.7, 7.5),\n    'Fans', make_array(59, 81, 83, 71),\n    'Runtime', make_array(122, 114, 136, 92)\n)\n\ndef year_since_released(title):\n    yr = imdb.where('Title', title).column('Year').item(0)\n    return 'old' if (2025 - yr) >= 25 else 'new'\n\n# Part (b)(ii)\nimdb = imdb.⟦2bii1⟧(⟦2bii2⟧)\nprint(imdb.select('Title', 'Critics', 'Fans', 'Fans Rescaled'))\n\n# Part (c)(ii)\nimdb.with_column('Age', ⟦2cii1⟧).⟦2cii2⟧(⟦2cii3⟧)"
+    },
+    "sp25mt-3": {
+      "exam": "sp25-mt",
+      "number": "3",
+      "title": "Welcome Survey",
+      "points": 16,
+      "intro": "Student survey responses are in a 1,425-row table `survey` with columns `Major` (str), `Experience` (str, `'Yes'`/`'No'`), `Comfort` (int 1–5), and `Languages` (int).\n\nFor part (b), a horizontal bar chart (`barh`) shows `Languages` on the vertical axis (`1` through `11`) and `count` on the horizontal axis, with the largest bars at `2` (~440 students) and `3` (~380 students) and small bars at `1` (~80) and `4+`.",
+      "code": "import numpy as np\nfrom datascience import *\n\nsurvey = Table().with_columns(\n    'Major', make_array('Public Health', 'Data Science, Economics', 'Business, Environmental Studies', 'Applied Math', 'Data Science, Economics'),\n    'Experience', make_array('No', 'Yes', 'No', 'Yes', 'No'),\n    'Comfort', make_array(2, 4, 1, 5, 3),\n    'Languages', make_array(2, 2, 1, 3, 2)\n)\n\n# Part (a)(i)\nmajors = survey.⟦3ai1⟧(⟦3ai2⟧)\ntop_major = majors.⟦3ai3⟧(⟦3ai4⟧).column(⟦3ai5⟧).item(⟦3ai6⟧)\nprint('Top major:', top_major)\n\n# Part (a)(ii)\nmajors_comfort = survey.select(⟦3aii1⟧).⟦3aii2⟧(⟦3aii3⟧)\nprint(majors_comfort.⟦3aii4⟧(⟦3aii5⟧).⟦3aii6⟧(⟦3aii7⟧))\n\n# Part (a)(iii)\npart = survey.⟦3aiii1⟧(⟦3aiii2⟧).⟦3aiii3⟧\nwhole = survey.⟦3aiii4⟧\nprint('DS pct:', (part / whole) * 100)\n\n# Part (a)(iv)\nsurvey.⟦3aiv1⟧(⟦3aiv2⟧).⟦3aiv3⟧('Experience')"
+    },
+    "sp25mt-4": {
+      "exam": "sp25-mt",
+      "number": "4",
+      "title": "Galentine's Day Gone Postal",
+      "points": 14,
+      "intro": "A flower delivery service sends a random bouquet of 5 flowers. Each flower independently has probability `1/6` of being a `'Lily'`, `2/6` of being a `'Rose'`, and `3/6` of being a `'Tulip'`.",
+      "code": "import numpy as np\nfrom datascience import *\n\ndef number_of_roses():\n    flower_choices = ⟦4a1⟧\n    bouquet = np.random.choice(⟦4a2⟧)\n    return ⟦4a3⟧(⟦4a4⟧)\n\ndef rose_in_bouquet():\n    rose_sum = ⟦4b1⟧\n    ⟦4b2⟧:\n        return True\n    ⟦4b3⟧:\n        return False\n\ndef rose_in_bouquet_prop():\n    rose_in_bouquet_results = ⟦4c1⟧\n    for i in ⟦4c2⟧:\n        rose_in_bouquet_results = np.append(⟦4c3⟧)\n    return ⟦4c4⟧\n\nprint('Simulated P(>=1 rose):', rose_in_bouquet_prop())"
+    },
+    "sp25mt-5": {
+      "exam": "sp25-mt",
+      "number": "5",
+      "title": "Driving, Just Driving",
+      "points": 19,
+      "intro": "Sam and Thomas take independent random samples of 2024 Uber ride times in Boston and Manila into a table `rides` (`City`, `Time`) and perform an A/B test at a `0.05` p-value cutoff to check whether average ride times differ between the two cities. They obtain a p-value of `0.03`.",
+      "illustration": {
+        "src": "assets/figures/sp25-mt-5.png",
+        "alt": "Overlaid density histogram of Uber ride times in Boston (gold) and Manila (dark blue).",
+        "caption": "Spring 2025 Midterm Q5: Overlaid histogram of ride times (Boston vs. Manila)."
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "sp25mt-1a",
+      "problem": "sp25mt-1",
+      "label": "(a)",
+      "points": 5,
+      "topics": [
+        "hypothesis-ab"
+      ],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "Using the `united` table of all SFO departures in June–August 2024, staff ask: were the flights *in the table* in July delayed longer on average than those in June? Ella reports the difference in averages; Aileen runs a hypothesis test. Whose method is more appropriate?",
+      "choices": [
+        "Ella's method",
+        "Aileen's method"
+      ]
+    },
+    {
+      "id": "sp25mt-1b",
+      "problem": "sp25mt-1",
+      "label": "(b)",
+      "points": 4,
+      "topics": [
+        "expressions"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "What outputs when `3 * make_array(0, 1, 2, 3) ** 2 - 1` runs?",
+      "choices": [
+        "An error will be produced.",
+        "107",
+        "array([-1, 5, 11, 17])",
+        "array([-3, 0, 9, 24])",
+        "array([-1, 2, 11, 26])",
+        "array([-1, 8, 35, 80])"
+      ]
+    },
+    {
+      "id": "sp25mt-1c",
+      "problem": "sp25mt-1",
+      "label": "(c)",
+      "points": 3,
+      "topics": [
+        "functions-groups"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Which `Table` method combines statistics recorded across multiple tables for the same set of countries?",
+      "choices": [
+        "group",
+        "apply",
+        "join",
+        "pivot",
+        "with_columns",
+        "where",
+        "select",
+        "sort"
+      ]
+    },
+    {
+      "id": "sp25mt-1d",
+      "problem": "sp25mt-1",
+      "label": "(d)",
+      "points": 3,
+      "topics": [
+        "tables"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "How many rows and columns does `my_table.select('numbers').where('numbers', are.above(2))` have when `numbers` is `np.arange(4)`?",
+      "choices": [
+        "2 rows and 4 columns",
+        "4 rows and 2 columns",
+        "1 row and 1 column",
+        "2 rows and 1 column",
+        "4 rows and 1 column",
+        "An error will be produced."
+      ]
+    },
+    {
+      "id": "sp25mt-1e",
+      "problem": "sp25mt-1",
+      "label": "(e)",
+      "points": 2,
+      "topics": [
+        "iteration-chance"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Phil predicts accurately 40% of the time independently each year. What is the probability he predicts correctly in 2025, 2026, and 2027, and incorrectly in 2028 and 2029?",
+      "choices": [
+        "(4/10)^3 * (6/10)^2",
+        "(4/10) * 3 + (6/10) * 2",
+        "(4/10)^3 + (6/10)^2",
+        "(6/10)^3 * (4/10)^2",
+        "(4/10) * 3 * (6/10) * 2",
+        "(6/10)^3 + (4/10)^2"
+      ]
+    },
+    {
+      "id": "sp25mt-1f",
+      "problem": "sp25mt-1",
+      "label": "(f)",
+      "points": 2,
+      "topics": [
+        "hypothesis-ab"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Ishani tests whether a restaurant's drink distribution (50% tea, 30% soda, 20% water) matches the true distribution vs. a different one. What is an appropriate test statistic?",
+      "choices": [
+        "Difference in means",
+        "The number of expected sodas given out to a party of ten",
+        "Total variation distance",
+        "Absolute value of difference in means"
+      ]
+    },
+    {
+      "id": "sp25mt-1g",
+      "problem": "sp25mt-1",
+      "label": "(g)",
+      "points": 2,
+      "topics": [
+        "sampling"
+      ],
+      "difficulty": "medium",
+      "type": "multi_select",
+      "prompt": "In which case studies covered in Data 8 have we used `sample_proportions`? Select all that apply.",
+      "choices": [
+        "Smoking and birth weights - text and lecture",
+        "Therapeutic touch - lab",
+        "Robert Swain jury panel - text and lecture",
+        "Happiness factors - homework"
+      ]
+    },
+    {
+      "id": "sp25mt-1h",
+      "problem": "sp25mt-1",
+      "label": "(h)",
+      "points": 1,
+      "topics": [
+        "sampling"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Pew Research polled a representative random sample of American adults to describe national views. Which facet of data science does this fall under?",
+      "choices": [
+        "Exploration",
+        "Inference",
+        "Prediction"
+      ]
+    },
+    {
+      "id": "sp25mt-1i",
+      "problem": "sp25mt-1",
+      "label": "(i)",
+      "points": 1,
+      "topics": [
+        "viz"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "What kind of visualization plots `du_bois` `Income Class` (`100-200`, `200-300`, ..., `1000 and over`) vs. `Pct of income spent on food` with vertical bars?",
+      "choices": [
+        "Overlaid histogram",
+        "Histogram",
+        "Overlaid (side-by-side) bar chart",
+        "Bar chart"
+      ],
+      "illustration": {
+        "src": "assets/figures/sp25-mt-1i.png",
+        "alt": "Vertical bar chart of Income Class vs. Pct of income spent on food from the du_bois table.",
+        "caption": "Spring 2025 Midterm Q1(i): du_bois Income Class vs. Pct of income spent on food."
+      }
+    },
+    {
+      "id": "sp25mt-2a",
+      "problem": "sp25mt-2",
+      "label": "(a)",
+      "points": 5,
+      "topics": [
+        "viz"
+      ],
+      "difficulty": "easy",
+      "type": "multi_select",
+      "prompt": "Which attributes in `imdb` (`ID`, `Title`, `Year`, `Genre`, `Critics`, `Fans`, `Runtime`) are numerical? Select all that apply.",
+      "choices": [
+        "ID",
+        "Title",
+        "Year",
+        "Genre",
+        "Critics",
+        "Fans",
+        "Runtime"
+      ]
+    },
+    {
+      "id": "sp25mt-2bi",
+      "problem": "sp25mt-2",
+      "label": "(b)(i)",
+      "points": 2,
+      "topics": [
+        "viz"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Which visualization is most appropriate to see if movies well liked by fans also tended to be well liked by critics?",
+      "choices": [
+        "Line plot",
+        "Overlaid histogram",
+        "Side-by-side (overlaid) bar chart",
+        "Scatter plot"
+      ]
+    },
+    {
+      "id": "sp25mt-2bii1",
+      "problem": "sp25mt-2",
+      "label": "(b)(ii) A",
+      "points": 1,
+      "topics": [
+        "tables"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "2bii1",
+      "mono": true,
+      "prompt": "Fill in blank `2bii1` to add `'Fans Rescaled'` to `imdb`."
+    },
+    {
+      "id": "sp25mt-2bii2",
+      "problem": "sp25mt-2",
+      "label": "(b)(ii) B",
+      "points": 1,
+      "topics": [
+        "tables",
+        "expressions"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "2bii2",
+      "mono": true,
+      "prompt": "Fill in blank `2bii2` to rescale `Fans` (0–100) onto the `Critics` (0–10) scale."
+    },
+    {
+      "id": "sp25mt-2ci",
+      "problem": "sp25mt-2",
+      "label": "(c)(i)",
+      "points": 2,
+      "topics": [
+        "viz"
+      ],
+      "difficulty": "medium",
+      "type": "multi_select",
+      "prompt": "Using the `Runtime` histogram with 10-minute bins `[80, 90)`, `[90, 100)`, ..., `[180, 190]`, which questions can be answered? Select all that apply.",
+      "choices": [
+        "What is the percentage of movies that have a runtime of at least 140 minutes?",
+        "What is the percentage of movies that have a runtime greater than 160 minutes?",
+        "What is the percentage of movies that have a runtime of less than 160 minutes?",
+        "What is the percentage of movies that have a runtime of at least 125 but less than 130 minutes?"
+      ],
+      "illustration": {
+        "src": "assets/figures/sp25-mt-2ci.png",
+        "alt": "Density histogram of movie Runtime (minute) with 10-minute bins from 80 to 190.",
+        "caption": "Spring 2025 Midterm Q2(c)(i): imdb Runtime density histogram."
+      }
+    },
+    {
+      "id": "sp25mt-2cii1",
+      "problem": "sp25mt-2",
+      "label": "(c)(ii) A",
+      "points": 0.4,
+      "topics": [
+        "functions-groups"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "2cii1",
+      "mono": true,
+      "prompt": "Fill in blank `2cii1` to label each movie `'old'` or `'new'` via `year_since_released`."
+    },
+    {
+      "id": "sp25mt-2cii2",
+      "problem": "sp25mt-2",
+      "label": "(c)(ii) B",
+      "points": 0.3,
+      "topics": [
+        "viz"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "2cii2",
+      "mono": true,
+      "prompt": "Fill in blank `2cii2` to plot the runtime distributions."
+    },
+    {
+      "id": "sp25mt-2cii3",
+      "problem": "sp25mt-2",
+      "label": "(c)(ii) C",
+      "points": 0.3,
+      "topics": [
+        "viz"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "2cii3",
+      "mono": true,
+      "prompt": "Fill in blank `2cii3` to overlay `Runtime` histograms by `Age`."
+    },
+    {
+      "id": "sp25mt-3ai1",
+      "problem": "sp25mt-3",
+      "label": "(a)(i) A",
+      "points": 1,
+      "topics": [
+        "functions-groups"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "3ai1",
+      "mono": true,
+      "prompt": "Fill in blank `3ai1` to count each unique `'Major'`."
+    },
+    {
+      "id": "sp25mt-3ai2",
+      "problem": "sp25mt-3",
+      "label": "(a)(i) B",
+      "points": 1,
+      "topics": [
+        "functions-groups"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "3ai2",
+      "mono": true,
+      "prompt": "Fill in blank `3ai2` with the column name."
+    },
+    {
+      "id": "sp25mt-3ai3",
+      "problem": "sp25mt-3",
+      "label": "(a)(i) C",
+      "points": 1,
+      "topics": [
+        "tables"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "3ai3",
+      "mono": true,
+      "prompt": "Fill in blank `3ai3` to order majors by frequency."
+    },
+    {
+      "id": "sp25mt-3ai4",
+      "problem": "sp25mt-3",
+      "label": "(a)(i) D",
+      "points": 1,
+      "topics": [
+        "tables"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "3ai4",
+      "mono": true,
+      "prompt": "Fill in blank `3ai4` to sort `'count'` from highest to lowest."
+    },
+    {
+      "id": "sp25mt-3ai5",
+      "problem": "sp25mt-3",
+      "label": "(a)(i) E",
+      "points": 0.5,
+      "topics": [
+        "tables"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "3ai5",
+      "mono": true,
+      "prompt": "Fill in blank `3ai5` to select the `'Major'` column."
+    },
+    {
+      "id": "sp25mt-3ai6",
+      "problem": "sp25mt-3",
+      "label": "(a)(i) F",
+      "points": 0.5,
+      "topics": [
+        "tables"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "3ai6",
+      "mono": true,
+      "prompt": "Fill in blank `3ai6` to extract the most common major."
+    },
+    {
+      "id": "sp25mt-3aii1",
+      "problem": "sp25mt-3",
+      "label": "(a)(ii) A",
+      "points": 0.6,
+      "topics": [
+        "tables"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "3aii1",
+      "mono": true,
+      "prompt": "Fill in blank `3aii1` with the two columns needed."
+    },
+    {
+      "id": "sp25mt-3aii2",
+      "problem": "sp25mt-3",
+      "label": "(a)(ii) B",
+      "points": 0.6,
+      "topics": [
+        "functions-groups"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "3aii2",
+      "mono": true,
+      "prompt": "Fill in blank `3aii2` to aggregate by major."
+    },
+    {
+      "id": "sp25mt-3aii3",
+      "problem": "sp25mt-3",
+      "label": "(a)(ii) C",
+      "points": 0.6,
+      "topics": [
+        "functions-groups"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "3aii3",
+      "mono": true,
+      "prompt": "Fill in blank `3aii3` to compute the average `Comfort` per `'Major'`."
+    },
+    {
+      "id": "sp25mt-3aii4",
+      "problem": "sp25mt-3",
+      "label": "(a)(ii) D",
+      "points": 0.6,
+      "topics": [
+        "tables"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "3aii4",
+      "mono": true,
+      "prompt": "Fill in blank `3aii4` to sort ascending by average comfort."
+    },
+    {
+      "id": "sp25mt-3aii5",
+      "problem": "sp25mt-3",
+      "label": "(a)(ii) E",
+      "points": 0.6,
+      "topics": [
+        "tables"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "blank": "3aii5",
+      "mono": true,
+      "prompt": "Fill in blank `3aii5` with the generated column name."
+    },
+    {
+      "id": "sp25mt-3aii6",
+      "problem": "sp25mt-3",
+      "label": "(a)(ii) F",
+      "points": 0.5,
+      "topics": [
+        "tables"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "3aii6",
+      "mono": true,
+      "prompt": "Fill in blank `3aii6` to keep only the first 5 rows."
+    },
+    {
+      "id": "sp25mt-3aii7",
+      "problem": "sp25mt-3",
+      "label": "(a)(ii) G",
+      "points": 0.5,
+      "topics": [
+        "tables"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "3aii7",
+      "mono": true,
+      "prompt": "Fill in blank `3aii7` with the index array for the top 5 rows."
+    },
+    {
+      "id": "sp25mt-3aiii1",
+      "problem": "sp25mt-3",
+      "label": "(a)(iii) A",
+      "points": 0.75,
+      "topics": [
+        "tables"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "3aiii1",
+      "mono": true,
+      "prompt": "Fill in blank `3aiii1` to filter `survey` for Data Science majors (including double majors)."
+    },
+    {
+      "id": "sp25mt-3aiii2",
+      "problem": "sp25mt-3",
+      "label": "(a)(iii) B",
+      "points": 0.75,
+      "topics": [
+        "tables"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "blank": "3aiii2",
+      "mono": true,
+      "prompt": "Fill in blank `3aiii2` using an `are.*` predicate matching `'Data Science'` inside `'Major'`."
+    },
+    {
+      "id": "sp25mt-3aiii3",
+      "problem": "sp25mt-3",
+      "label": "(a)(iii) C",
+      "points": 0.75,
+      "topics": [
+        "tables"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "3aiii3",
+      "mono": true,
+      "prompt": "Fill in blank `3aiii3` for the matching count."
+    },
+    {
+      "id": "sp25mt-3aiii4",
+      "problem": "sp25mt-3",
+      "label": "(a)(iii) D",
+      "points": 0.75,
+      "topics": [
+        "tables"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "3aiii4",
+      "mono": true,
+      "prompt": "Fill in blank `3aiii4` for the total student count."
+    },
+    {
+      "id": "sp25mt-3aiv1",
+      "problem": "sp25mt-3",
+      "label": "(a)(iv) A",
+      "points": 0.4,
+      "topics": [
+        "functions-groups"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "3aiv1",
+      "mono": true,
+      "prompt": "Fill in blank `3aiv1` to cross-classify `Comfort` and `Experience`."
+    },
+    {
+      "id": "sp25mt-3aiv2",
+      "problem": "sp25mt-3",
+      "label": "(a)(iv) B",
+      "points": 0.3,
+      "topics": [
+        "functions-groups"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "3aiv2",
+      "mono": true,
+      "prompt": "Fill in blank `3aiv2` with columns `'Comfort', 'Experience'`."
+    },
+    {
+      "id": "sp25mt-3aiv3",
+      "problem": "sp25mt-3",
+      "label": "(a)(iv) C",
+      "points": 0.3,
+      "topics": [
+        "viz"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "3aiv3",
+      "mono": true,
+      "prompt": "Fill in blank `3aiv3` to render an overlaid horizontal bar chart."
+    },
+    {
+      "id": "sp25mt-3b",
+      "problem": "sp25mt-3",
+      "label": "(b)",
+      "points": 3,
+      "topics": [
+        "viz"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Which title best summarizes the pattern shown in the `Languages` bar chart?",
+      "choices": [
+        "Most Data 8 students know a basic phrase in at least two languages.",
+        "Almost all Data 8 students speak at least six languages.",
+        "Every Data 8 student knows a phrase in exactly one language.",
+        "The number of students decreases strictly from 1 language onward."
+      ],
+      "illustration": {
+        "src": "assets/figures/sp25-mt-3b.png",
+        "alt": "Horizontal bar chart of Languages (1 through 11) vs. student count.",
+        "caption": "Spring 2025 Midterm Q3(b): Student survey Languages bar chart."
+      }
+    },
+    {
+      "id": "sp25mt-4a1",
+      "problem": "sp25mt-4",
+      "label": "(a) A",
+      "points": 0.75,
+      "topics": [
+        "expressions"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "4a1",
+      "mono": true,
+      "prompt": "Fill in blank `4a1` so `'Lily'` (1/6), `'Rose'` (2/6), `'Tulip'` (3/6) appear with exact weights."
+    },
+    {
+      "id": "sp25mt-4a2",
+      "problem": "sp25mt-4",
+      "label": "(a) B",
+      "points": 0.75,
+      "topics": [
+        "iteration-chance"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "4a2",
+      "mono": true,
+      "prompt": "Fill in blank `4a2` to sample 5 flowers randomly."
+    },
+    {
+      "id": "sp25mt-4a3",
+      "problem": "sp25mt-4",
+      "label": "(a) C",
+      "points": 0.75,
+      "topics": [
+        "expressions"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "4a3",
+      "mono": true,
+      "prompt": "Fill in blank `4a3` to count `True` entries."
+    },
+    {
+      "id": "sp25mt-4a4",
+      "problem": "sp25mt-4",
+      "label": "(a) D",
+      "points": 0.75,
+      "topics": [
+        "expressions"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "4a4",
+      "mono": true,
+      "prompt": "Fill in blank `4a4` to check which flowers are `'Rose'`."
+    },
+    {
+      "id": "sp25mt-4b1",
+      "problem": "sp25mt-4",
+      "label": "(b) A",
+      "points": 1,
+      "topics": [
+        "iteration-chance"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "4b1",
+      "mono": true,
+      "prompt": "Fill in blank `4b1` using the previously defined helper function."
+    },
+    {
+      "id": "sp25mt-4b2",
+      "problem": "sp25mt-4",
+      "label": "(b) B",
+      "points": 1,
+      "topics": [
+        "iteration-chance"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "4b2",
+      "mono": true,
+      "prompt": "Fill in blank `4b2` for the `if` header checking at least one rose."
+    },
+    {
+      "id": "sp25mt-4b3",
+      "problem": "sp25mt-4",
+      "label": "(b) C",
+      "points": 1,
+      "topics": [
+        "iteration-chance"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "4b3",
+      "mono": true,
+      "prompt": "Fill in blank `4b3` for the fallback branch."
+    },
+    {
+      "id": "sp25mt-4c1",
+      "problem": "sp25mt-4",
+      "label": "(c) A",
+      "points": 0.75,
+      "topics": [
+        "expressions"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "4c1",
+      "mono": true,
+      "prompt": "Fill in blank `4c1` to initialize an empty array."
+    },
+    {
+      "id": "sp25mt-4c2",
+      "problem": "sp25mt-4",
+      "label": "(c) B",
+      "points": 0.75,
+      "topics": [
+        "iteration-chance"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "4c2",
+      "mono": true,
+      "prompt": "Fill in blank `4c2` to run 1,000 simulations."
+    },
+    {
+      "id": "sp25mt-4c3",
+      "problem": "sp25mt-4",
+      "label": "(c) C",
+      "points": 0.75,
+      "topics": [
+        "iteration-chance"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "4c3",
+      "mono": true,
+      "prompt": "Fill in blank `4c3` to append one simulated boolean result."
+    },
+    {
+      "id": "sp25mt-4c4",
+      "problem": "sp25mt-4",
+      "label": "(c) D",
+      "points": 0.75,
+      "topics": [
+        "expressions"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "4c4",
+      "mono": true,
+      "prompt": "Fill in blank `4c4` to return the proportion of `True` trials."
+    },
+    {
+      "id": "sp25mt-4di",
+      "problem": "sp25mt-4",
+      "label": "(d)(i)",
+      "points": 3,
+      "topics": [
+        "sampling"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Ramisha runs `rose_in_bouquet_prop()` 2,000 times and plots a histogram of those 2,000 proportions. What kind of distribution is visualized?",
+      "choices": [
+        "Empirical distribution",
+        "Probability distribution"
+      ],
+      "illustration": {
+        "src": "assets/figures/sp25-mt-4d.png",
+        "alt": "Bell-shaped histogram of 2,000 simulated bouquet proportions with a gold triangle under the center peak.",
+        "caption": "Spring 2025 Midterm Q4(d): Histogram of 2,000 simulated proportions."
+      }
+    },
+    {
+      "id": "sp25mt-4dii",
+      "problem": "sp25mt-4",
+      "label": "(d)(ii)",
+      "points": 2,
+      "topics": [
+        "iteration-chance",
+        "sampling"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "mono": true,
+      "prompt": "By the Law of Large Numbers, what exact theoretical probability should the center of this histogram approach?",
+      "illustration": {
+        "src": "assets/figures/sp25-mt-4d.png",
+        "alt": "Bell-shaped histogram of 2,000 simulated bouquet proportions with a gold triangle under the center peak.",
+        "caption": "Spring 2025 Midterm Q4(d): Gold triangle marks the distribution center."
+      }
+    },
+    {
+      "id": "sp25mt-5ai",
+      "problem": "sp25mt-5",
+      "label": "(a)(i)",
+      "points": 2,
+      "topics": [
+        "hypothesis-ab"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Select the appropriate null hypothesis for Sam and Thomas's A/B test.",
+      "choices": [
+        "On average, the passenger ride times in Boston are the same as in Manila; any difference in average times is due to random chance.",
+        "On average, the passenger ride times in Boston are different from the passenger ride times in Manila.",
+        "Every individual ride in Boston has the exact same duration as every ride in Manila.",
+        "Boston causes shorter rides than Manila."
+      ]
+    },
+    {
+      "id": "sp25mt-5aii",
+      "problem": "sp25mt-5",
+      "label": "(a)(ii)",
+      "points": 2,
+      "topics": [
+        "hypothesis-ab"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Select the appropriate alternative hypothesis.",
+      "choices": [
+        "On average, the passenger ride times in Boston are different from the passenger ride times in Manila.",
+        "On average, the passenger ride times in Boston are the same as in Manila.",
+        "The Manila rides in the table have a higher mean than Boston rides in the table.",
+        "Boston rides are strictly less than 40 minutes."
+      ]
+    },
+    {
+      "id": "sp25mt-5b",
+      "problem": "sp25mt-5",
+      "label": "(b)",
+      "points": 3,
+      "topics": [
+        "hypothesis-ab"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Which test statistic is most appropriate?",
+      "choices": [
+        "Absolute value of difference in mean ride times",
+        "Total variation distance between the distributions of ride times",
+        "Absolute value of difference in the 75th percentile of ride times",
+        "Difference in mean ride times"
+      ]
+    },
+    {
+      "id": "sp25mt-5c",
+      "problem": "sp25mt-5",
+      "label": "(c)",
+      "points": 3,
+      "topics": [
+        "hypothesis-ab"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Which process validly generates one simulated table under the null hypothesis?",
+      "choices": [
+        "Split the dataset into Boston and Manila tables, shuffle the City column within each table, and recombine.",
+        "Shuffle the City column.",
+        "Select with replacement as many rows as are in the rides table.",
+        "Generate a table where 50% of rows are Manila times and 50% are Boston times."
+      ]
+    },
+    {
+      "id": "sp25mt-5d",
+      "problem": "sp25mt-5",
+      "label": "(d)",
+      "points": 2,
+      "topics": [
+        "hypothesis-ab"
+      ],
+      "difficulty": "medium",
+      "type": "multi_select",
+      "prompt": "Which statements about Thomas's p-value of `0.03` are true? Select all that apply.",
+      "choices": [
+        "His p-value is the proportion of test statistics that are smaller than their observed test statistic.",
+        "His p-value suggests that the null hypothesis is not true.",
+        "His p-value suggests that if the average ride times are the same, it would be unlikely to obtain the observed test statistic computed from the rides table.",
+        "None of these statements are true."
+      ]
+    },
+    {
+      "id": "sp25mt-5e",
+      "problem": "sp25mt-5",
+      "label": "(e)",
+      "points": 2,
+      "topics": [
+        "hypothesis-ab"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Based on a `0.05` p-value cutoff and observed `p = 0.03`, what is the proper conclusion?",
+      "choices": [
+        "We would reject the null hypothesis and conclude that the average ride times for the two cities are different.",
+        "We would retain the null hypothesis and conclude that the average ride times for the two cities are the same.",
+        "The null hypothesis is false. We conclude that the average ride times for the two cities are different.",
+        "The null hypothesis is true. We conclude that the average ride times for the two cities are different."
+      ]
+    },
+    {
+      "id": "sp25mt-5f",
+      "problem": "sp25mt-5",
+      "label": "(f)",
+      "points": 5,
+      "topics": [
+        "causality"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Since the ride times were sampled randomly and permutation testing used randomness, can Sam and Thomas conclude that the difference in city *caused* the difference in ride times?",
+      "choices": [
+        "Yes",
+        "No"
+      ]
+    }
+  ],
+  "answer_key": {
+    "sp25mt-1a": {
+      "correct": 0,
+      "explain": "The question only asks about flights already in the table (descriptive comparison, Exploration), not inference about a larger population."
+    },
+    "sp25mt-1b": {
+      "correct": 4,
+      "explain": "`3 * [0, 1, 4, 9] - 1 = [-1, 2, 11, 26]`."
+    },
+    "sp25mt-1c": {
+      "correct": 2,
+      "explain": "`.join(...)` combines columns from multiple tables sharing a key column (country)."
+    },
+    "sp25mt-1d": {
+      "correct": 2,
+      "explain": "`.select('numbers')` leaves 1 column; `.where('numbers', are.above(2))` keeps only `3` (1 row)."
+    },
+    "sp25mt-1e": {
+      "correct": 0,
+      "explain": "3 independent successes and 2 independent failures multiply: $(4/10)^3 \\cdot (6/10)^2$."
+    },
+    "sp25mt-1f": {
+      "correct": 2,
+      "explain": "Comparing two categorical distributions over 3 categories uses Total Variation Distance."
+    },
+    "sp25mt-1g": {
+      "correct": [
+        1,
+        2,
+        3
+      ],
+      "explain": "Smoking & birth weights used permutation A/B testing (`sample()`), whereas Therapeutic Touch, Swain jury panel, and Happiness factors used `sample_proportions`."
+    },
+    "sp25mt-1h": {
+      "correct": 1,
+      "explain": "Drawing conclusions about all American adults from a random sample is statistical inference."
+    },
+    "sp25mt-1i": {
+      "correct": 3,
+      "explain": "One numerical variable per discrete category (`Income Class`) is a bar chart."
+    },
+    "sp25mt-2a": {
+      "correct": [
+        2,
+        4,
+        5,
+        6
+      ],
+      "explain": "`ID` is an identifier label; `Year`, `Critics`, `Fans`, and `Runtime` are numerical quantities."
+    },
+    "sp25mt-2bi": {
+      "correct": 3,
+      "explain": "A scatter plot visualizes the association between two numerical attributes (`Critics` and `Fans`)."
+    },
+    "sp25mt-2bii1": {
+      "accepted": [
+        "with_column"
+      ],
+      "explain": "Use `.with_column(...)` to append `'Fans Rescaled'`."
+    },
+    "sp25mt-2bii2": {
+      "accepted": [
+        "'Fans Rescaled', imdb.column('Fans') / 10",
+        "'Fans Rescaled', imdb.column('Fans')/10",
+        "\"Fans Rescaled\", imdb.column(\"Fans\")/10"
+      ],
+      "explain": "Divide the 0–100 `Fans` column by 10 to match the 0–10 `Critics` scale."
+    },
+    "sp25mt-2ci": {
+      "correct": [
+        0,
+        2
+      ],
+      "explain": "Bin edges fall at multiples of 10 (`140`, `160`), so we can compute areas $\\ge 140$ and $< 160$, but not $> 160$ or $[125, 130)$."
+    },
+    "sp25mt-2cii1": {
+      "accepted": [
+        "imdb.apply(year_since_released, 'Title')",
+        "imdb.apply(year_since_released, \"Title\")"
+      ],
+      "explain": "`year_since_released` takes a movie title, so pass `'Title'` to `apply`."
+    },
+    "sp25mt-2cii2": {
+      "accepted": [
+        "hist"
+      ],
+      "explain": "Use `.hist(...)` for overlaid numerical distributions."
+    },
+    "sp25mt-2cii3": {
+      "accepted": [
+        "'Runtime', group='Age'",
+        "\"Runtime\", group=\"Age\""
+      ],
+      "explain": "Group histograms of `'Runtime'` by `'Age'`."
+    },
+    "sp25mt-3ai1": {
+      "accepted": [
+        "group"
+      ],
+      "explain": "Use `.group('Major')` to count students per major."
+    },
+    "sp25mt-3ai2": {
+      "accepted": [
+        "'Major'",
+        "\"Major\""
+      ],
+      "explain": "Group on `'Major'`."
+    },
+    "sp25mt-3ai3": {
+      "accepted": [
+        "sort"
+      ],
+      "explain": "Sort descending by count."
+    },
+    "sp25mt-3ai4": {
+      "accepted": [
+        "'count', descending=True",
+        "\"count\", descending=True"
+      ],
+      "explain": "`.sort('count', descending=True)` puts the most common major at row 0."
+    },
+    "sp25mt-3ai5": {
+      "accepted": [
+        "'Major'",
+        "\"Major\""
+      ],
+      "explain": "Extract the `'Major'` column."
+    },
+    "sp25mt-3ai6": {
+      "accepted": [
+        "0"
+      ],
+      "explain": "Index `0` gets the first (most common) major."
+    },
+    "sp25mt-3aii1": {
+      "accepted": [
+        "'Major', 'Comfort'",
+        "'Major','Comfort'",
+        "\"Major\", \"Comfort\""
+      ],
+      "explain": "Select `'Major'` and `'Comfort'`."
+    },
+    "sp25mt-3aii2": {
+      "accepted": [
+        "group"
+      ],
+      "explain": "Group by `'Major'`."
+    },
+    "sp25mt-3aii3": {
+      "accepted": [
+        "'Major', np.average",
+        "'Major',np.average",
+        "'Major', np.mean"
+      ],
+      "explain": "Aggregate `'Comfort'` with `np.average`."
+    },
+    "sp25mt-3aii4": {
+      "accepted": [
+        "sort"
+      ],
+      "explain": "Sort ascending to find the lowest averages."
+    },
+    "sp25mt-3aii5": {
+      "accepted": [
+        "'Comfort average'",
+        "\"Comfort average\""
+      ],
+      "explain": "`.group('Major', np.average)` names the new column `'Comfort average'`."
+    },
+    "sp25mt-3aii6": {
+      "accepted": [
+        "take"
+      ],
+      "explain": "Use `.take(np.arange(5))` to take the top 5 rows."
+    },
+    "sp25mt-3aii7": {
+      "accepted": [
+        "np.arange(5)"
+      ],
+      "explain": "`np.arange(5)` selects indices 0..4."
+    },
+    "sp25mt-3aiii1": {
+      "accepted": [
+        "where"
+      ],
+      "explain": "Filter `survey` with `.where(...)`."
+    },
+    "sp25mt-3aiii2": {
+      "accepted": [
+        "'Major', are.containing('Data Science')",
+        "\"Major\", are.containing(\"Data Science\")"
+      ],
+      "explain": "`are.containing('Data Science')` matches single and double DS majors."
+    },
+    "sp25mt-3aiii3": {
+      "accepted": [
+        "num_rows"
+      ],
+      "explain": "Count matching rows with `.num_rows`."
+    },
+    "sp25mt-3aiii4": {
+      "accepted": [
+        "num_rows"
+      ],
+      "explain": "Divide by total `survey.num_rows`."
+    },
+    "sp25mt-3aiv1": {
+      "accepted": [
+        "pivot"
+      ],
+      "explain": "`.pivot('Comfort', 'Experience')` cross-classifies `Comfort` against `Experience`."
+    },
+    "sp25mt-3aiv2": {
+      "accepted": [
+        "'Comfort', 'Experience'",
+        "'Comfort','Experience'"
+      ],
+      "explain": "Columns `'Comfort', 'Experience'` put `Experience` on rows and `Comfort` as columns."
+    },
+    "sp25mt-3aiv3": {
+      "accepted": [
+        "barh"
+      ],
+      "explain": "`.barh('Experience')` renders an overlaid horizontal bar chart by experience."
+    },
+    "sp25mt-3b": {
+      "correct": 0,
+      "explain": "The bars peak overwhelmingly at 2 and 3+ languages, with far fewer at 1."
+    },
+    "sp25mt-4a1": {
+      "accepted": [
+        "make_array('Lily', 'Rose', 'Rose', 'Tulip', 'Tulip', 'Tulip')",
+        "make_array('Lily','Rose','Rose','Tulip','Tulip','Tulip')"
+      ],
+      "explain": "Include 1 Lily, 2 Roses, and 3 Tulips so uniform draws give probabilities 1/6, 2/6, 3/6."
+    },
+    "sp25mt-4a2": {
+      "accepted": [
+        "flower_choices, size=5",
+        "flower_choices, 5"
+      ],
+      "explain": "Sample 5 flowers with replacement from `flower_choices`."
+    },
+    "sp25mt-4a3": {
+      "accepted": [
+        "np.count_nonzero"
+      ],
+      "explain": "`np.count_nonzero` counts how many entries are `True`."
+    },
+    "sp25mt-4a4": {
+      "accepted": [
+        "bouquet == 'Rose'",
+        "bouquet == \"Rose\""
+      ],
+      "explain": "Compare each picked flower to `'Rose'`."
+    },
+    "sp25mt-4b1": {
+      "accepted": [
+        "number_of_roses()"
+      ],
+      "explain": "Call `number_of_roses()` once."
+    },
+    "sp25mt-4b2": {
+      "accepted": [
+        "if rose_sum >= 1",
+        "if rose_sum > 0"
+      ],
+      "explain": "Return `True` if at least 1 rose appeared."
+    },
+    "sp25mt-4b3": {
+      "accepted": [
+        "else"
+      ],
+      "explain": "Otherwise return `False`."
+    },
+    "sp25mt-4c1": {
+      "accepted": [
+        "make_array()"
+      ],
+      "explain": "Start with an empty array."
+    },
+    "sp25mt-4c2": {
+      "accepted": [
+        "i in np.arange(1000)",
+        "_ in np.arange(1000)"
+      ],
+      "explain": "Loop 1,000 times."
+    },
+    "sp25mt-4c3": {
+      "accepted": [
+        "rose_in_bouquet_results, rose_in_bouquet()"
+      ],
+      "explain": "Append each call to `rose_in_bouquet()`."
+    },
+    "sp25mt-4c4": {
+      "accepted": [
+        "np.average(rose_in_bouquet_results)",
+        "np.mean(rose_in_bouquet_results)"
+      ],
+      "explain": "The mean of booleans equals the proportion of `True` trials."
+    },
+    "sp25mt-4di": {
+      "correct": 0,
+      "explain": "Repeating a simulation 2,000 times yields an empirical distribution."
+    },
+    "sp25mt-4dii": {
+      "accepted": [
+        "1 - (4/6)**5",
+        "1-(4/6)**5",
+        "1 - (2/3)**5",
+        "1-(2/3)**5",
+        "0.8683",
+        "211/243"
+      ],
+      "explain": "$P(\\ge 1 \\text{ rose}) = 1 - (4/6)^5 = 1 - (2/3)^5 = 211/243 \\approx 0.8683$."
+    },
+    "sp25mt-5ai": {
+      "correct": 0,
+      "explain": "Null hypothesis: no true difference in mean ride times between the two cities; any sample difference is due to chance."
+    },
+    "sp25mt-5aii": {
+      "correct": 0,
+      "explain": "Two-sided alternative: average ride times differ between Boston and Manila."
+    },
+    "sp25mt-5b": {
+      "correct": 0,
+      "explain": "A two-sided test of means uses $|\\bar{x}_{\\text{Boston}} - \\bar{x}_{\\text{Manila}}|$."
+    },
+    "sp25mt-5c": {
+      "correct": 1,
+      "explain": "Shuffling the `City` labels across all rides simulates the null exchangeability assumption."
+    },
+    "sp25mt-5d": {
+      "correct": [
+        1,
+        2
+      ],
+      "explain": "A small p-value ($0.03$) indicates observing a test statistic this large or larger would be unlikely if $H_0$ were true, weighing against $H_0$."
+    },
+    "sp25mt-5e": {
+      "correct": 0,
+      "explain": "Because $0.03 < 0.05$, we reject $H_0$ in favor of the alternative (never state $H_0$ is proven false)."
+    },
+    "sp25mt-5f": {
+      "correct": 1,
+      "explain": "No: random sampling supports generalizing to the populations, whereas causality requires random assignment (an RCT)."
+    }
+  }
+}

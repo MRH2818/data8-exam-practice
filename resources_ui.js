@@ -8,7 +8,7 @@ window.DATA8_RESOURCES_UI = (function () {
   })[c]);
 
   let modalEl = null;
-  let state = { tab: 'discussions', query: '', scope: 'all', openChapter: null };
+  let state = { tab: 'discussions', query: '', scope: 'all', openChapter: null, refView: 'sheet' };
 
   function digestForChapter(chNum) {
     const D = window.DATA8_TEXTBOOK_DIGEST || {};
@@ -160,29 +160,298 @@ window.DATA8_RESOURCES_UI = (function () {
       </div>`;
   }
 
+  function renderFullReferenceSheet() {
+    return `
+      <div class="d8-sheet-nav" role="navigation" aria-label="Reference sheet pages">
+        <button type="button" class="btn btn-sm" data-d8-sheet-page="1">Page 1: Python, Histograms &amp; Prob</button>
+        <button type="button" class="btn btn-sm" data-d8-sheet-page="2">Page 2: Inference, Regression &amp; Bayes</button>
+        <button type="button" class="btn btn-sm" data-d8-sheet-page="3">Page 3: Table Reference</button>
+        <button type="button" class="btn btn-sm" data-d8-sheet-page="4">Page 4: Predicates &amp; Arrays</button>
+      </div>
+      <div class="d8-sheet-pages">
+        <article class="d8-sheet-page" id="d8-ref-p1">
+          <header class="d8-sheet-head"><span>Data C8 Reference Sheet · Page 1</span><span>UC Berkeley, Fall 2026</span></header>
+          <div class="d8-sheet-cols">
+            <div>
+              <section class="d8-sheet-sec">
+                <h4>Statements</h4>
+                <ul>
+                  <li>Statements don't have a value; they perform an action.</li>
+                  <li>An assignment statement changes the meaning of the name to the left of the <code>=</code> symbol.</li>
+                  <li>The name is bound to the value of the right hand side.</li>
+                </ul>
+              </section>
+              <section class="d8-sheet-sec">
+                <h4>Comparisons</h4>
+                <ul>
+                  <li><code>&lt;</code> and <code>&gt;</code> correspond to “less than” and “greater than”</li>
+                  <li><code>&lt;=</code> means “less than or equal to”; <code>&gt;=</code> means “greater than or equal to”</li>
+                  <li><code>==</code> means “equal to”; <code>!=</code> means “not equal to”</li>
+                  <li>Comparing strings compares alphabetical order (<code>A</code> is smallest, <code>Z</code> is largest)</li>
+                </ul>
+              </section>
+              <section class="d8-sheet-sec">
+                <h4>Arrays</h4>
+                <ul>
+                  <li>Sequences of the same type; arithmetic and comparisons apply elementwise:</li>
+                </ul>
+                <pre class="d8-sheet-code">make_array(1, 2, 3) &gt; 2        # array([False, False, True])
+make_array(1, 2) * make_array(2, 3)  # array([2, 6])</pre>
+              </section>
+              <section class="d8-sheet-sec">
+                <h4>Defining a Function</h4>
+                <pre class="d8-sheet-code">def function(arg1, arg2, ...):
+    # Body can contain any code</pre>
+                <p>Note: Many functions <code>return</code> a value.</p>
+              </section>
+              <section class="d8-sheet-sec">
+                <h4><code>for</code> Statements</h4>
+                <ul>
+                  <li>The body is executed for every item in a sequence.</li>
+                  <li>The body can have multiple lines (assign, sample, etc.).</li>
+                </ul>
+              </section>
+              <section class="d8-sheet-sec">
+                <h4>Conditional Statements</h4>
+                <pre class="d8-sheet-code">if &lt;if expression&gt;:
+    &lt;if body&gt;
+elif &lt;elif expression 0&gt;:
+    &lt;elif body 0&gt;
+else:
+    &lt;else body&gt;</pre>
+              </section>
+            </div>
+            <div>
+              <section class="d8-sheet-sec">
+                <h4>Simulating a Statistic</h4>
+                <ul>
+                  <li>Define a function to simulate one value of the statistic.</li>
+                  <li>Create an empty collection array.</li>
+                  <li>For each repetition: call the function to simulate one value and append it to the collection array.</li>
+                </ul>
+              </section>
+              <section class="d8-sheet-sec">
+                <h4>Histograms</h4>
+                <ul>
+                  <li>The area of each bar is the percent of entries in the bin; total area is <code>100%</code>.</li>
+                  <li>Bins include their left endpoint and exclude their right endpoint, except the rightmost bin which includes both endpoints.</li>
+                </ul>
+              </section>
+              <section class="d8-sheet-sec">
+                <h4>Finding Probabilities</h4>
+                <div class="d8-formula">P(event happens) = 1 − P(event does not happen)</div>
+                <div class="d8-formula">P(both) = P(first) × P(second | first)</div>
+                <div class="d8-formula">P(first way or second way) = P(first way) + P(second way) &nbsp;(disjoint)</div>
+              </section>
+              <section class="d8-sheet-sec">
+                <h4>Total Variation Distance (TVD)</h4>
+                <p>A test statistic between two categorical distributions:</p>
+                <ul>
+                  <li>For each category, find the difference between the proportions.</li>
+                  <li>Take the absolute value of each difference, sum them all, and divide by <code>2</code>.</li>
+                </ul>
+              </section>
+              <section class="d8-sheet-sec">
+                <h4>p-values</h4>
+                <p>The <em>observed significance level</em> (or <em>p-value</em>) is the chance, calculated under the null hypothesis, that the test statistic is equal to the observed value or more in the direction of the alternative.</p>
+              </section>
+            </div>
+          </div>
+        </article>
+
+        <article class="d8-sheet-page" id="d8-ref-p2">
+          <header class="d8-sheet-head"><span>Data C8 Reference Sheet · Page 2</span><span>Statistics, CLT, Regression &amp; Bayes</span></header>
+          <div class="d8-sheet-cols">
+            <div>
+              <section class="d8-sheet-sec">
+                <h4>Law of Large Numbers</h4>
+                <p>If a chance experiment is repeated independently and under identical conditions, in the long run the proportion of times an event occurs gets closer and closer to its theoretical probability.</p>
+              </section>
+              <section class="d8-sheet-sec">
+                <h4>Standard Units</h4>
+                <ul>
+                  <li>Deviation from Average = <code>value − average</code></li>
+                  <li>Standard Deviation (SD): Root Mean Square Deviation from Average (measures roughly how far values are from average)</li>
+                  <li>Standard Units Formula: <code>(value − average) / SD</code> (“how many SDs above average”)</li>
+                </ul>
+              </section>
+              <section class="d8-sheet-sec">
+                <h4>Percent of data within <em>k</em> SDs of the Mean</h4>
+                <div class="d8-sheet-table-wrap">
+                  <table class="d8-sheet-table">
+                    <thead><tr><th>Range</th><th>Chebyshev</th><th>Normal Distribution</th></tr></thead>
+                    <tbody>
+                      <tr><td>mean ± 1 SD</td><td>≥ 0%</td><td>≈ 68%</td></tr>
+                      <tr><td>mean ± 2 SDs</td><td>≥ 75%</td><td>≈ 95%</td></tr>
+                      <tr><td>mean ± 3 SDs</td><td>≥ 88.8…%</td><td>≈ 99.73%</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+              <section class="d8-sheet-sec">
+                <h4>Central Limit Theorem</h4>
+                <p>The probability distribution of the sum or average of a large random sample drawn with replacement will be roughly normal, regardless of the population distribution.</p>
+              </section>
+            </div>
+            <div>
+              <section class="d8-sheet-sec">
+                <h4>SD of Sample Means</h4>
+                <div class="d8-formula">(population SD) / √(sample size)</div>
+              </section>
+              <section class="d8-sheet-sec">
+                <h4>Confidence Interval Width (95% CI under CLT)</h4>
+                <div class="d8-formula">2 × (2 SD<sub>sample means</sub>) = 2 × (2 SD<sub>pop</sub> / √(sample size))</div>
+              </section>
+              <section class="d8-sheet-sec">
+                <h4>The Regression Line</h4>
+                <p>The correlation coefficient (<code>r</code>) is the average of the product of <code>x</code> in standard units and <code>y</code> in standard units.</p>
+                <div class="d8-formula">slope = r · (SD of y) / (SD of x)<br>intercept = mean of y − slope · mean of x</div>
+              </section>
+              <section class="d8-sheet-sec">
+                <h4>Distance Formula</h4>
+                <div class="d8-formula">D = √((x<sub>0</sub> − x<sub>1</sub>)² + (y<sub>0</sub> − y<sub>1</sub>)²)</div>
+              </section>
+              <section class="d8-sheet-sec">
+                <h4>Bayes’ Rule</h4>
+                <div class="d8-formula">P[A | B] = P[A and B] / P[B] = (P[A] × P[B | A]) / P[B]</div>
+                <p><code>P[A | B]</code> = posterior probability, <code>P[A]</code> = prior probability, <code>P[B | A]</code> = likelihood (“probability of B given A”).</p>
+              </section>
+            </div>
+          </div>
+        </article>
+
+        <article class="d8-sheet-page" id="d8-ref-p3">
+          <header class="d8-sheet-head"><span>Data C8 Reference Sheet · Page 3</span><span>Table Reference</span></header>
+          <div class="d8-sheet-table-wrap">
+            <table class="d8-sheet-table">
+              <thead><tr><th>Name</th><th>Input</th><th>Output</th></tr></thead>
+              <tbody>
+                <tr><td><code>Table()</code></td><td>None</td><td>Table: an empty table</td></tr>
+                <tr><td><code>tbl.num_rows</code></td><td>None</td><td><code>int</code>: number of rows in the table</td></tr>
+                <tr><td><code>tbl.num_columns</code></td><td>None</td><td><code>int</code>: number of columns in the table</td></tr>
+                <tr><td><code>tbl.show(n)</code></td><td>(Optional) <code>int</code>: rows to display</td><td>None: displays first <code>n</code> rows</td></tr>
+                <tr class="d8-sheet-group"><td colspan="3">Column Operations</td></tr>
+                <tr><td><code>tbl.column(column)</code></td><td><code>str</code> or <code>int</code>: column name or index</td><td><code>array</code>: values in that column</td></tr>
+                <tr><td><code>tbl.with_columns(name, values)</code><br><code>tbl.with_columns(n1, v1, n2, v2, ...)</code></td><td>1. <code>str</code>: new column name<br>2. <code>array</code>: values in that column</td><td>Table: copy with the new columns added</td></tr>
+                <tr><td><code>tbl.select(col1, col2, ...)</code></td><td><code>str</code> or <code>int</code>: column name(s) or index(es)</td><td>Table with only the selected columns</td></tr>
+                <tr><td><code>tbl.drop(col1, col2, ...)</code></td><td><code>str</code> or <code>int</code>: column name(s) or index(es)</td><td>Table without the listed columns</td></tr>
+                <tr><td><code>tbl.relabeled(old_label, new_label)</code></td><td>1. <code>str</code>: old column name · 2. <code>str</code>: new name</td><td>Table: a new table with renamed column</td></tr>
+                <tr class="d8-sheet-group"><td colspan="3">Row Operations</td></tr>
+                <tr><td><code>tbl.where(column, predicate)</code></td><td>1. <code>str</code> or <code>int</code>: column<br>2. <code>are.&lt;fn&gt;</code> predicate</td><td>Table: copy with rows where predicate is true</td></tr>
+                <tr><td><code>tbl.take(row_indices)</code></td><td><code>array</code> of ints or single <code>int</code> index</td><td>Table: copy with only rows at given indices</td></tr>
+                <tr><td><code>tbl.sort(column)</code></td><td>1. <code>str</code> or <code>int</code>: column<br>2. (Optional) <code>bool</code>: <code>descending=False</code></td><td>Table: copy with column sorted</td></tr>
+                <tr><td><code>tbl.row(row_index)</code></td><td><code>int</code>: row index</td><td><code>Row</code> object with values and labels</td></tr>
+                <tr><td><code>tbl.sample(k)</code><br><code>tbl.sample(k, with_replacement)</code></td><td>1. (Optional) <code>int</code>: sample size<br>2. (Optional) <code>bool</code>: default <code>with_replacement=True</code></td><td>Table: a new table with <code>k</code> rows</td></tr>
+                <tr class="d8-sheet-group"><td colspan="3">Data Manipulation</td></tr>
+                <tr><td><code>tbl.apply(fn)</code><br><code>tbl.apply(fn, col1, col2, ...)</code></td><td>1. <code>fn</code>: function to apply<br>2. (Optional) columns; if omitted, <code>fn</code> takes a <code>Row</code></td><td><code>array</code>: element for each row after applying <code>fn</code></td></tr>
+                <tr><td><code>tbl.group(column_or_columns, collect)</code></td><td>1. <code>str</code>/<code>int</code> or array: grouping column(s)<br>2. (Optional) aggregate function (default count)</td><td>Table with one row per group</td></tr>
+                <tr><td><code>tbl.pivot(col1, col2)</code><br><code>tbl.pivot(col1, col2, values, collect)</code></td><td>1. <code>col1</code>: pivot columns · 2. <code>col2</code>: pivot rows<br>3. (Optional) values col · 4. (Optional) collect fn</td><td>Table reshaped with <code>col1</code> as columns and <code>col2</code> as rows</td></tr>
+                <tr><td><code>tblA.join(colA, tblB, colB)</code><br><code>tblA.join(colA, tblB)</code></td><td>1. <code>colA</code> in <code>tblA</code> · 2. <code>tblB</code><br>3. (Optional) <code>colB</code> name in <code>tblB</code> if different</td><td>Table of matched rows from <code>tblA</code> and <code>tblB</code></td></tr>
+                <tr><td><code>tbl.bin(column)</code><br><code>tbl.bin(column, bins)</code></td><td>1. <code>str</code>/<code>int</code>: column<br>2. (Optional) array of bin bounds or <code>int</code> bin count</td><td>Table listing bin boundaries and counts</td></tr>
+                <tr class="d8-sheet-group"><td colspan="3">Visualization</td></tr>
+                <tr><td><code>tbl.scatter(x, y)</code><br><code>tbl.scatter(x, y, fit_line)</code></td><td>1. <code>x</code> column · 2. <code>y</code> column<br>3. (Optional) <code>fit_line=False</code></td><td>None: draws a scatter plot</td></tr>
+                <tr><td><code>tbl.plot(x)</code> / <code>tbl.plot(x, y)</code></td><td>1. <code>x</code> column · 2. (Optional) <code>y</code> column</td><td>None: draws a line plot</td></tr>
+                <tr><td><code>tbl.barh(categories)</code><br><code>tbl.barh(categories, values)</code></td><td>1. categories column · 2. (Optional) values column</td><td>None: draws a horizontal bar chart</td></tr>
+                <tr><td><code>tbl.hist(column, unit, bins, group)</code></td><td>1. values column · 2. (Optional) <code>unit</code><br>3. (Optional) <code>bins</code> · 4. (Optional) <code>group</code></td><td>None: draws a histogram</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="d8-sheet-page" id="d8-ref-p4">
+          <header class="d8-sheet-head"><span>Data C8 Reference Sheet · Page 4</span><span>Predicates, Arrays &amp; Misc Functions</span></header>
+          <section class="d8-sheet-sec">
+            <h4><code>Table.where</code> Predicates</h4>
+            <p>Any predicate can be negated with <code>not_</code>, e.g. <code>are.not_equal_to(x)</code>. Histogram bounds language follows <code>.between</code>, <code>.between_or_equal_to</code>, and <code>.strictly_between</code>.</p>
+            <div class="d8-sheet-table-wrap">
+              <table class="d8-sheet-table">
+                <thead><tr><th>Name</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code>are.equal_to(x)</code></td><td>Equal to <code>x</code></td></tr>
+                  <tr><td><code>are.above(x)</code></td><td>Greater than <code>x</code></td></tr>
+                  <tr><td><code>are.above_or_equal_to(x)</code></td><td>Greater than or equal to <code>x</code></td></tr>
+                  <tr><td><code>are.below(x)</code></td><td>Less than <code>x</code></td></tr>
+                  <tr><td><code>are.below_or_equal_to(x)</code></td><td>Less than or equal to <code>x</code></td></tr>
+                  <tr><td><code>are.between(x, y)</code></td><td>Greater than or equal to <code>x</code> and less than <code>y</code></td></tr>
+                  <tr><td><code>are.between_or_equal_to(x, y)</code></td><td>Greater than or equal to <code>x</code> and less than or equal to <code>y</code></td></tr>
+                  <tr><td><code>are.strictly_between(x, y)</code></td><td>Greater than <code>x</code> and less than <code>y</code></td></tr>
+                  <tr><td><code>are.contained_in(A)</code></td><td>Is substring of <code>A</code> (if str) or element of <code>A</code> (if array)</td></tr>
+                  <tr><td><code>are.containing(S)</code></td><td>Contains the string <code>S</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <section class="d8-sheet-sec">
+            <h4><code>array</code> Reference</h4>
+            <div class="d8-sheet-table-wrap">
+              <table class="d8-sheet-table">
+                <thead><tr><th>Name</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td><code>make_array(val1, val2, ...)</code></td><td>Makes an array with the values passed in</td></tr>
+                  <tr><td><code>np.array(obj)</code></td><td>Converts object of another type (e.g., Row object) into a numpy array</td></tr>
+                  <tr><td><code>array.item(index)</code></td><td>Returns element at index (0-based)</td></tr>
+                  <tr><td><code>max(array)</code> / <code>min(array)</code></td><td>Maximum / minimum value of an array</td></tr>
+                  <tr><td><code>sum(array)</code> / <code>len(array)</code></td><td>Sum / number of elements of an array</td></tr>
+                  <tr><td><code>percentile(p, array)</code></td><td>Returns the <em>p</em>th percentile of <code>array</code> (note: <strong>not</strong> <code>np.percentile</code>)</td></tr>
+                  <tr><td><code>abs(n)</code>, <code>np.abs(array)</code></td><td>Absolute value of a number or elementwise for an array</td></tr>
+                  <tr><td><code>np.round(n, decimals)</code> / <code>np.round(array, decimals)</code></td><td>Rounds to nearest integer or given <code>decimals</code> (negative rounds tens/hundreds/…)</td></tr>
+                  <tr><td><code>np.mean(array)</code>, <code>np.average(array)</code></td><td>Returns the mean value of an array</td></tr>
+                  <tr><td><code>np.std(array)</code></td><td>Returns the standard deviation of an array</td></tr>
+                  <tr><td><code>np.diff(array)</code></td><td>Array of length <code>len(array) - 1</code> with differences <code>a[i+1] - a[i]</code></td></tr>
+                  <tr><td><code>np.sqrt(n)</code>, <code>np.sqrt(array)</code></td><td>Square root (scalar or elementwise)</td></tr>
+                  <tr><td><code>np.arange(start, stop, step)</code> / <code>np.arange(start, stop)</code> / <code>np.arange(stop)</code></td><td>Array from <code>start</code> (inclusive) to <code>stop</code> (exclusive) with <code>step</code> (defaults: <code>start=0, step=1</code>)</td></tr>
+                  <tr><td><code>np.random.choice(array, n, replace=...)</code></td><td>Randomly draws <code>n</code> items (default 1, with replacement; <code>replace=False</code> for without replacement)</td></tr>
+                  <tr><td><code>np.count_nonzero(array)</code></td><td>Number of non-zero (or <code>True</code>) elements</td></tr>
+                  <tr><td><code>np.append(array, item)</code></td><td>Copy with single <code>item</code> appended or extended by <code>item</code> array</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <section class="d8-sheet-sec">
+            <h4>Miscellaneous Functions</h4>
+            <div class="d8-sheet-table-wrap">
+              <table class="d8-sheet-table">
+                <thead><tr><th>Name</th><th>Input</th><th>Output</th></tr></thead>
+                <tbody>
+                  <tr><td><code>sample_proportions(n, proportions)</code></td><td>1. <code>int</code>: sample size · 2. <code>array</code>: proportions summing to 1</td><td><code>array</code> of sampled proportions summing to 1</td></tr>
+                  <tr><td><code>minimize(function)</code></td><td><code>function</code>: function to minimize</td><td><code>array</code> of arguments minimizing the function</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </article>
+      </div>`;
+  }
+
   function renderReference() {
-    const sections = (R.PYTHON_REFERENCE || []).map((sec) => {
+    const hasQuery = Boolean(state.query.trim());
+    const showSheet = state.refView === 'sheet' && !hasQuery;
+    const pdfHref = 'assets/reference/Data_C8_Fall_2026_Reference_Sheet.pdf';
+    const sections = showSheet ? [] : (R.PYTHON_REFERENCE || []).map((sec) => {
       const items = sec.items.filter((it) => queryMatch(`${sec.section} ${it.sig} ${it.desc}`));
       return items.length ? { section: sec.section, items } : null;
     }).filter(Boolean);
     return `
       <div class="d8-info-bar">
-        <span>Official Data 8 Python &amp; <code>datascience</code> Reference Sheet.</span>
+        <span>Data C8 Fall 2026 Reference Sheet (all 4 pages) &amp; searchable <code>datascience</code> lookup.</span>
         <div class="d8-ch-btns">
-          <a class="btn btn-sm" href="https://data8.org/fa26/reference/" target="_blank" rel="noopener">FA26 Reference Page ↗</a>
-          <a class="btn btn-sm btn-primary" href="https://drive.google.com/file/d/1OD3ix5Ffch5vZGaJlDX6KSwc9Dfyov-D/view" target="_blank" rel="noopener">Abbreviated Exam PDF ↗</a>
+          <button type="button" class="btn btn-sm d8-ref-toggle${showSheet ? ' active' : ''}" data-d8-refview="sheet" aria-pressed="${showSheet}">Full 4-Page Sheet</button>
+          <button type="button" class="btn btn-sm d8-ref-toggle${!showSheet ? ' active' : ''}" data-d8-refview="text" aria-pressed="${!showSheet}">Searchable Quick Reference</button>
+          <a class="btn btn-sm btn-primary" href="${pdfHref}" target="_blank" rel="noopener">Open Official PDF ↗</a>
         </div>
       </div>
-      <div class="d8-ref-grid">
-        ${sections.map((sec) => `
-          <section class="d8-ref-card">
-            <h3>${esc(sec.section)}</h3>
-            <ul>
-              ${sec.items.map((it) => `<li><code>${esc(it.sig)}</code><span>${esc(it.desc)}</span></li>`).join('')}
-            </ul>
-          </section>
-        `).join('') || '<p class="d8-empty">No reference entries match your search.</p>'}
-      </div>`;
+      ${showSheet ? renderFullReferenceSheet() : `
+        <div class="d8-ref-grid">
+          ${sections.map((sec) => `
+            <section class="d8-ref-card">
+              <h3>${esc(sec.section)}</h3>
+              <ul>
+                ${sec.items.map((it) => `<li><code>${esc(it.sig)}</code><span>${esc(it.desc)}</span></li>`).join('')}
+              </ul>
+            </section>
+          `).join('') || '<p class="d8-empty">No reference entries match your search.</p>'}
+        </div>
+      `}`;
   }
 
   function renderGuidesAndExams() {
@@ -292,6 +561,23 @@ window.DATA8_RESOURCES_UI = (function () {
         if (tabBtn) { state.tab = tabBtn.dataset.d8Tab; renderBody(); return; }
         const scBtn = e.target.closest('[data-d8-scope]');
         if (scBtn) { state.scope = scBtn.dataset.d8Scope; renderBody(); return; }
+        const refBtn = e.target.closest('[data-d8-refview]');
+        if (refBtn) {
+          state.refView = refBtn.dataset.d8Refview;
+          if (state.refView === 'sheet' && state.query.trim()) {
+            state.query = '';
+            const searchInput = modalEl.querySelector('#d8-search');
+            if (searchInput) searchInput.value = '';
+          }
+          renderBody();
+          return;
+        }
+        const pageBtn = e.target.closest('[data-d8-sheet-page]');
+        if (pageBtn) {
+          const targetPage = modalEl.querySelector(`#d8-ref-p${pageBtn.dataset.d8SheetPage}`);
+          if (targetPage) targetPage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
         const chBtn = e.target.closest('[data-d8-toggle-ch]');
         if (chBtn) {
           const num = chBtn.dataset.d8ToggleCh;
@@ -369,6 +655,29 @@ window.DATA8_RESOURCES_UI = (function () {
   }
 
   window.addEventListener('hashchange', handleHash);
+
+  function ensureRefFab() {
+    if (!document.body || document.querySelector('.d8-ref-fab')) return;
+    const fab = document.createElement('button');
+    fab.type = 'button';
+    fab.className = 'd8-ref-fab';
+    fab.dataset.d8Open = 'reference';
+    fab.title = 'Open Data C8 Fall 2026 Reference Sheet (Alt+R)';
+    fab.setAttribute('aria-label', 'Open Data C8 Fall 2026 Reference Sheet');
+    fab.textContent = '📄 Reference Sheet';
+    document.body.appendChild(fab);
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.altKey && !e.ctrlKey && !e.metaKey && e.key && e.key.toLowerCase() === 'r') {
+      e.preventDefault();
+      if (modalEl && state.tab === 'reference') close();
+      else open('reference');
+    }
+  });
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ensureRefFab);
+  else ensureRefFab();
 
   return { open, close, problemResourcesHTML, handleHash };
 })();

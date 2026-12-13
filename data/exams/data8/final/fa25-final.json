@@ -22,7 +22,12 @@
       "number": "2",
       "title": "Regression Warmup",
       "points": 6,
-      "intro": "Three scatter plots:\n• **Plot A**: Symmetric U-shaped parabola (`y ≈ x^2`, `x` from `-10` to `10`).\n• **Plot B**: Downward-sloping linear cloud (`r ≈ -0.75`, `x` from `0` to `100`, `y` from `100` down to `20`).\n• **Plot C**: Upward-sloping linear trend with a mild sine wave (`r ≈ +0.75`).\n\nResidual plots:\n• **Residual 1**: U-shaped curve from `+60` down to `-30` back to `+60`.\n• **Residual 2**: Random horizontal cloud centered at `0` between `-30` and `+30`.\n• **Residual 3**: Wave centered around `-15` (never crosses `0`)."
+      "intro": "Three scatter plots:\n• **Plot A**: Symmetric U-shaped parabola (`y ≈ x^2`, `x` from `-10` to `10`).\n• **Plot B**: Downward-sloping linear cloud (`r ≈ -0.75`, `x` from `0` to `100`, `y` from `100` down to `20`).\n• **Plot C**: Upward-sloping linear trend with a mild sine wave (`r ≈ +0.75`).\n\nResidual plots:\n• **Residual 1**: U-shaped curve from `+60` down to `-30` back to `+60`.\n• **Residual 2**: Random horizontal cloud centered at `0` between `-30` and `+30`.\n• **Residual 3**: Wave centered around `-15` (never crosses `0`).",
+      "illustration": {
+        "src": "assets/figures/fa25-final-2.png",
+        "alt": "Six-panel grid showing Scatter Plots A, B, C (top row) and Residual Plots 1, 2, 3 (bottom row).",
+        "caption": "Fall 2025 Final Q2: Scatter Plots A–C and candidate Residual Plots 1–3."
+      }
     },
     "fa25f-3": {
       "exam": "fa25-final",
@@ -30,7 +35,7 @@
       "title": "OSki Trip",
       "points": 16,
       "intro": "Table `availability` has `Weekend`, `Month`, `Desired Location`. Table `hotels` has `Hotel`, `Date`, `Price ($)`, `Rating`, `Location`.",
-      "code": "from datascience import *\nimport numpy as np\n\navailability = Table().with_columns(\n    'Weekend', make_array('25-12-12', '25-12-19', '26-01-09'),\n    'Month', make_array('December', 'December', 'January'),\n    'Desired Location', make_array('Mammoth', 'Heavenly', 'Heavenly')\n)\nhotels = Table().with_columns(\n    'Hotel', make_array(\"Oski's Snow Lodge\", 'Golden Bear Cabin', 'Snowy Wonderland'),\n    'Date', make_array('25-12-19', '25-12-19', '25-12-19'),\n    'Price ($)', make_array(350, 150, 800),\n    'Rating', make_array(4.7, 4.3, 2.2),\n    'Location', make_array('Heavenly', 'Heavenly', 'Palisades')\n)\n\npossible_hotels = availability.⟦b1⟧\navailable_hotels = ⟦b2⟧.with_column('Matching Dates', ⟦b3⟧)\nfinal_options = available_hotels.where('Matching Dates', True).select('Hotel', 'Weekend', 'Location', 'Price ($)', 'Rating')\n\nselected_hotel = final_options.⟦c1⟧.sort('Rating', descending=True).sort('Weekend').column('Hotel').item(0)\nprint('Selected hotel:', selected_hotel)"
+      "code": "from datascience import *\nimport numpy as np\n\navailability = Table().with_columns(\n    'Weekend', make_array('25-12-12', '25-12-19', '26-01-09'),\n    'Month', make_array('December', 'December', 'January'),\n    'Desired Location', make_array('Mammoth', 'Heavenly', 'Heavenly')\n)\nhotels = Table().with_columns(\n    'Hotel', make_array(\"Oski's Snow Lodge\", 'Golden Bear Cabin', 'Snowy Wonderland'),\n    'Date', make_array('25-12-19', '25-12-19', '25-12-19'),\n    'Price ($)', make_array(350, 150, 800),\n    'Rating', make_array(4.7, 4.3, 2.2),\n    'Location', make_array('Heavenly', 'Heavenly', 'Palisades')\n)\n\npossible_hotels = availability.⟦b1⟧\navailable_hotels = ⟦b2⟧.with_column('Matching Dates', ⟦b3⟧)\nfinal_options = available_hotels.⟦b4⟧.⟦b5⟧\n\nselected_hotel = final_options.⟦c1⟧.⟦c2⟧.⟦c3⟧.⟦c4⟧.item(0)\nprint('Selected hotel:', selected_hotel)\n\n# Part (d): average hotel price over dates\n# filtered_hotels.⟦d1⟧.⟦d2⟧"
     },
     "fa25f-4": {
       "exam": "fa25-final",
@@ -38,14 +43,14 @@
       "title": "Dylan's Bikes",
       "points": 18,
       "intro": "Dylan collects a random sample of `100` Berkeley bike ride durations in a 1-column table `trips` to test whether the mean trip duration in Berkeley differs from the national mean of `20` minutes.",
-      "code": "from datascience import *\nimport numpy as np\n\ntrips = Table().with_column('Duration', np.linspace(5, 25, 100))\ntrip_means = ⟦a1⟧\nfor i in np.arange(1000):\n    simulated_trips = trips.⟦a2⟧\n    one_mean = np.mean(simulated_trips.column(0))\n    ⟦a3⟧\n\nprint('5th, 95th pct:', round(percentile(5, trip_means), 2), round(percentile(95, trip_means), 2))"
+      "code": "from datascience import *\nimport numpy as np\n\ntrips = Table().with_column('Duration', np.linspace(5, 25, 100))\ntrip_means = ⟦a1⟧\nfor i in np.arange(10000):\n    simulated_trips = ⟦a1b⟧.⟦a2⟧\n    one_mean = np.mean(⟦a2b⟧.⟦a2c⟧)\n    ⟦a3⟧\n\n⟦a4⟧.⟦a5⟧.⟦a6⟧\nprint('5th, 95th pct:', round(percentile(5, trip_means), 2), round(percentile(95, trip_means), 2))"
     },
     "fa25f-5": {
       "exam": "fa25-final",
       "number": "5",
       "title": "KPop Demon Hunters (Multiple Regression)",
       "points": 18,
-      "intro": "Table `shows` predicts `Honmoon Strength (%)` from `Tickets Sold`, `Ramen Eaten`, and `Demons Slayed` using multiple linear regression:\n`Honmoon Strength (%) = a * Tickets Sold + b * Ramen Eaten + c * Demons Slayed + d`.",
+      "intro": "Table `shows` predicts `Honmoon Strength (%)` from `Tickets Sold` (20,000–85,000, positive linear scatter with Honmoon Strength 20–95%), `Ramen Eaten`, and `Demons Slayed` using linear regression:\n`Honmoon Strength (%) = a * Tickets Sold + b * Ramen Eaten + c * Demons Slayed + d`.",
       "code": "import numpy as np\nfrom datascience import *\n\ntest = Table().with_column('Honmoon Strength (%)', make_array(53.0, 59.0, 73.4))\npredictions = make_array(51.0, 61.0, 72.4)\nrmse = ⟦c3⟧\nprint('RMSE:', round(rmse, 4))"
     },
     "fa25f-6": {
@@ -53,8 +58,8 @@
       "number": "6",
       "title": "Gob Ears! (k-NN Classification)",
       "points": 18,
-      "intro": "Table `go_bears` (`100` past Big Games: `69` Cal wins, `31` Stanford wins) has columns `Winner`, `Temperature`, `Oski Sightings`, and `Cal Score`.",
-      "code": "import numpy as np\nfrom datascience import *\n\ngo_bears = Table().with_columns(\n    'Winner', make_array('Stanford', 'Cal', 'Cal', 'Cal', 'Stanford'),\n    'Temperature', make_array(80.6, 50.8, 50.2, 58.8, 71.4),\n    'Oski Sightings', make_array(26, 46, 44, 43, 28),\n    'Cal Score', make_array(12, 35, 40, 24, 21)\n)\n\ndef distance(p1, p2, row):\n    arr = np.array(row)\n    v1 = arr.item(0)\n    v2 = arr.item(1)\n    distances = ⟦c⟧\n    return distances\n\ndef predict(p1, p2, new_row, label, k):\n    distances = distance(p1, p2, new_row)\n    tbl_with_distances = go_bears.with_column('Distance', distances)\n    top_k_neighbors = tbl_with_distances.⟦d1⟧\n    result = top_k_neighbors.group(label).sort('count', descending=True).column(label).item(0)\n    return result\n\nprint('Prediction:', predict(go_bears.column('Temperature'), go_bears.column('Oski Sightings'), make_array(62.0, 30), 'Winner', 3))"
+      "intro": "Table `go_bears` (`100` past Big Games: `69` Cal wins, `31` Stanford wins) has columns `Winner`, `Temperature`, `Oski Sightings`, and `Cal Score`.\n\nFor part (a), Miriam plots `Temperature` vs. `Oski Sightings` and marks the current game as a star near `(76, 43)`: its 5 nearest neighbors are predominantly **Stanford** points (crimson triangles), while extending to the 15 nearest neighbors pulls in the larger upper-left **Cal** cluster (blue circles).",
+      "code": "import numpy as np\nfrom datascience import *\n\ngo_bears = Table().with_columns(\n    'Winner', make_array('Stanford', 'Cal', 'Cal', 'Cal', 'Stanford'),\n    'Temperature', make_array(80.6, 50.8, 50.2, 58.8, 71.4),\n    'Oski Sightings', make_array(26, 46, 44, 43, 28),\n    'Cal Score', make_array(12, 35, 40, 24, 21)\n)\n\ndef distance(p1, p2, row):\n    arr = np.array(row)\n    v1 = arr.item(0)\n    v2 = arr.item(1)\n    distances = ⟦c⟧\n    return distances\n\ndef predict(p1, p2, new_row, label, k):\n    distances = ⟦d0⟧\n    tbl_with_distances = go_bears.with_column('Distance', distances)\n    top_k_neighbors = tbl_with_distances.⟦d1⟧\n    result = top_k_neighbors.⟦d2⟧.⟦d3⟧.⟦d4⟧.item(0)\n    return result"
     },
     "fa25f-7": {
       "exam": "fa25-final",
@@ -70,7 +75,9 @@
       "problem": "fa25f-1",
       "label": "(a)",
       "points": 4,
-      "topics": ["expressions"],
+      "topics": [
+        "expressions"
+      ],
       "difficulty": "easy",
       "type": "short_answer",
       "prompt": "What does `np.average(make_array(True, False))` output?"
@@ -80,7 +87,9 @@
       "problem": "fa25f-1",
       "label": "(b) i.",
       "points": 2,
-      "topics": ["hypothesis-ab"],
+      "topics": [
+        "hypothesis-ab"
+      ],
       "difficulty": "medium",
       "type": "multi_select",
       "prompt": "Null: The coin is fair. Alternative: The coin is biased towards **tails**. Select all appropriate test statistics.",
@@ -98,29 +107,84 @@
       "problem": "fa25f-1",
       "label": "(b) ii.",
       "points": 1,
-      "topics": ["hypothesis-ab"],
+      "topics": [
+        "hypothesis-ab"
+      ],
       "difficulty": "easy",
       "type": "single_choice",
       "prompt": "Null: The 6-sided die is fair. Alternative: The die is **not fair**. Which test statistic is appropriate?",
-      "choices": ["TVD", "Proportion of 1's", "Sum of the dice rolls", "Average of the dice rolls"]
+      "choices": [
+        "TVD",
+        "Proportion of 1's",
+        "Sum of the dice rolls",
+        "Average of the dice rolls"
+      ]
+    },
+    {
+      "id": "fa25f-1b-3",
+      "problem": "fa25f-1",
+      "label": "(b) iii.",
+      "points": 1,
+      "topics": [
+        "hypothesis-ab"
+      ],
+      "difficulty": "medium",
+      "type": "multi_select",
+      "prompt": "Null: The coin is fair. Alternative: The coin is **not fair**. Select **all** appropriate test statistics.",
+      "choices": [
+        "TVD",
+        "number of heads",
+        "number of tails",
+        "number of heads - expected number of heads",
+        "expected number of heads - number of heads",
+        "|number of heads - expected number of heads|"
+      ]
     },
     {
       "id": "fa25f-1c",
       "problem": "fa25f-1",
       "label": "(c)",
       "points": 2,
-      "topics": ["normal-clt"],
+      "topics": [
+        "normal-clt"
+      ],
       "difficulty": "easy",
       "type": "single_choice",
       "prompt": "Plant heights have mean `170` cm and SD `10` cm. What is the **minimum** percentage of plants with heights between `150` cm and `190` cm?",
-      "choices": ["50%", "68%", "75%", "95%", "Not enough information"]
+      "choices": [
+        "50%",
+        "68%",
+        "75%",
+        "95%",
+        "Not enough information"
+      ]
+    },
+    {
+      "id": "fa25f-1d-0",
+      "problem": "fa25f-1",
+      "label": "(d) i.",
+      "points": 1,
+      "topics": [
+        "functions-groups"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "What is the name of this kind of cross-classified table (`Lecture Score` rows × `Regular Lab` / `Self-Service Lab` columns)?",
+      "choices": [
+        "Grouped table",
+        "Pivot table",
+        "Histogram bin table",
+        "Joined table"
+      ]
     },
     {
       "id": "fa25f-1d-1",
       "problem": "fa25f-1",
-      "label": "(d) i.",
+      "label": "(d) ii.",
       "points": 1,
-      "topics": ["functions-groups"],
+      "topics": [
+        "functions-groups"
+      ],
       "difficulty": "easy",
       "type": "short_answer",
       "prompt": "How many **rows** were in the original table used to construct the cross-classified feedback pivot table?"
@@ -128,74 +192,150 @@
     {
       "id": "fa25f-1d-2",
       "problem": "fa25f-1",
-      "label": "(d) ii.",
+      "label": "(d) iii.",
       "points": 1,
-      "topics": ["functions-groups"],
+      "topics": [
+        "functions-groups"
+      ],
       "difficulty": "easy",
       "type": "short_answer",
       "prompt": "How many **columns** were in the original table used to construct that pivot table?"
+    },
+    {
+      "id": "fa25f-1e",
+      "problem": "fa25f-1",
+      "label": "(e)",
+      "points": 3,
+      "topics": [
+        "causality",
+        "sampling"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "UCSF researchers wrote of their 10,280-adolescent survey: \"The large, diverse, and population-based sample is a major strength, which gives the study great external validity.\" What facet of data science does this allude to?",
+      "choices": [
+        "Exploration",
+        "Inference",
+        "Prediction"
+      ]
+    },
+    {
+      "id": "fa25f-1f",
+      "problem": "fa25f-1",
+      "label": "(f)",
+      "points": 3,
+      "topics": [
+        "causality"
+      ],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "In what case is it appropriate to establish **causality** from an observational study?",
+      "choices": [
+        "Whenever the sample size is at least 10,000 participants.",
+        "When we verify there are few or no systematic differences (confounding factors) between the treatment and control groups other than the treatment itself.",
+        "Whenever the p-value from a permutation test is below 0.05.",
+        "Never — observational studies cannot ever inform causal reasoning under any circumstances."
+      ]
     },
     {
       "id": "fa25f-2a-1",
       "problem": "fa25f-2",
       "label": "(a) i.",
       "points": 1,
-      "topics": ["residuals-inference"],
+      "topics": [
+        "residuals-inference"
+      ],
       "difficulty": "easy",
       "type": "single_choice",
       "prompt": "Residual 1 (U-shaped curve centered around 0) matches which scatter plot?",
-      "choices": ["A (parabola)", "B (negative linear)", "C (upward linear + wave)", "Invalid"]
+      "choices": [
+        "A (parabola)",
+        "B (negative linear)",
+        "C (upward linear + wave)",
+        "Invalid"
+      ]
     },
     {
       "id": "fa25f-2a-2",
       "problem": "fa25f-2",
       "label": "(a) ii.",
       "points": 1,
-      "topics": ["residuals-inference"],
+      "topics": [
+        "residuals-inference"
+      ],
       "difficulty": "easy",
       "type": "single_choice",
       "prompt": "Residual 2 (random cloud centered at 0) matches which scatter plot?",
-      "choices": ["A (parabola)", "B (negative linear)", "C (upward linear + wave)", "Invalid"]
+      "choices": [
+        "A (parabola)",
+        "B (negative linear)",
+        "C (upward linear + wave)",
+        "Invalid"
+      ]
     },
     {
       "id": "fa25f-2a-3",
       "problem": "fa25f-2",
       "label": "(a) iii.",
       "points": 1,
-      "topics": ["residuals-inference"],
+      "topics": [
+        "residuals-inference"
+      ],
       "difficulty": "medium",
       "type": "single_choice",
       "prompt": "Residual 3 (wave centered around `-15`, never crossing 0) matches which scatter plot?",
-      "choices": ["A (parabola)", "B (negative linear)", "C (upward linear + wave)", "Invalid"]
+      "choices": [
+        "A (parabola)",
+        "B (negative linear)",
+        "C (upward linear + wave)",
+        "Invalid"
+      ]
     },
     {
       "id": "fa25f-2b",
       "problem": "fa25f-2",
       "label": "(b)",
       "points": 2,
-      "topics": ["regression", "residuals-inference"],
+      "topics": [
+        "regression",
+        "residuals-inference"
+      ],
       "difficulty": "easy",
       "type": "multi_select",
       "prompt": "For which of the three scatter plots (`A`, `B`, `C`) is linear regression appropriate? Select all that apply.",
-      "choices": ["A (parabola)", "B (negative linear cloud)", "C (upward linear + wave)"]
+      "choices": [
+        "A (parabola)",
+        "B (negative linear cloud)",
+        "C (upward linear + wave)"
+      ]
     },
     {
       "id": "fa25f-2c",
       "problem": "fa25f-2",
       "label": "(c)",
       "points": 1,
-      "topics": ["regression"],
+      "topics": [
+        "regression"
+      ],
       "difficulty": "easy",
       "type": "single_choice",
       "prompt": "What is the approximate correlation coefficient `r` for Plot A (symmetric U-shaped parabola)?",
-      "choices": ["-1", "-0.75", "0", "0.75", "1"]
+      "choices": [
+        "-1",
+        "-0.75",
+        "0",
+        "0.75",
+        "1"
+      ]
     },
     {
       "id": "fa25f-3a",
       "problem": "fa25f-3",
       "label": "(a)",
       "points": 3,
-      "topics": ["functions-groups"],
+      "topics": [
+        "functions-groups"
+      ],
       "difficulty": "medium",
       "type": "multi_select",
       "mono": true,
@@ -213,7 +353,9 @@
       "problem": "fa25f-3",
       "label": "(b) i.",
       "points": 2,
-      "topics": ["functions-groups"],
+      "topics": [
+        "functions-groups"
+      ],
       "difficulty": "medium",
       "type": "short_answer",
       "blank": "b1",
@@ -223,8 +365,10 @@
       "id": "fa25f-3b-2",
       "problem": "fa25f-3",
       "label": "(b) ii.",
-      "points": 1,
-      "topics": ["tables"],
+      "points": 0.5,
+      "topics": [
+        "tables"
+      ],
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "b2",
@@ -235,62 +379,319 @@
       "problem": "fa25f-3",
       "label": "(b) iii.",
       "points": 2,
-      "topics": ["expressions", "tables"],
+      "topics": [
+        "expressions",
+        "tables"
+      ],
       "difficulty": "medium",
       "type": "short_answer",
       "blank": "b3",
       "prompt": "Fill in `[b3]` to create the `'Matching Dates'` boolean column."
     },
     {
+      "id": "fa25f-3b-4",
+      "problem": "fa25f-3",
+      "label": "(b) iv.",
+      "points": 0.5,
+      "topics": [
+        "tables"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "b4",
+      "prompt": "Fill in `[b4]` to filter `available_hotels` to rows where dates match (`Matching Dates == True`)."
+    },
+    {
+      "id": "fa25f-3b-5",
+      "problem": "fa25f-3",
+      "label": "(b) v.",
+      "points": 1,
+      "topics": [
+        "tables"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "b5",
+      "prompt": "Fill in `[b5]` to select `Hotel`, `Weekend`, `Location`, `Price ($)`, and `Rating` in that order."
+    },
+    {
       "id": "fa25f-3c",
       "problem": "fa25f-3",
-      "label": "(c)",
-      "points": 2,
-      "topics": ["tables"],
+      "label": "(c) i.",
+      "points": 0.5,
+      "topics": [
+        "tables"
+      ],
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "c1",
       "prompt": "Fill in `[c1]` to enforce the club's budget of at most `$750`."
     },
     {
+      "id": "fa25f-3c-2",
+      "problem": "fa25f-3",
+      "label": "(c) ii.",
+      "points": 0.5,
+      "topics": [
+        "tables"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "c2",
+      "prompt": "Fill in `[c2]` to sort by highest rating first."
+    },
+    {
+      "id": "fa25f-3c-3",
+      "problem": "fa25f-3",
+      "label": "(c) iii.",
+      "points": 0.5,
+      "topics": [
+        "tables"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "c3",
+      "prompt": "Fill in `[c3]` to sort by earliest available weekend."
+    },
+    {
+      "id": "fa25f-3c-4",
+      "problem": "fa25f-3",
+      "label": "(c) iv.",
+      "points": 0.5,
+      "topics": [
+        "tables"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "c4",
+      "prompt": "Fill in `[c4]` to extract the `'Hotel'` column array before `.item(0)`."
+    },
+    {
+      "id": "fa25f-3d-1",
+      "problem": "fa25f-3",
+      "label": "(d) i.",
+      "points": 1,
+      "topics": [
+        "functions-groups"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "blank": "d1",
+      "prompt": "Fill in `[d1]` on `filtered_hotels` to compute the average hotel price for each `'Date'`."
+    },
+    {
+      "id": "fa25f-3d-2",
+      "problem": "fa25f-3",
+      "label": "(d) ii.",
+      "points": 1,
+      "topics": [
+        "viz"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "d2",
+      "prompt": "Fill in `[d2]` to plot how the average price changes over the weekend dates."
+    },
+    {
+      "id": "fa25f-3e-1a",
+      "problem": "fa25f-3",
+      "label": "(e) i.1",
+      "points": 0.5,
+      "topics": [
+        "tables"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Which table is most appropriate to visualize the distribution of the ratings of **all** the hotels?",
+      "choices": [
+        "availability",
+        "hotels",
+        "final_options"
+      ]
+    },
+    {
+      "id": "fa25f-3e-1b",
+      "problem": "fa25f-3",
+      "label": "(e) i.2",
+      "points": 1,
+      "topics": [
+        "viz"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Which visualization is most appropriate for the distribution of all hotel ratings?",
+      "choices": [
+        "Line Plot",
+        "Scatter Plot",
+        "Bar Chart",
+        "Histogram",
+        "Overlaid Bar Chart",
+        "Overlaid Histogram"
+      ]
+    },
+    {
+      "id": "fa25f-3e-2a",
+      "problem": "fa25f-3",
+      "label": "(e) ii.1",
+      "points": 0.5,
+      "topics": [
+        "tables"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Which table is most appropriate to visualize the distribution of desired locations for each month?",
+      "choices": [
+        "availability",
+        "hotels",
+        "final_options"
+      ]
+    },
+    {
+      "id": "fa25f-3e-2b",
+      "problem": "fa25f-3",
+      "label": "(e) ii.2",
+      "points": 1,
+      "topics": [
+        "viz"
+      ],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "Which visualization is most appropriate to compare the distribution of desired locations across months?",
+      "choices": [
+        "Line Plot",
+        "Scatter Plot",
+        "Bar Chart",
+        "Histogram",
+        "Overlaid Bar Chart",
+        "Overlaid Histogram"
+      ]
+    },
+    {
       "id": "fa25f-4a-1",
       "problem": "fa25f-4",
       "label": "(a) i.",
       "points": 2,
-      "topics": ["expressions"],
+      "topics": [
+        "expressions"
+      ],
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "a1",
       "prompt": "Fill in `[a1]` to initialize `trip_means`."
     },
     {
-      "id": "fa25f-4a-2",
+      "id": "fa25f-4a-1b",
       "problem": "fa25f-4",
       "label": "(a) ii.",
-      "points": 1,
-      "topics": ["bootstrap-ci"],
+      "points": 0.5,
+      "topics": [
+        "bootstrap-ci"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "a1b",
+      "prompt": "Fill in `[a1b]` with the original sample table being resampled."
+    },
+    {
+      "id": "fa25f-4a-2",
+      "problem": "fa25f-4",
+      "label": "(a) iii.",
+      "points": 0.5,
+      "topics": [
+        "bootstrap-ci"
+      ],
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "a2",
       "prompt": "Fill in `[a2]` to take one bootstrap resample of `trips`."
     },
     {
+      "id": "fa25f-4a-2b",
+      "problem": "fa25f-4",
+      "label": "(a) iv.",
+      "points": 0.5,
+      "topics": [
+        "bootstrap-ci"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "a2b",
+      "prompt": "Fill in `[a2b]` inside `np.mean(...)` with the resampled table variable."
+    },
+    {
+      "id": "fa25f-4a-2c",
+      "problem": "fa25f-4",
+      "label": "(a) v.",
+      "points": 0.5,
+      "topics": [
+        "tables"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "a2c",
+      "prompt": "Fill in `[a2c]` to extract the duration array from `simulated_trips`."
+    },
+    {
       "id": "fa25f-4a-3",
       "problem": "fa25f-4",
-      "label": "(a) iii.",
+      "label": "(a) vi.",
       "points": 2,
-      "topics": ["iteration-chance", "bootstrap-ci"],
+      "topics": [
+        "iteration-chance",
+        "bootstrap-ci"
+      ],
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "a3",
       "prompt": "Fill in `[a3]` to record `one_mean` into `trip_means`."
     },
     {
+      "id": "fa25f-4a-4",
+      "problem": "fa25f-4",
+      "label": "(a) vii.",
+      "points": 0.5,
+      "topics": [
+        "tables"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "a4",
+      "prompt": "Fill in `[a4]` to start constructing a new empty Table for plotting."
+    },
+    {
+      "id": "fa25f-4a-5",
+      "problem": "fa25f-4",
+      "label": "(a) viii.",
+      "points": 0.5,
+      "topics": [
+        "tables"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "a5",
+      "prompt": "Fill in `[a5]` to add column `\"means\"` containing `trip_means`."
+    },
+    {
+      "id": "fa25f-4a-6",
+      "problem": "fa25f-4",
+      "label": "(a) ix.",
+      "points": 2,
+      "topics": [
+        "viz"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "a6",
+      "prompt": "Fill in `[a6]` to draw the empirical histogram of `trip_means`."
+    },
+    {
       "id": "fa25f-4b-1",
       "problem": "fa25f-4",
       "label": "(b) i.",
       "points": 4,
-      "topics": ["bootstrap-ci"],
+      "topics": [
+        "bootstrap-ci"
+      ],
       "difficulty": "hard",
       "type": "multi_select",
       "prompt": "The 5th percentile of `trip_means` is `4.7` and the 95th percentile is `18.5`. Select all true statements.",
@@ -306,7 +707,10 @@
       "problem": "fa25f-4",
       "label": "(b) ii.",
       "points": 2,
-      "topics": ["bootstrap-ci", "hypothesis-ab"],
+      "topics": [
+        "bootstrap-ci",
+        "hypothesis-ab"
+      ],
       "difficulty": "hard",
       "type": "single_choice",
       "prompt": "Dylan tests `H0: mean = 20` vs `HA: mean != 20` at a 5% p-value cutoff. Given `[4.7, 18.5]` is a **90%** CI (not 95%), what can he conclude at the 5% cutoff?",
@@ -317,55 +721,266 @@
       ]
     },
     {
+      "id": "fa25f-4c-1",
+      "problem": "fa25f-4",
+      "label": "(c) i.",
+      "points": 1,
+      "topics": [
+        "bootstrap-ci"
+      ],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "True or False: The confidence level refers to the probability that a previously generated confidence interval contains the true parameter.",
+      "choices": [
+        "True",
+        "False"
+      ]
+    },
+    {
+      "id": "fa25f-4c-2",
+      "problem": "fa25f-4",
+      "label": "(c) ii.",
+      "points": 1,
+      "topics": [
+        "bootstrap-ci"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "True or False: The larger the sample size, the larger the width of the confidence interval.",
+      "choices": [
+        "True",
+        "False"
+      ]
+    },
+    {
+      "id": "fa25f-4c-3",
+      "problem": "fa25f-4",
+      "label": "(c) iii.",
+      "points": 1,
+      "topics": [
+        "bootstrap-ci"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "True or False: The larger the confidence level, the larger the width of the confidence interval.",
+      "choices": [
+        "True",
+        "False"
+      ]
+    },
+    {
+      "id": "fa25f-5a-1",
+      "problem": "fa25f-5",
+      "label": "(a) i.",
+      "points": 2,
+      "topics": [
+        "regression"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "True or False: A regression line appears appropriate to fit to the `Tickets Sold` vs. `Honmoon Strength (%)` scatter plot.",
+      "choices": [
+        "True",
+        "False"
+      ]
+    },
+    {
+      "id": "fa25f-5a-2",
+      "problem": "fa25f-5",
+      "label": "(a) ii.",
+      "points": 1,
+      "topics": [
+        "regression"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "True or False: It would be appropriate to predict the approximate `Honmoon Strength (%)` for a show that sold `100,000` tickets.",
+      "choices": [
+        "True",
+        "False"
+      ]
+    },
+    {
+      "id": "fa25f-5a-3",
+      "problem": "fa25f-5",
+      "label": "(a) iii.",
+      "points": 1,
+      "topics": [
+        "regression"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "True or False: Using the average number of `Tickets Sold` as an input, the regression line will predict the average percentage of `Honmoon Strength`.",
+      "choices": [
+        "True",
+        "False"
+      ]
+    },
+    {
       "id": "fa25f-5b-1",
       "problem": "fa25f-5",
       "label": "(b) i.",
-      "points": 2,
-      "topics": ["regression"],
+      "points": 1,
+      "topics": [
+        "regression"
+      ],
       "difficulty": "medium",
       "type": "multi_select",
-      "prompt": "Select all quantities needed to obtain the **slope** of the regression line in original units (`A: r`, `D: SD_x`, `E: SD_y`, `F: mean_x`, `G: mean_y`).",
-      "choices": ["Correlation Coefficient r", "SD of Tickets Sold", "SD of Honmoon Strength", "Mean of Tickets Sold", "Mean of Honmoon Strength"]
+      "prompt": "Select **all** quantities needed to obtain the **slope** of the regression line in original units.",
+      "choices": [
+        "Correlation Coefficient r",
+        "SD of Tickets Sold",
+        "SD of Honmoon Strength",
+        "Mean of Tickets Sold",
+        "Mean of Honmoon Strength"
+      ]
+    },
+    {
+      "id": "fa25f-5b-1b",
+      "problem": "fa25f-5",
+      "label": "(b) ii.",
+      "points": 1,
+      "topics": [
+        "regression"
+      ],
+      "difficulty": "medium",
+      "type": "multi_select",
+      "prompt": "Select **all** quantities needed to compute the **intercept** of the regression line in original units (`mean_y - slope * mean_x`).",
+      "choices": [
+        "Correlation Coefficient r",
+        "SD of Tickets Sold",
+        "SD of Honmoon Strength",
+        "Mean of Tickets Sold",
+        "Mean of Honmoon Strength"
+      ]
+    },
+    {
+      "id": "fa25f-5b-1c",
+      "problem": "fa25f-5",
+      "label": "(b) iii.",
+      "points": 1,
+      "topics": [
+        "regression"
+      ],
+      "difficulty": "easy",
+      "type": "multi_select",
+      "prompt": "Select **all** quantities needed for the **slope** of the regression line in **standard units**.",
+      "choices": [
+        "Correlation Coefficient r",
+        "SD of Tickets Sold",
+        "SD of Honmoon Strength",
+        "Mean of Tickets Sold",
+        "Mean of Honmoon Strength",
+        "None of the above"
+      ]
     },
     {
       "id": "fa25f-5b-2",
       "problem": "fa25f-5",
-      "label": "(b) ii.",
-      "points": 2,
-      "topics": ["regression"],
+      "label": "(b) iv.",
+      "points": 1,
+      "topics": [
+        "regression"
+      ],
       "difficulty": "medium",
       "type": "single_choice",
-      "prompt": "What is the **intercept** of any least-squares regression line in **standard units**?",
-      "choices": ["r", "1", "0", "mean_y - slope * mean_x"]
+      "prompt": "What is the **intercept** of any least-squares regression line in **standard units** (`None` of the listed quantities needed because it is always constant)?",
+      "choices": [
+        "r",
+        "1",
+        "0 (None of the quantities are needed)",
+        "mean_y - slope * mean_x"
+      ]
+    },
+    {
+      "id": "fa25f-5c-1",
+      "problem": "fa25f-5",
+      "label": "(c) i.",
+      "points": 3,
+      "topics": [
+        "regression"
+      ],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "In `Honmoon Strength (%) = a * Tickets Sold + b * Ramen Eaten + c * Demons Slayed + d`, select the correct interpretation of `b`.",
+      "choices": [
+        "Eating one additional cup of ramen causes Honmoon Strength to increase by b percentage points.",
+        "One more cup of ramen eaten is associated with an expected increase of b percentage points in Honmoon Strength, holding Tickets Sold and Demons Slayed constant.",
+        "b is the exact percentage of Honmoon Strength when 0 ramen cups are eaten.",
+        "Increasing Honmoon Strength by 1% causes b more ramen cups to be eaten."
+      ]
     },
     {
       "id": "fa25f-5c-2",
       "problem": "fa25f-5",
       "label": "(c) ii.",
       "points": 5,
-      "topics": ["classification", "regression"],
+      "topics": [
+        "classification",
+        "regression"
+      ],
       "difficulty": "medium",
       "type": "single_choice",
       "prompt": "Tim splits `shows` into `train` and `test`. Which set should `minimize` use to find the regression weights?",
-      "choices": ["The entire shows table", "train", "test"]
+      "choices": [
+        "The entire shows table",
+        "train",
+        "test"
+      ]
     },
     {
       "id": "fa25f-5c-3",
       "problem": "fa25f-5",
       "label": "(c) iii.",
       "points": 2,
-      "topics": ["residuals-inference"],
+      "topics": [
+        "residuals-inference"
+      ],
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "c3",
       "prompt": "Fill in `[c3]` to compute RMSE between `predictions` and `test`'s `'Honmoon Strength (%)'`."
     },
     {
+      "id": "fa25f-6a-1",
+      "problem": "fa25f-6",
+      "label": "(a) i.",
+      "points": 2,
+      "topics": [
+        "classification"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Based on the `go_bears` scatter plot described in the problem (`(76, 43)` star), what is the predicted winner for `k = 5`?",
+      "choices": [
+        "Cal",
+        "Stanford"
+      ]
+    },
+    {
+      "id": "fa25f-6a-2",
+      "problem": "fa25f-6",
+      "label": "(a) ii.",
+      "points": 2,
+      "topics": [
+        "classification"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Based on the `go_bears` scatter plot, what is the predicted winner for `k = 15`?",
+      "choices": [
+        "Cal",
+        "Stanford"
+      ]
+    },
+    {
       "id": "fa25f-6b",
       "problem": "fa25f-6",
       "label": "(b)",
       "points": 2,
-      "topics": ["classification"],
+      "topics": [
+        "classification"
+      ],
       "difficulty": "hard",
       "type": "short_answer",
       "prompt": "In `go_bears` (`69` Cal wins, `31` Stanford wins), what is the **minimum** value of `k` that guarantees a k-NN classifier *always* classifies the winner as `Cal`?"
@@ -375,40 +990,118 @@
       "problem": "fa25f-6",
       "label": "(c)",
       "points": 4,
-      "topics": ["classification"],
+      "topics": [
+        "classification"
+      ],
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "c",
       "prompt": "Fill in `[c]` in `distance(p1, p2, row)` to return an array of Euclidean distances."
     },
     {
+      "id": "fa25f-6d-0",
+      "problem": "fa25f-6",
+      "label": "(d) i.",
+      "points": 0.5,
+      "topics": [
+        "classification"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "d0",
+      "prompt": "Fill in `[d0]` in `predict` to compute the distance array using `distance(...)`."
+    },
+    {
       "id": "fa25f-6d",
       "problem": "fa25f-6",
-      "label": "(d)",
-      "points": 2,
-      "topics": ["classification"],
+      "label": "(d) ii.",
+      "points": 1,
+      "topics": [
+        "classification"
+      ],
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "d1",
       "prompt": "Fill in `[d1]` to keep the `k` closest rows from `tbl_with_distances`."
     },
     {
+      "id": "fa25f-6d-2",
+      "problem": "fa25f-6",
+      "label": "(d) iii.",
+      "points": 0.5,
+      "topics": [
+        "classification"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "d2",
+      "prompt": "Fill in `[d2]` to group `top_k_neighbors` by class label."
+    },
+    {
+      "id": "fa25f-6d-3",
+      "problem": "fa25f-6",
+      "label": "(d) iv.",
+      "points": 0.5,
+      "topics": [
+        "classification"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "d3",
+      "prompt": "Fill in `[d3]` to put the most frequent class first."
+    },
+    {
+      "id": "fa25f-6d-4",
+      "problem": "fa25f-6",
+      "label": "(d) v.",
+      "points": 0.5,
+      "topics": [
+        "classification"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "d4",
+      "prompt": "Fill in `[d4]` to extract the predicted class column before `.item(0)`."
+    },
+    {
+      "id": "fa25f-6e",
+      "problem": "fa25f-6",
+      "label": "(e)",
+      "points": 3,
+      "topics": [
+        "classification"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "mono": true,
+      "prompt": "Let `game_2025` be the Row object for `(Temperature=62.0, Oski Sightings=30)`. Write one line calling `predict(...)` to predict the winner using `go_bears` with `k = 7`."
+    },
+    {
       "id": "fa25f-6f",
       "problem": "fa25f-6",
       "label": "(f)",
       "points": 2,
-      "topics": ["classification"],
+      "topics": [
+        "classification"
+      ],
       "difficulty": "medium",
       "type": "single_choice",
       "prompt": "To switch from k-NN classification to k-NN **regression** (predicting `Cal Score`), which line in `predict` needs to change (`Line 4: top_k_neighbors = ...` vs `Line 5: result = top_k_neighbors.group(...).item(0)`)?",
-      "choices": ["Line 2 (distances)", "Line 4 (top_k_neighbors)", "Line 5 (result aggregation)", "Line 6 (return)"]
+      "choices": [
+        "Line 2 (distances)",
+        "Line 4 (top_k_neighbors)",
+        "Line 5 (result aggregation)",
+        "Line 6 (return)"
+      ]
     },
     {
       "id": "fa25f-7a",
       "problem": "fa25f-7",
       "label": "(a)",
       "points": 1,
-      "topics": ["bayes"],
+      "topics": [
+        "bayes"
+      ],
       "difficulty": "easy",
       "type": "single_choice",
       "prompt": "Prakrat assigns `P(Good) = 0.1`. What does this probability represent?",
@@ -424,7 +1117,9 @@
       "problem": "fa25f-7",
       "label": "(b)",
       "points": 1,
-      "topics": ["bayes"],
+      "topics": [
+        "bayes"
+      ],
       "difficulty": "medium",
       "type": "short_answer",
       "prompt": "Given `P(Good)=0.1`, `P(Music|Good)=0.9`, and `P(Music|Bad)=0.2`, what is `P(Music)` as a decimal?"
@@ -434,57 +1129,435 @@
       "problem": "fa25f-7",
       "label": "(c)",
       "points": 2,
-      "topics": ["bayes"],
+      "topics": [
+        "bayes"
+      ],
       "difficulty": "medium",
       "type": "single_choice",
       "prompt": "Music IS playing in Cafe 8! Using a \"more likely than not\" classifier (`P(Good | Music) > 0.5`), would Prakrat conclude `Good` or `Bad`?",
-      "choices": ["Good", "Bad"]
+      "choices": [
+        "Good",
+        "Bad"
+      ]
     },
     {
       "id": "fa25f-7d",
       "problem": "fa25f-7",
       "label": "(d)",
       "points": 1,
-      "topics": ["bayes"],
+      "topics": [
+        "bayes"
+      ],
       "difficulty": "medium",
       "type": "single_choice",
       "prompt": "Prakrat revises his prior to `P(Good) = 0.25`. Given music is still playing, what is his conclusion now?",
-      "choices": ["Good", "Bad"]
+      "choices": [
+        "Good",
+        "Bad"
+      ]
     }
   ],
   "answer_key": {
-    "fa25f-1a": { "accepted": ["0.5"], "explanation": "`True` = `1` and `False` = `0`, so their average is `0.5`." },
-    "fa25f-1b-1": { "correct": [1, 2, 3, 4], "explanation": "Because the alternative is directional (biased towards tails), any statistic monotonic in tails/heads works (`number of heads`, `number of tails`, `tails - expected`, `expected - tails`). `TVD` and `|...|` lose direction." },
-    "fa25f-1b-2": { "correct": 0, "explanation": "Testing fairness across 6 categories against a uniform null distribution requires `TVD`." },
-    "fa25f-1c": { "correct": 2, "explanation": "`[150, 190]` is `170 ± 2*10` (within 2 SDs). By Chebyshev's inequality, at least `1 - 1/2^2 = 75%`." },
-    "fa25f-1d-1": { "accepted": ["100"], "explanation": "Summing every cell in the count pivot table gives `8 + 13 + 31 + 24 + 24 = 100` rows." },
-    "fa25f-1d-2": { "accepted": ["2"], "explanation": "A basic count pivot table is built from two categorical columns (`Lecture Score` and `Lab Type`)." },
-    "fa25f-2a-1": { "correct": 0, "explanation": "Fitting a straight line to a U-shaped parabola leaves U-shaped residuals (Plot A)." },
-    "fa25f-2a-2": { "correct": 1, "explanation": "Plot B is a true linear cloud, producing patternless random residuals centered at 0." },
-    "fa25f-2a-3": { "correct": 3, "explanation": "Least-squares residuals MUST sum/average to 0, so a residual plot centered at `-15` is impossible (`Invalid`)." },
-    "fa25f-2b": { "correct": [1], "explanation": "Only Plot B has a patternless residual plot around 0; Plot A is parabolic and Plot C has a wavy non-linear pattern." },
-    "fa25f-2c": { "correct": 2, "explanation": "A symmetric parabola centered at `x = 0` has zero linear correlation (`r = 0`)." },
-    "fa25f-3a": { "correct": [0, 3], "explanation": "`availability.apply(is_ski_season, \"Weekend\")` or column index `0` passes each string in `'Weekend'` to `is_ski_season`." },
-    "fa25f-3b-1": { "accepted": ["join(\"Desired Location\", hotels, \"Location\")", "join('Desired Location', hotels, 'Location')"], "explanation": "Join `availability` on `'Desired Location'` with `hotels` on `'Location'`." },
-    "fa25f-3b-2": { "accepted": ["possible_hotels.relabeled(\"Desired Location\", \"Location\")", "possible_hotels.relabeled('Desired Location', 'Location')"], "explanation": "Relabel `'Desired Location'` to `'Location'` to match the target column order." },
-    "fa25f-3b-3": { "accepted": ["possible_hotels.column(\"Weekend\") == possible_hotels.column(\"Date\")", "possible_hotels.column('Weekend') == possible_hotels.column('Date')"], "explanation": "Check element-wise equality between the club's `'Weekend'` and the hotel's `'Date'`." },
-    "fa25f-3c": { "accepted": ["where(\"Price ($)\", are.below_or_equal_to(750))", "where('Price ($)', are.below_or_equal_to(750))"], "explanation": "Keep options priced at or below $750." },
-    "fa25f-4a-1": { "accepted": ["make_array()"], "explanation": "Initialize an empty array with `make_array()`." },
-    "fa25f-4a-2": { "accepted": ["sample()"], "explanation": "Bootstrap resample `trips` using `.sample()` (defaults to `num_rows` with replacement)." },
-    "fa25f-4a-3": { "accepted": ["trip_means = np.append(trip_means, one_mean)"], "explanation": "Reassign `trip_means` with `np.append`." },
-    "fa25f-4b-1": { "correct": [2, 3], "explanation": "90% of repeated population-sample CIs capture the true mean; and any 95% CI (`[2.5th, 97.5th]`) is wider and contains `[5th, 95th]` (`[4.7, 18.5]`)." },
-    "fa25f-4b-2": { "correct": 2, "explanation": "`20` is outside the 90% CI `[4.7, 18.5]`, so we would reject at the 10% level, but the wider 95% CI could still include `20` — insufficient evidence for a 5% cutoff!" },
-    "fa25f-5b-1": { "correct": [0, 1, 2], "explanation": "`slope = r * SD_y / SD_x`, requiring `r`, `SD_x`, and `SD_y`." },
-    "fa25f-5b-2": { "correct": 2, "explanation": "In standard units, the regression line `z_y_hat = r * z_x` always passes through `(0, 0)`, so intercept = `0`." },
-    "fa25f-5c-2": { "correct": 1, "explanation": "Fit parameters using `minimize` on `train` only, keeping `test` untouched for evaluation." },
-    "fa25f-5c-3": { "accepted": ["np.sqrt(np.mean((predictions - test.column(\"Honmoon Strength (%)\")) ** 2))", "np.sqrt(np.mean((predictions - test.column('Honmoon Strength (%)')) ** 2))", "np.sqrt(np.mean((test.column('Honmoon Strength (%)') - predictions) ** 2))"], "explanation": "RMSE = `sqrt(mean((predictions - actual)^2))`." },
-    "fa25f-6b": { "accepted": ["63"], "explanation": "With `31` Stanford wins, as long as `k >= 2 * 31 + 1 = 63`, Cal (`>= 32`) will always outnumber Stanford (`<= 31`) among the `k` nearest neighbors!" },
-    "fa25f-6c": { "accepted": ["((p1 - v1) ** 2 + (p2 - v2) ** 2) ** 0.5", "np.sqrt((p1 - v1) ** 2 + (p2 - v2) ** 2)"], "explanation": "Vectorized Euclidean distance formula." },
-    "fa25f-6d": { "accepted": ["sort(\"Distance\").take(np.arange(k))", "sort('Distance').take(np.arange(k))"], "explanation": "Sort ascending by `'Distance'` and take the first `k` rows." },
-    "fa25f-6f": { "correct": 2, "explanation": "In k-NN regression, instead of grouping and taking the majority class in Line 5, we compute `np.mean(top_k_neighbors.column(label))`." },
-    "fa25f-7a": { "correct": 1, "explanation": "`P(Good) = 0.1` is Prakrat's prior belief before hearing whether music is playing." },
-    "fa25f-7b": { "accepted": ["0.27"], "explanation": "`P(Music) = 0.9*0.1 + 0.2*0.9 = 0.09 + 0.18 = 0.27`." },
-    "fa25f-7c": { "correct": 1, "explanation": "`P(Good | Music) = 0.09 / 0.27 = 1/3 < 1/2`, so `Bad` is more likely." },
-    "fa25f-7d": { "correct": 0, "explanation": "`P(Good | Music) = (0.9 * 0.25) / (0.9 * 0.25 + 0.2 * 0.75) = 0.225 / 0.375 = 0.6 > 0.5`, so `Good` is now more likely." }
+    "fa25f-1a": {
+      "accepted": [
+        "0.5"
+      ],
+      "explanation": "`True` = `1` and `False` = `0`, so their average is `0.5`."
+    },
+    "fa25f-1b-1": {
+      "correct": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "explanation": "Because the alternative is directional (biased towards tails), any statistic monotonic in tails/heads works (`number of heads`, `number of tails`, `tails - expected`, `expected - tails`). `TVD` and `|...|` lose direction."
+    },
+    "fa25f-1b-2": {
+      "correct": 0,
+      "explanation": "Testing fairness across 6 categories against a uniform null distribution requires `TVD`."
+    },
+    "fa25f-1b-3": {
+      "correct": [
+        0,
+        5
+      ],
+      "explanation": "Because the alternative is two-sided (`not fair`), the test statistic must ignore sign/direction: both `TVD` and `|number of heads - expected|` are valid."
+    },
+    "fa25f-1c": {
+      "correct": 2,
+      "explanation": "`[150, 190]` is `170 ± 2*10` (within 2 SDs). By Chebyshev's inequality, at least `1 - 1/2^2 = 75%`."
+    },
+    "fa25f-1d-0": {
+      "correct": 1,
+      "explanation": "A two-way table with one categorical variable (`Lecture Score`) as rows and another (`Lab Type`) as columns is a pivot table."
+    },
+    "fa25f-1d-1": {
+      "accepted": [
+        "100"
+      ],
+      "explanation": "Summing every cell in the count pivot table gives `8 + 13 + 31 + 24 + 24 = 100` rows."
+    },
+    "fa25f-1d-2": {
+      "accepted": [
+        "2"
+      ],
+      "explanation": "A basic count pivot table is built from two categorical columns (`Lecture Score` and `Lab Type`)."
+    },
+    "fa25f-1e": {
+      "correct": 1,
+      "explanation": "Generalizing findings from a large representative sample to a broader population falls under Statistical Inference."
+    },
+    "fa25f-1f": {
+      "correct": 1,
+      "explanation": "An observational study supports causal claims only when confounding factors have been accounted for so the comparison groups differ mainly by treatment."
+    },
+    "fa25f-2a-1": {
+      "correct": 0,
+      "explanation": "Fitting a straight line to a U-shaped parabola leaves U-shaped residuals (Plot A)."
+    },
+    "fa25f-2a-2": {
+      "correct": 1,
+      "explanation": "Plot B is a true linear cloud, producing patternless random residuals centered at 0."
+    },
+    "fa25f-2a-3": {
+      "correct": 3,
+      "explanation": "Least-squares residuals MUST sum/average to 0, so a residual plot centered at `-15` is impossible (`Invalid`)."
+    },
+    "fa25f-2b": {
+      "correct": [
+        1
+      ],
+      "explanation": "Only Plot B has a patternless residual plot around 0; Plot A is parabolic and Plot C has a wavy non-linear pattern."
+    },
+    "fa25f-2c": {
+      "correct": 2,
+      "explanation": "A symmetric parabola centered at `x = 0` has zero linear correlation (`r = 0`)."
+    },
+    "fa25f-3a": {
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "`availability.apply(is_ski_season, \"Weekend\")` or column index `0` passes each string in `'Weekend'` to `is_ski_season`."
+    },
+    "fa25f-3b-1": {
+      "accepted": [
+        "join(\"Desired Location\", hotels, \"Location\")",
+        "join('Desired Location', hotels, 'Location')"
+      ],
+      "explanation": "Join `availability` on `'Desired Location'` with `hotels` on `'Location'`."
+    },
+    "fa25f-3b-2": {
+      "accepted": [
+        "possible_hotels.relabeled(\"Desired Location\", \"Location\")",
+        "possible_hotels.relabeled('Desired Location', 'Location')"
+      ],
+      "explanation": "Relabel `'Desired Location'` to `'Location'` to match the target column order."
+    },
+    "fa25f-3b-3": {
+      "accepted": [
+        "possible_hotels.column(\"Weekend\") == possible_hotels.column(\"Date\")",
+        "possible_hotels.column('Weekend') == possible_hotels.column('Date')"
+      ],
+      "explanation": "Check element-wise equality between the club's `'Weekend'` and the hotel's `'Date'`."
+    },
+    "fa25f-3b-4": {
+      "accepted": [
+        "where(\"Matching Dates\", True)",
+        "where('Matching Dates', True)"
+      ],
+      "explanation": "Keep only rows where `'Matching Dates'` is `True`."
+    },
+    "fa25f-3b-5": {
+      "accepted": [
+        "select(\"Hotel\", \"Weekend\", \"Location\", \"Price ($)\", \"Rating\")",
+        "select('Hotel', 'Weekend', 'Location', 'Price ($)', 'Rating')"
+      ],
+      "explanation": "Select the 5 requested columns in exact order."
+    },
+    "fa25f-3c": {
+      "accepted": [
+        "where(\"Price ($)\", are.below_or_equal_to(750))",
+        "where('Price ($)', are.below_or_equal_to(750))"
+      ],
+      "explanation": "Keep options priced at or below $750."
+    },
+    "fa25f-3c-2": {
+      "accepted": [
+        "sort(\"Rating\", descending=True)",
+        "sort('Rating', descending=True)"
+      ],
+      "explanation": "Sort ratings highest first before sorting by weekend (relying on stable sort, or `.sort('Weekend')` handles earliest date priority)."
+    },
+    "fa25f-3c-3": {
+      "accepted": [
+        "sort(\"Weekend\")",
+        "sort('Weekend')"
+      ],
+      "explanation": "Sort ascending by `'Weekend'` (`YY-MM-DD` strings sort chronologically!) so earliest weekend comes first."
+    },
+    "fa25f-3c-4": {
+      "accepted": [
+        "column(\"Hotel\")",
+        "column('Hotel')"
+      ],
+      "explanation": "Extract the `'Hotel'` column array before taking `.item(0)`."
+    },
+    "fa25f-3d-1": {
+      "accepted": [
+        "select(\"Date\", \"Price ($)\").group(\"Date\", np.average)",
+        "select('Date', 'Price ($)').group('Date', np.average)",
+        "select(\"Date\", \"Price ($)\").group(\"Date\", np.mean)",
+        "group(\"Date\", np.average)"
+      ],
+      "explanation": "Group `filtered_hotels` by `'Date'` with `np.average` to compute `'Price ($) average'` per date."
+    },
+    "fa25f-3d-2": {
+      "accepted": [
+        "plot(\"Date\", \"Price ($) average\")",
+        "plot('Date', 'Price ($) average')",
+        "plot(\"Date\")"
+      ],
+      "explanation": "Use `.plot('Date', 'Price ($) average')` to track average price over dates."
+    },
+    "fa25f-3e-1a": {
+      "correct": 1,
+      "explanation": "`hotels` contains ratings for all available hotels."
+    },
+    "fa25f-3e-1b": {
+      "correct": 3,
+      "explanation": "Rating is a single numerical variable, so a `Histogram` shows its distribution."
+    },
+    "fa25f-3e-2a": {
+      "correct": 0,
+      "explanation": "`availability` records `Month` and `Desired Location`."
+    },
+    "fa25f-3e-2b": {
+      "correct": 4,
+      "explanation": "Both `Month` and `Desired Location` are categorical variables, so an `Overlaid Bar Chart` compares location counts across months."
+    },
+    "fa25f-4a-1": {
+      "accepted": [
+        "make_array()"
+      ],
+      "explanation": "Initialize an empty array with `make_array()`."
+    },
+    "fa25f-4a-1b": {
+      "accepted": [
+        "trips"
+      ],
+      "explanation": "Resample from the `trips` table."
+    },
+    "fa25f-4a-2": {
+      "accepted": [
+        "sample()"
+      ],
+      "explanation": "Bootstrap resample `trips` using `.sample()` (defaults to `num_rows` with replacement)."
+    },
+    "fa25f-4a-2b": {
+      "accepted": [
+        "simulated_trips"
+      ],
+      "explanation": "Take the mean of the resampled table `simulated_trips`."
+    },
+    "fa25f-4a-2c": {
+      "accepted": [
+        "column(0)",
+        "column(\"Duration\")",
+        "column('Duration')"
+      ],
+      "explanation": "Extract the single column array using `.column(0)`."
+    },
+    "fa25f-4a-3": {
+      "accepted": [
+        "trip_means = np.append(trip_means, one_mean)"
+      ],
+      "explanation": "Reassign `trip_means` with `np.append`."
+    },
+    "fa25f-4a-4": {
+      "accepted": [
+        "Table()"
+      ],
+      "explanation": "Start an empty table with `Table()`."
+    },
+    "fa25f-4a-5": {
+      "accepted": [
+        "with_columns(\"means\", trip_means)",
+        "with_column(\"means\", trip_means)",
+        "with_columns('means', trip_means)",
+        "with_column('means', trip_means)"
+      ],
+      "explanation": "Attach `trip_means` as column `\"means\"`."
+    },
+    "fa25f-4a-6": {
+      "accepted": [
+        "hist(\"means\")",
+        "hist('means')",
+        "hist()"
+      ],
+      "explanation": "Draw the empirical distribution using `.hist(\"means\")`."
+    },
+    "fa25f-4b-1": {
+      "correct": [
+        2,
+        3
+      ],
+      "explanation": "90% of repeated population-sample CIs capture the true mean; and any 95% CI (`[2.5th, 97.5th]`) is wider and contains `[5th, 95th]` (`[4.7, 18.5]`)."
+    },
+    "fa25f-4b-2": {
+      "correct": 2,
+      "explanation": "`20` is outside the 90% CI `[4.7, 18.5]`, so we would reject at the 10% level, but the wider 95% CI could still include `20` — insufficient evidence for a 5% cutoff!"
+    },
+    "fa25f-4c-1": {
+      "correct": 1,
+      "explanation": "False. Once a specific interval is computed, the true parameter is either inside or outside it (100% or 0%); the confidence level applies to the *process* generating intervals."
+    },
+    "fa25f-4c-2": {
+      "correct": 1,
+      "explanation": "False. Larger sample size reduces standard error ($1/\\sqrt{n}$), making the CI *narrower*."
+    },
+    "fa25f-4c-3": {
+      "correct": 0,
+      "explanation": "True. Capturing a higher percentage of bootstrap statistics requires widening the interval."
+    },
+    "fa25f-5a-1": {
+      "correct": 0,
+      "explanation": "True. The points follow a fairly steady positive linear cloud with uniform scatter."
+    },
+    "fa25f-5a-2": {
+      "correct": 1,
+      "explanation": "False. `100,000` tickets lies outside the observed range (~20,000–85,000), so predicting there would be invalid extrapolation."
+    },
+    "fa25f-5a-3": {
+      "correct": 0,
+      "explanation": "True. Every least-squares regression line passes directly through the point of averages `(mean_x, mean_y)`."
+    },
+    "fa25f-5b-1": {
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "`slope = r * SD_y / SD_x`, requiring `r`, `SD_x`, and `SD_y`."
+    },
+    "fa25f-5b-1b": {
+      "correct": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "explanation": "`intercept = mean_y - slope * mean_x`, requiring `mean_x`, `mean_y`, and `slope` (`r`, `SD_x`, `SD_y`)."
+    },
+    "fa25f-5b-1c": {
+      "correct": [
+        0
+      ],
+      "explanation": "In standard units, `z_y_hat = r * z_x`, so only the correlation coefficient `r` is needed for the slope."
+    },
+    "fa25f-5b-2": {
+      "correct": 2,
+      "explanation": "In standard units, the regression line `z_y_hat = r * z_x` always passes through `(0, 0)`, so intercept = `0`."
+    },
+    "fa25f-5c-1": {
+      "correct": 1,
+      "explanation": "In multiple linear regression, `b` measures the expected change in `y` (`Honmoon Strength`) per `+1` cup of `Ramen Eaten`, *holding the other predictors fixed* (association, not causation)."
+    },
+    "fa25f-5c-2": {
+      "correct": 1,
+      "explanation": "Fit parameters using `minimize` on `train` only, keeping `test` untouched for evaluation."
+    },
+    "fa25f-5c-3": {
+      "accepted": [
+        "np.sqrt(np.mean((predictions - test.column(\"Honmoon Strength (%)\")) ** 2))",
+        "np.sqrt(np.mean((predictions - test.column('Honmoon Strength (%)')) ** 2))",
+        "np.sqrt(np.mean((test.column('Honmoon Strength (%)') - predictions) ** 2))"
+      ],
+      "explanation": "RMSE = `sqrt(mean((predictions - actual)^2))`."
+    },
+    "fa25f-6a-1": {
+      "correct": 1,
+      "explanation": "Among the 5 closest points to the star near `(76, 43)`, the majority are red `Stanford` triangles."
+    },
+    "fa25f-6a-2": {
+      "correct": 0,
+      "explanation": "Widening the neighborhood to `k = 15` brings in enough blue `Cal` circles to form a `Cal` majority."
+    },
+    "fa25f-6b": {
+      "accepted": [
+        "63"
+      ],
+      "explanation": "With `31` Stanford wins, as long as `k >= 2 * 31 + 1 = 63`, Cal (`>= 32`) will always outnumber Stanford (`<= 31`) among the `k` nearest neighbors!"
+    },
+    "fa25f-6c": {
+      "accepted": [
+        "((p1 - v1) ** 2 + (p2 - v2) ** 2) ** 0.5",
+        "np.sqrt((p1 - v1) ** 2 + (p2 - v2) ** 2)"
+      ],
+      "explanation": "Vectorized Euclidean distance formula."
+    },
+    "fa25f-6d-0": {
+      "accepted": [
+        "distance(p1, p2, new_row)"
+      ],
+      "explanation": "Compute the distance from `new_row` to every row in `go_bears` using `distance(p1, p2, new_row)`."
+    },
+    "fa25f-6d": {
+      "accepted": [
+        "sort(\"Distance\").take(np.arange(k))",
+        "sort('Distance').take(np.arange(k))"
+      ],
+      "explanation": "Sort ascending by `'Distance'` and take the first `k` rows."
+    },
+    "fa25f-6d-2": {
+      "accepted": [
+        "group(label)"
+      ],
+      "explanation": "Count occurrences of each class in column `label` with `.group(label)`."
+    },
+    "fa25f-6d-3": {
+      "accepted": [
+        "sort(\"count\", descending=True)",
+        "sort('count', descending=True)"
+      ],
+      "explanation": "Sort `'count'` descending so the majority class is row 0."
+    },
+    "fa25f-6d-4": {
+      "accepted": [
+        "column(label)"
+      ],
+      "explanation": "Extract the class column array before taking `.item(0)`."
+    },
+    "fa25f-6e": {
+      "accepted": [
+        "predict(go_bears.column(\"Temperature\"), go_bears.column(\"Oski Sightings\"), game_2025, \"Winner\", 7)",
+        "predict(go_bears.column('Temperature'), go_bears.column('Oski Sightings'), game_2025, 'Winner', 7)"
+      ],
+      "explanation": "Pass the two feature column arrays, the test row `game_2025`, the label `'Winner'`, and `k = 7`."
+    },
+    "fa25f-6f": {
+      "correct": 2,
+      "explanation": "In k-NN regression, instead of grouping and taking the majority class in Line 5, we compute `np.mean(top_k_neighbors.column(label))`."
+    },
+    "fa25f-7a": {
+      "correct": 1,
+      "explanation": "`P(Good) = 0.1` is Prakrat's prior belief before hearing whether music is playing."
+    },
+    "fa25f-7b": {
+      "accepted": [
+        "0.27"
+      ],
+      "explanation": "`P(Music) = 0.9*0.1 + 0.2*0.9 = 0.09 + 0.18 = 0.27`."
+    },
+    "fa25f-7c": {
+      "correct": 1,
+      "explanation": "`P(Good | Music) = 0.09 / 0.27 = 1/3 < 1/2`, so `Bad` is more likely."
+    },
+    "fa25f-7d": {
+      "correct": 0,
+      "explanation": "`P(Good | Music) = (0.9 * 0.25) / (0.9 * 0.25 + 0.2 * 0.75) = 0.225 / 0.375 = 0.6 > 0.5`, so `Good` is now more likely."
+    }
   }
 }

@@ -29,7 +29,7 @@
       "exam": "tb-ch9-14",
       "number": "3",
       "title": "Maternal Smoking & Birth Weight A/B Test (Ch 12)",
-      "points": 16,
+      "points": 12,
       "intro": "Based on *Computational and Inferential Thinking* Chapter 12 (`12.1 A/B Testing`, `12.2 Causality`, `12.3 Deflategate`). In `baby`, we compare `Birth Weight` between mothers with `Maternal Smoker == True` vs `False` using a permutation test.",
       "code": "from datascience import *\nimport numpy as np\n\nbaby = Table.read_table('baby.csv')\n\ndef difference_of_means(table, label, group_label):\n    reduced = table.select(label, group_label)\n    means_table = reduced.group(group_label, np.average)\n    means = means_table.column(1)\n    return means.item(1) - means.item(0)\n\ndef one_simulated_difference(table, label, group_label):\n    shuffled_labels = table.sample(with_replacement=⟦a⟧).column(group_label)\n    shuffled_table = table.select(label).with_column('Shuffled Label', shuffled_labels)\n    return difference_of_means(shuffled_table, label, 'Shuffled Label')\n\nprint('One simulated diff:', round(one_simulated_difference(baby, 'Birth Weight', 'Maternal Smoker'), 2))"
     },

@@ -532,10 +532,97 @@
   // SQL: SQLite treats keywords and names the same in any case, but quoted text ('yes' vs 'Yes') is a different value.
   // So typed SQL answers are compared ignoring case outside quotes and exactly inside them, like Run Code would.
   const sqlCase = (s) => s.split("'").map((part, i) => (i % 2 ? part : part.toLowerCase())).join("'");
-  function matchesOfficial(q, a) {
+  // Safe arithmetic evaluator for math/numeric short answers (no eval/Function).
+  function evalMathExpr(raw) {
+    const cleaned = String(raw || '').trim()
+      .replace(/[\u2212\u2013]/g, '-').replace(/[\u00d7\u00b7]/g, '*').replace(/\^/g, '**')
+      .replace(/(\d+(?:\.\d+)?|\))\s*%/g, '($1*0.01)')
+      .replace(/_/g, '');
+    if (!cleaned || !/\d/.test(cleaned) || !/^[0-9eE.+\-*/()\s]+$/.test(cleaned)) return null;
+    const tokens = cleaned.match(/\*\*|\d+(?:\.\d+)?(?:[eE][+-]?\d+)?|\.\d+(?:[eE][+-]?\d+)?|[+\-*/()]/g);
+    if (!tokens || tokens.join('') !== cleaned.replace(/\s+/g, '')) return null;
+    let pos = 0;
+    const peek = () => tokens[pos];
+    const eat = () => tokens[pos++];
+    function parseExpr() {
+      let left = parseTerm();
+      while (peek() === '+' || peek() === '-') {
+        const op = eat();
+        const right = parseTerm();
+        left = op === '+' ? left + right : left - right;
+      }
+      return left;
+    }
+    function parseTerm() {
+      let left = parsePower();
+      while (peek() === '*' || peek() === '/') {
+        const op = eat();
+        const right = parsePower();
+        left = op === '*' ? left * right : left / right;
+      }
+      return left;
+    }
+    function parsePower() {
+      const base = parseUnary();
+      if (peek() === '**') { eat(); return Math.pow(base, parsePower()); }
+      return base;
+    }
+    function parseUnary() {
+      if (peek() === '-') { eat(); return -parseUnary(); }
+      if (peek() === '+') { eat(); return parseUnary(); }
+      if (peek() === '(') {
+        eat();
+        const val = parseExpr();
+        if (eat() !== ')') throw new Error('paren');
+        return val;
+      }
+      const t = eat();
+      if (t == null || /^[+\-*/()]+$/.test(t)) throw new Error('token');
+      const v = Number(t);
+      if (!Number.isFinite(v)) throw new Error('nan');
+      return v;
+    }
+    try {
+      const val = parseExpr();
+      return pos === tokens.length && Number.isFinite(val) ? val : null;
+    } catch { return null; }
+  }
+  const numbersClose = (a, b) => Math.abs(a - b) <= Math.max(1e-4, 1e-3 * Math.max(Math.abs(a), Math.abs(b)));
+  function lenientNorm(raw) {
+    let s = norm(raw);
+    while (s.startsWith('(') && s.endsWith(')')) {
+      let depth = 0, wrapsAll = true;
+      for (let i = 0; i < s.length - 1; i++) {
+        if (s[i] === '(') depth++;
+        else if (s[i] === ')') depth--;
+        if (depth === 0) { wrapsAll = false; break; }
+      }
+      if (wrapsAll) s = s.slice(1, -1);
+      else break;
+    }
+    return s
+      .replace(/\bnp\.average\b/g, 'np.mean')
+      .replace(/\bnp\.sum\b/g, 'sum')
+      .replace(/\.with_columns\(/g, '.with_column(')
+      .replace(/\.relabeled\(/g, '.relabel(')
+      .replace(/1_000_000|1000000|10\*\*6/g, '1e6')
+      .replace(/\b(?:np\.array|make_array)\(([^()]*)\)/g, '[$1]')
+      .replace(/\barray\(\[([^\[\]]*)\]\)/g, '[$1]')
+      .replace(/are\.equal_to\(([^()]+)\)/g, '$1');
+  }
+  function matchesOfficial(q, a, sess) {
     const key = ANSWER_KEY[q.id];
+    const s = sess || cur();
+    if (s && s.outputVerified && s.outputVerified[q.id] === norm(a)) return true;
     const n = isSql(q.problem) ? (x) => sqlCase(norm(x)) : norm;
-    return !!(key && key.accepted && key.accepted.some((x) => n(x) === n(a)));
+    if (key && key.accepted && key.accepted.some((x) => n(x) === n(a))) return true;
+    if (!isSql(q.problem) && key && key.accepted) {
+      const ln = lenientNorm(a);
+      if (key.accepted.some((x) => lenientNorm(x) === ln)) return true;
+      const gotNum = evalMathExpr(a);
+      if (gotNum !== null && key.accepted.some((x) => { const w = evalMathExpr(x); return w !== null && numbersClose(gotNum, w); })) return true;
+    }
+    return false;
   }
   // Answer elimination: a visual study aid kept per part in s.eliminated[qid] = [choice indices].
   // Never read by grading. Lives on the session, so a new session starts clean and resuming restores it.
@@ -556,7 +643,7 @@
     if (!hasAnswer(s, id)) return 'skipped';
     const a = s.answers[id];
     if (isMC(q)) return gradeMC(q, a) ? 'correct' : 'incorrect';
-    if (q.type === 'short_answer' && matchesOfficial(q, a)) return 'correct';
+    if (q.type === 'short_answer' && matchesOfficial(q, a, s)) return 'correct';
     if (s.selfGrade[id]) return s.selfGrade[id];
     return 'ungraded';
   }
@@ -568,7 +655,7 @@
     if (!hasAnswer(s, id)) return 'skipped';
     if (isMC(q)) return gradeMC(q, s.answers[id]) ? 'correct' : 'incorrect';
     const key = ANSWER_KEY[id];
-    if (q.type === 'short_answer' && key && key.accepted && key.accepted.length) return matchesOfficial(q, s.answers[id]) ? 'correct' : 'incorrect';
+    if (q.type === 'short_answer' && key && key.accepted && key.accepted.length) return matchesOfficial(q, s.answers[id], s) ? 'correct' : 'incorrect';
     return 'staff';
   }
   const hasPoints = (q) => typeof q.points === 'number';
@@ -3910,7 +3997,10 @@
 
   // These problems showed their figure here before it moved to the diagram workspace. Saved pen strokes are anchored
   // to a block's index, so an empty block keeps the strokes on the blocks below it in place.
-  // A problem's `illustration` (an exam image that is not a diagram to fill in) is shown in that same spot.
+  // A problem or part's `illustration` (an exam image that is not a diagram to fill in) is shown cleanly inline.
+  const illustrationHTML = (ill) => ill && ill.src
+    ? `<figure class="exam-figure"><img src="${esc(ill.src)}"${ill.width ? ` width="${esc(ill.width)}"` : ''}${ill.height ? ` height="${esc(ill.height)}"` : ''} alt="${esc(ill.alt || 'Exam visual aid')}" loading="lazy" draggable="false"><figcaption>${esc(ill.caption || 'Visual aid from the exam')}</figcaption></figure>`
+    : '';
   const FIGURE_SLOT = new Set(['fa24-2', 'sp24-2']);
   function renderLeft(g) {
     const pr = PMAP[g.pid];
@@ -3936,7 +4026,7 @@
         <div class="src"><span>Source: <a href="${esc(ex.url)}" target="_blank" rel="noopener">${esc(ex.label)}</a>, ${esc(qRef(pr))}</span>${topics}${scopeNoteHTML(scopeNote('problems', g.pid))}</div>
         <h2>${ex.kind === 'lecture' ? '' : `${esc(pr.number)}. `}${typeof pts === 'number' ? `<span class="pts">(${pts.toFixed(1)} points)</span>` : ''}${esc(pr.title)}</h2>
         <div class="annot-text" data-annot="intro"></div>
-        ${FIGURE_SLOT.has(originPid(g.pid)) ? '<div hidden></div>' : pr.illustration ? `<figure class="exam-figure"><img src="${esc(pr.illustration.src)}" width="${esc(pr.illustration.width)}" height="${esc(pr.illustration.height)}" alt="${esc(pr.illustration.alt)}" draggable="false"><figcaption>Illustration from the exam PDF</figcaption></figure>` : ''}
+        ${FIGURE_SLOT.has(originPid(g.pid)) ? '<div hidden></div>' : illustrationHTML(pr.illustration)}
         <div class="editor">
           <div class="editor-head">
             <span class="editor-file">${esc(fileName(g.pid))}</span>
@@ -4209,6 +4299,171 @@
       : t.total - t.notRun ? ` Passed ${t.passed} of ${plural(t.total, 'test')}.` : ' Tests not run.';
     if (runKey(cur(), leftPid) === key) announce(`Run finished: ${runStatus(pid)[result.status]}.${testsSaid}`);
   }
+
+  // Output-based checking for Python short-answer & blank questions via the browser Pyodide runner.
+  const officialRunCache = new Map();
+  const stdoutNorm = (txt) => String(txt || '').trim()
+    .replace(/\r\n/g, '\n')
+    .replace(/[ \t]+/g, ' ')
+    .replace(/\[\s+/g, '[')
+    .replace(/\s+\]/g, ']')
+    .replace(/,\s*/g, ' ');
+
+  function officialValueForBlank(pid, blankName) {
+    const q = EVERY_QUESTION.find((item) => item.problem === pid && item.blank === blankName);
+    if (!q) return null;
+    const key = ANSWER_KEY[q.id];
+    if (!key) return null;
+    if (isMC(q) && Array.isArray(q.choices)) {
+      const idx = Array.isArray(key.correct) ? key.correct[0] : key.correct;
+      return typeof idx === 'number' ? q.choices[idx] : null;
+    }
+    return key.accepted && key.accepted.length ? key.accepted[0] : null;
+  }
+
+  function fillProblemWithOfficial(pid, overrideBlank, overrideText) {
+    const src = problemCode(pid);
+    if (!src) return '';
+    return src.split('\n').map((line) => line.replace(TOKEN_RE, (m, name, col) => {
+      const raw = name === overrideBlank ? overrideText : officialValueForBlank(pid, name);
+      if (raw == null) return m;
+      return String(raw).split('\n').map((l, i) => (i ? ' '.repeat(col) + l : l)).join('\n');
+    })).join('\n');
+  }
+
+  function canCheckByOutput(q, ans, s) {
+    if (!RUNNER || isSql(q.problem) || isGleam(q.problem)) return false;
+    if (q.type !== 'short_answer' || !hasAnswer(s, q.id)) return false;
+    const key = ANSWER_KEY[q.id];
+    if (!key || !key.accepted || !key.accepted.length) return false;
+    if (!runnerAllowed(s, q.problem)) return false;
+    if (q.blank && problemCode(q.problem).includes(`\u27e6${q.blank}\u27e7`)) return true;
+    const sample = String(key.accepted[0] || '');
+    const lookLikeExpr = q.mono || /[().[\]=+\-*/]/.test(String(ans || '')) || /[().[\]=+\-*/]/.test(sample);
+    return lookLikeExpr;
+  }
+
+  async function runPythonCached(code) {
+    if (officialRunCache.has(code)) return officialRunCache.get(code);
+    const res = await RUNNER.run(code, { onPhase: () => {} });
+    officialRunCache.set(code, res);
+    return res;
+  }
+
+  async function checkAnswerByOutput(s, q, ans) {
+    const pid = q.problem;
+    const key = ANSWER_KEY[q.id];
+    if (!isObj(s.outputVerified)) s.outputVerified = {};
+    if (!isObj(s.outputDiff)) s.outputDiff = {};
+    delete s.outputDiff[q.id];
+    s.checked[q.id] = 'checking';
+    render();
+
+    const finish = (status, diffMsg) => {
+      if (s.answers[q.id] !== ans) return; // student changed their answer while Python ran
+      s.checked[q.id] = status;
+      if (status === 'correct') {
+        s.outputVerified[q.id] = norm(ans);
+        delete s.outputDiff[q.id];
+      } else if (diffMsg) {
+        s.outputDiff[q.id] = diffMsg;
+      }
+      if (!isObj(s.firstCheck)) s.firstCheck = {};
+      if (!isObj(s.lastCheck)) s.lastCheck = {};
+      const now = [status, Date.now()];
+      if (!s.firstCheck[q.id]) s.firstCheck[q.id] = now;
+      s.lastCheck[q.id] = now;
+      save();
+      if (ANALYTICS) ANALYTICS.checked(s, q.id, status);
+      render();
+      announce(`Part ${q.label}: ${status === 'correct' ? 'Correct. Your code produces the same output as the official solution.' : 'Output did not match the official solution.'}`);
+    };
+
+    try {
+      const seedPrefix = 'import numpy as np\nnp.random.seed(8)\n';
+      if (q.blank && problemCode(pid).includes(`\u27e6${q.blank}\u27e7`)) {
+        const offCode = seedPrefix + fillProblemWithOfficial(pid, null, null);
+        const stuCode = seedPrefix + fillProblemWithOfficial(pid, q.blank, ans);
+        const offRes = await runPythonCached(offCode);
+        const stuRes = await RUNNER.run(stuCode, { onPhase: () => {} });
+        if (offRes.status === 'ok' && stuRes.status === 'ok') {
+          const offOut = stdoutNorm(offRes.stdout);
+          const stuOut = stdoutNorm(stuRes.stdout);
+          const offImgs = Array.isArray(offRes.images) ? offRes.images.length : 0;
+          const stuImgs = Array.isArray(stuRes.images) ? stuRes.images.length : 0;
+          if ((offOut && offOut === stuOut && offImgs === stuImgs) || (!offOut && offImgs > 0 && offImgs === stuImgs)) {
+            finish('correct');
+            return;
+          }
+          finish('unmatched', stuOut ? `Your output: ${stuOut.slice(0, 120)} | Expected: ${offOut.slice(0, 120)}` : 'Code ran cleanly, but output differed from the official solution.');
+          return;
+        }
+        if (stuRes.status !== 'ok') {
+          const errLine = String(stuRes.error || stuRes.message || stuRes.status).trim().split('\n').pop();
+          finish('unmatched', `Python error: ${errLine}`);
+          return;
+        }
+        // If official code itself couldn't complete without external tables/vars, fall through cleanly to expression check if possible.
+      }
+
+      // Case B: direct expression/value comparison (with filled problem setup when available)
+      const setupSrc = problemCode(pid) ? fillProblemWithOfficial(pid, null, null) : '';
+      const wantExpr = String(key.accepted[0]);
+      const pyScript = [
+        'import math, numpy as np',
+        'from datascience import *',
+        'def _d8_eq(w, g):',
+        '    if w is None and g is None: return True',
+        '    if hasattr(w, "labels") and hasattr(w, "column") and hasattr(g, "labels") and hasattr(g, "column"):',
+        '        return list(w.labels) == list(g.labels) and all(_d8_eq(w.column(c), g.column(c)) for c in w.labels)',
+        '    if isinstance(w, (np.ndarray, list, tuple)) or isinstance(g, (np.ndarray, list, tuple)):',
+        '        try:',
+        '            aw, ag = np.asarray(w), np.asarray(g)',
+        '            if aw.shape != ag.shape: return False',
+        '            if (np.issubdtype(aw.dtype, np.number) or np.issubdtype(aw.dtype, np.bool_)) and (np.issubdtype(ag.dtype, np.number) or np.issubdtype(ag.dtype, np.bool_)):',
+        '                return bool(np.allclose(aw.astype(float), ag.astype(float), rtol=1e-3, atol=1e-4, equal_nan=True))',
+        '            return bool(np.array_equal(aw, ag))',
+        '        except Exception: pass',
+        '    if isinstance(w, (int, float, np.number)) and not isinstance(w, bool) and isinstance(g, (int, float, np.number)) and not isinstance(g, bool):',
+        '        return math.isclose(float(w), float(g), rel_tol=1e-3, abs_tol=1e-4)',
+        '    return bool(w == g)',
+        `_d8_setup = ${JSON.stringify(setupSrc)}`,
+        'def _d8_eval(expr):',
+        '    ns = dict(globals())',
+        '    np.random.seed(8)',
+        '    if _d8_setup.strip():',
+        '        try: exec(_d8_setup, ns)',
+        '        except Exception: pass',
+        '    np.random.seed(8)',
+        '    try:',
+        '        return eval(expr, ns)',
+        '    except SyntaxError:',
+        '        exec(expr, ns)',
+        '        return None',
+        `_d8_w = _d8_eval(${JSON.stringify(wantExpr)})`,
+        `_d8_g = _d8_eval(${JSON.stringify(String(ans))})`,
+        'if _d8_eq(_d8_w, _d8_g):',
+        '    print("__D8_MATCH__")',
+        'else:',
+        '    print("__D8_DIFF__", repr(_d8_g)[:100], "vs", repr(_d8_w)[:100])',
+      ].join('\n');
+
+      const cmpRes = await RUNNER.run(pyScript, { onPhase: () => {} });
+      if (cmpRes.status === 'ok' && cmpRes.stdout.includes('__D8_MATCH__')) {
+        finish('correct');
+      } else if (cmpRes.status === 'ok' && cmpRes.stdout.includes('__D8_DIFF__')) {
+        const line = cmpRes.stdout.split('\n').find((l) => l.includes('__D8_DIFF__')) || '';
+        finish('unmatched', line.replace('__D8_DIFF__', 'Output mismatch:').trim());
+      } else if (cmpRes.status !== 'ok') {
+        const errLine = String(cmpRes.error || cmpRes.message || cmpRes.status).trim().split('\n').pop();
+        finish('unmatched', `Could not verify output (${errLine}).`);
+      } else {
+        finish('unmatched');
+      }
+    } catch {
+      finish('unmatched');
+    }
+  }
   // Build the left pane for a group. Runs only when the group changes, so annotations, the editor,
   // the text selection and the scroll position are never wiped by ordinary re-renders.
   function buildLeft(g) {
@@ -4282,8 +4537,9 @@
     else return none;
     const alts = !isMC(q) && key.accepted.length > 1
       ? `<div class="alts">Also accepted: ${key.accepted.slice(1).map((x) => `<code>${esc(x)}</code>`).join(', ')}</div>` : '';
-    const expl = key.explanation
-      ? `<div class="expl-label">Explanation <span>written for this site, not official</span></div><div class="rich">${rich(key.explanation)}</div>`
+    const explText = key.explanation || key.explain;
+    const expl = explText
+      ? `<div class="expl-label">Explanation <span>written for this site, not official</span></div><div class="rich">${rich(explText)}</div>`
       : '<div class="alts">Explanation not yet available.</div>';
     return `<div class="title">${heading || 'Official answer'}</div><pre>${esc(ans)}</pre>${alts}${expl}`;
   }
@@ -4293,17 +4549,25 @@
     const parts = [];
     const checked = s.checked[id];
     if (checked && !s.revealed[id]) {
-      if (checked === 'correct') parts.push(`<div class="feedback good" role="status"><div class="title">Correct!</div>${isMC(q) ? 'Nice work.' : 'Your answer matches the official answer.'}</div>`);
-      else if (checked === 'incorrect') parts.push('<div class="feedback bad" role="status"><div class="title">Not quite.</div>Change your answer and check again, or show the solution.</div>');
-      else parts.push('<div class="feedback info" role="status"><div class="title">Not an exact match</div>Your answer doesn’t match the official answer word for word. Equivalent code can still be correct, so show the solution and grade it yourself.</div>');
+      if (checked === 'checking') {
+        parts.push('<div class="feedback info" role="status"><div class="title">Checking output…</div>Running your code in Python to compare its output with the official solution.</div>');
+      } else if (checked === 'correct') {
+        const byOut = s.outputVerified && s.outputVerified[id] === norm(s.answers[id]);
+        parts.push(`<div class="feedback good" role="status"><div class="title">Correct!</div>${isMC(q) ? 'Nice work.' : byOut ? 'Your code produces the same output as the official solution.' : 'Your answer matches the official answer.'}</div>`);
+      } else if (checked === 'incorrect') {
+        parts.push('<div class="feedback bad" role="status"><div class="title">Not quite.</div>Change your answer and check again, or show the solution.</div>');
+      } else {
+        const diff = s.outputDiff && s.outputDiff[id];
+        parts.push(`<div class="feedback info" role="status"><div class="title">Not an exact match</div>${diff ? `<div class="alts">${esc(diff)}</div>` : ''}Your answer doesn’t match the official output/answer. Equivalent code can still be checked by running it, or show the solution to grade yourself.</div>`);
+      }
     }
     if (s.revealed[id]) {
-      const needsSelf = !isMC(q) && !(q.type === 'short_answer' && matchesOfficial(q, s.answers[id])) && hasAnswer(s, id);
+      const needsSelf = !isMC(q) && !(q.type === 'short_answer' && matchesOfficial(q, s.answers[id], s)) && hasAnswer(s, id);
       const sg = s.selfGrade[id];
       const self = needsSelf ? `<div class="selfgrade"><span>Compare with your answer. How did you do?</span>
           <button class="btn btn-sm ${sg === 'correct' ? 'chosen' : ''}" data-action="self" data-v="correct" aria-pressed="${sg === 'correct'}">I got it right</button>
           <button class="btn btn-sm ${sg === 'incorrect' ? 'chosen' : ''}" data-action="self" data-v="incorrect" aria-pressed="${sg === 'incorrect'}">I got it wrong</button></div>` : '';
-      const verdict = hasAnswer(s, id) && (isMC(q) || (q.type === 'short_answer' && matchesOfficial(q, s.answers[id])))
+      const verdict = hasAnswer(s, id) && (isMC(q) || (q.type === 'short_answer' && matchesOfficial(q, s.answers[id], s)))
         ? (statusOf(s, id) === 'correct' ? ' good' : ' bad') : ' info';
       parts.push(`<div class="feedback${verdict}">${officialAnswerHTML(q)}${self}</div>`);
     }
@@ -4351,7 +4615,7 @@
     }[st] || '';
     return `<div class="rv-part" id="rv-${q.id}">
       <p class="q-head"><span class="lbl">${esc(q.label)}</span>${promptParts(q.prompt).head}
-        <span class="part-meta">${pts} · <span class="badge ${badgeCls(st)}">${STATUS_LABEL[st]}</span></span></p>${promptParts(q.prompt).below}
+        <span class="part-meta">${pts} · <span class="badge ${badgeCls(st)}">${STATUS_LABEL[st]}</span></span></p>${promptParts(q.prompt).below}${illustrationHTML(q.illustration)}
       <div class="rv-block"><div class="rv-k">Your submitted answer</div>${sub}${origInk(a, q.problem).length ? `<div class="orig-slot" data-orig="part" data-q="${q.id}"></div>` : ''}${note}</div>
       <div class="feedback info rv-official">${officialAnswerHTML(q, 'Official Answer')}</div>
     </div>`;
@@ -4580,7 +4844,7 @@
     </div>`;
     return `<div class="part${ui.activeBlank && ui.activeBlank === q.blank ? ' active' : ''}" id="part-${id}" data-part="${id}" data-blank="${esc(q.blank || '')}">
       <p class="q-head"><span class="lbl">${esc(q.label)}</span>${pts}${promptParts(q.prompt).head}
-        <span class="part-meta">${exam && q.type === 'code' ? 'Code response' : TYPE_LABEL[q.type]} · <span class="diff-${q.difficulty}">${q.difficulty}</span></span></p>${promptParts(q.prompt).below}
+        <span class="part-meta">${exam && q.type === 'code' ? 'Code response' : TYPE_LABEL[q.type]} · <span class="diff-${q.difficulty}">${q.difficulty}</span></span></p>${promptParts(q.prompt).below}${illustrationHTML(q.illustration)}
       ${scopeNoteHTML(scopeNote('questions', id))}
       ${response}
       ${actions}
@@ -5290,8 +5554,16 @@
       case 'check': {
         if (isExam(s)) return; // no grading before an exam is submitted
         const ans = s.answers[q.id];
-        if (isMC(q)) s.checked[q.id] = gradeMC(q, ans) ? 'correct' : 'incorrect';
-        else s.checked[q.id] = matchesOfficial(q, ans) ? 'correct' : 'unmatched';
+        if (isMC(q)) {
+          s.checked[q.id] = gradeMC(q, ans) ? 'correct' : 'incorrect';
+        } else if (matchesOfficial(q, ans, s)) {
+          s.checked[q.id] = 'correct';
+        } else if (canCheckByOutput(q, ans, s)) {
+          checkAnswerByOutput(s, q, ans);
+          return;
+        } else {
+          s.checked[q.id] = 'unmatched';
+        }
         { const now = [s.checked[q.id], Date.now()]; // My Progress: the first Check counts as the first try, the latest as the latest result
           if (!isObj(s.firstCheck)) s.firstCheck = {};
           if (!isObj(s.lastCheck)) s.lastCheck = {};

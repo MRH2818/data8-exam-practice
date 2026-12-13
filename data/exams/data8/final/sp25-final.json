@@ -1,0 +1,1390 @@
+{
+  "schema_version": 1,
+  "language": "python",
+  "exam": {
+    "id": "sp25-final",
+    "label": "Spring 2025 Final",
+    "kind": "final",
+    "url": "https://www.data8.org/sp26/exams/Sp25_Final.pdf",
+    "complete": true
+  },
+  "problems": {
+    "sp25fn-1": {
+      "exam": "sp25-final",
+      "number": "1",
+      "title": "General",
+      "points": 21,
+      "intro": "Mixed Data 8 core concepts covering causal inference, facets of data science, NumPy arithmetic, Chebyshev's inequality, course A/B testing case studies, interpreting p-values, the normal curve, and Bayes' rule.",
+      "code": "import numpy as np\nfrom datascience import *\n\n# Part (c)\nprint('Part (c):', 3 + make_array(1, 4, 9) / np.arange(1, 4))"
+    },
+    "sp25fn-2": {
+      "exam": "sp25-final",
+      "number": "2",
+      "title": "Battle Bus College",
+      "points": 22,
+      "intro": "Battle Bus College at UC Berkeley has 10,000 graduating seniors in 2025. Thomas and Ramisha obtain a 1,000-row table `graduates` (`Name`, `GPA`) and test whether the true mean GPA of all graduating Battle Bus College seniors is `3.8` vs. different from `3.8` using a 90% bootstrap confidence interval at a `0.10` p-value cutoff."
+    },
+    "sp25fn-3": {
+      "exam": "sp25-final",
+      "number": "3",
+      "title": "Don't rain on my Glade!",
+      "points": 18,
+      "intro": "Marissa uses a 10,000-row table `weather` with columns `Precip` (int), `Humid` (int), and `Cond` (`'Rainy'`, `'Cloudy'`, or `'Sunny'`) to build a $k$-nearest neighbors classifier with an 80%/20% train/test split.",
+      "code": "import numpy as np\nfrom datascience import *\n\nweather = Table().with_columns(\n    'Precip', np.tile(make_array(82, 71, 16, 40, 90, 5, 12, 65, 22, 8), 1000),\n    'Humid', np.tile(make_array(73, 96, 94, 60, 88, 52, 70, 85, 55, 45), 1000),\n    'Cond', np.tile(make_array('Rainy', 'Cloudy', 'Sunny', 'Cloudy', 'Rainy', 'Sunny', 'Sunny', 'Rainy', 'Sunny', 'Sunny'), 1000)\n)\n\n# Part (b): 80/20 train/test split\nshuffled_table = weather.sample(k=10000, with_replacement=False)\ntraining_set = shuffled_table.⟦3b2⟧(⟦3b3⟧)\ntesting_set = shuffled_table.⟦3b4⟧(⟦3b5⟧)\nprint('Split rows:', training_set.num_rows, testing_set.num_rows)\n\n# Part (e): k = 7 classification\ntraining_set = training_set.with_column('Distance', ((training_set.column('Precip') - 75)**2 + (training_set.column('Humid') - 90)**2)**0.5)\nnearest_nbrs = training_set.⟦3e1⟧(⟦3e2⟧).⟦3e3⟧(⟦3e4⟧)\nneighbor_votes = nearest_nbrs.⟦3e5⟧(⟦3e6⟧).sort(⟦3e7⟧)\nprint('Predicted Cond:', neighbor_votes.column('Cond').item(0))"
+    },
+    "sp25fn-4": {
+      "exam": "sp25-final",
+      "number": "4",
+      "title": "Have a ball while taking this exam!",
+      "points": 19,
+      "intro": "The `nba_players` table records 2024–25 NBA regular-season stats (`Player`, `Steals`, `Assists`, `Minutes`, `Points`). Summary stats for `Steals` and `Points`: `r = 0.64`, `mean(Steals) = 1`, `SD(Steals) = 0.5`, `mean(Points) = 9`, `SD(Points) = 7`.\n\nIn part (d), the residual plot of `Minutes` (0 to 35) vs. `Residuals` bends downward from positive values near 0, dips negative around 18–25, and flares steeply upward with much larger spread around 30–35.",
+      "code": "import numpy as np\nfrom datascience import *\n\nnba_players = Table().with_columns(\n    'Player', make_array('Jimmy Butler', 'Zeke Nnaji', 'AJ Johnson', 'Darius Garland', 'DeAndre Jordan'),\n    'Steals', make_array(1, 0, 0, 1, 1),\n    'Assists', make_array(5, 1, 2, 6, 1),\n    'Minutes', make_array(32, 11, 22, 30, 12),\n    'Points', make_array(17, 3, 8, 21, 5)\n)\n\ndef rmse(a, b, c):\n    x = nba_players.column('Minutes')\n    y = nba_players.column('Points')\n    estimate = ⟦4e1⟧\n    return ⟦4e2⟧\n\nbest_params = minimize(rmse)\nprint('Best params len, values:', len(best_params), best_params)"
+    },
+    "sp25fn-5": {
+      "exam": "sp25-final",
+      "number": "5",
+      "title": "Read the questions on this exam very carefully!",
+      "points": 18,
+      "intro": "The 42-row `books` table has columns `Material` (`'Paperback'`/`'Hardcover'`), `Style` (`'Fiction'`/`'Nonfiction'`), `Children` (int `1` if Children's Books else `0`), `Pages` (int), `Volume` (float), `Weight` (float), and `Price` (float).\n\nFor part (b), the `Price (Dollars)` histogram has bins `[0, 10)` height ~0.2, `[10, 15)` height ~3.4, `[15, 20)` height ~4.9, `[20, 30)` height ~2.95, and `[30, 35]` height ~5.4.\n\nFor part (d), the paperback scatter plot of `Pages` vs. `Weight` shows one heavy outlier (*The Four Agreements*) with `Weight > 2` lbs (specifically ~2.3 lbs around 160 pages), while every other paperback has `Weight <= 1.25` lbs.",
+      "code": "import numpy as np\nfrom datascience import *\n\nbooks = Table().with_columns(\n    'Material', make_array('Paperback', 'Hardcover', 'Hardcover', 'Paperback'),\n    'Style', make_array('Nonfiction', 'Nonfiction', 'Fiction', 'Nonfiction'),\n    'Children', make_array(0, 0, 1, 0),\n    'Pages', make_array(464, 336, 40, 160),\n    'Volume', make_array(49.90, 60.13, 23.82, 22.0),\n    'Weight', make_array(0.90, 1.25, 0.70, 2.30),\n    'Price', make_array(19.00, 29.99, 10.99, 14.95)\n)\n\n# Part (c)\navg_price_plot = books.select(⟦5c1⟧).⟦5c2⟧(⟦5c3⟧).⟦5c4⟧(⟦5c5⟧)"
+    },
+    "sp25fn-6": {
+      "exam": "sp25-final",
+      "number": "6",
+      "title": "Probability and simulation",
+      "points": 18,
+      "intro": "The John Bragado Outpatient Center performs 3 independent colonoscopies per day, each failing with probability `0.10`. The Diya Garg Outpatient Center also performs 3 independent procedures per day with known failure distribution `0 -> 64/125, 1 -> 48/125, 2 -> 12/125, 3 -> 1/125` (represented by a helper `one_day_garg()` returning failed procedures that day).",
+      "code": "import numpy as np\nfrom datascience import *\n\ndef one_day_bragado():\n    return ⟦6b1⟧ * sample_proportions(⟦6b2⟧).item(0)\n\ndef one_day_garg():\n    return np.random.choice(make_array(0, 1, 2, 3), p=make_array(64/125, 48/125, 12/125, 1/125))\n\ndef successful_day():\n    ⟦6c1⟧:\n        ⟦6c2⟧\n    ⟦6c3⟧:\n        ⟦6c4⟧\n\nprint('Sample successful_day:', successful_day())"
+    }
+  },
+  "questions": [
+    {
+      "id": "sp25fn-1a",
+      "problem": "sp25fn-1",
+      "label": "(a)",
+      "points": 5,
+      "topics": [
+        "causality"
+      ],
+      "difficulty": "easy",
+      "type": "multi_select",
+      "prompt": "Wakefield studied only vaccinated children without unvaccinated comparisons and handpicked participants. Which obstacles to establishing causality did he introduce? Select all that apply.",
+      "choices": [
+        "The presence of confounding factors",
+        "The lack of treatment and control groups",
+        "The lack of random assignment"
+      ]
+    },
+    {
+      "id": "sp25fn-1b",
+      "problem": "sp25fn-1",
+      "label": "(b)",
+      "points": 4,
+      "topics": [
+        "expressions"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Comparing recorded U.S. aviation accidents from Jan–Apr 2025 (252) vs. the same period in 2024 (291) uses which facet of data science?",
+      "choices": [
+        "Exploration",
+        "Prediction",
+        "Inference"
+      ]
+    },
+    {
+      "id": "sp25fn-1c",
+      "problem": "sp25fn-1",
+      "label": "(c)",
+      "points": 3,
+      "topics": [
+        "expressions"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "What outputs when `3 + make_array(1, 4, 9) / np.arange(1, 4)` runs?",
+      "choices": [
+        "array([4, 5, 6])",
+        "array([4.0, 5.0, 6.0])",
+        "array([4.0, 3.5, 4.0])",
+        "array([4, 4, 4])",
+        "The code will produce an error.",
+        "The correct output is not listed here."
+      ]
+    },
+    {
+      "id": "sp25fn-1d",
+      "problem": "sp25fn-1",
+      "label": "(d)",
+      "points": 3,
+      "topics": [
+        "normal-clt"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "mono": true,
+      "prompt": "Vegetable prices have mean $2 and SD $1. By Chebyshev's bounds, at least what percent (0–100) of prices fall within $0 to $4?"
+    },
+    {
+      "id": "sp25fn-1e",
+      "problem": "sp25fn-1",
+      "label": "(e)",
+      "points": 2,
+      "topics": [
+        "hypothesis-ab"
+      ],
+      "difficulty": "medium",
+      "type": "multi_select",
+      "prompt": "In which Data 8 case studies did we perform an A/B test? Select all that apply.",
+      "choices": [
+        "Homework - Jade's face card game",
+        "Lecture/text - smoking and birth weights",
+        "Lab - vaccines with DeNero and Sahai",
+        "Lab - The Great British Bakeoff",
+        "Lecture/text - Mendel's pea plants",
+        "Homework - Gender identity and age"
+      ]
+    },
+    {
+      "id": "sp25fn-1f",
+      "problem": "sp25fn-1",
+      "label": "(f)",
+      "points": 2,
+      "topics": [
+        "hypothesis-ab"
+      ],
+      "difficulty": "easy",
+      "type": "multi_select",
+      "prompt": "Cyrus obtains a p-value of `0.01`. Which statements are true? Select all that apply.",
+      "choices": [
+        "Given the observed test statistic, the probability of the null hypothesis being true is 0.01.",
+        "If Cyrus had chosen a p-value cutoff of 0.05, he would reject the null hypothesis.",
+        "If the null hypothesis is true, the probability of observing the test statistic or something more extreme is 0.01."
+      ]
+    },
+    {
+      "id": "sp25fn-1g",
+      "problem": "sp25fn-1",
+      "label": "(g)",
+      "points": 1,
+      "topics": [
+        "normal-clt"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "mono": true,
+      "prompt": "TV ratings follow a normal curve centered at `8.9` with inflection points at `8.7` and `9.1`. What proportion (0–1) of shows are rated `8.7` or higher?",
+      "illustration": {
+        "src": "assets/figures/sp25-final-1g.png",
+        "alt": "Normal curve centered at 8.9 with inflection points marked at 8.7 and 9.1.",
+        "caption": "Spring 2025 Final Q1(g): Normal distribution of TV ratings (mean = 8.9, SD = 0.2)."
+      }
+    },
+    {
+      "id": "sp25fn-1h",
+      "problem": "sp25fn-1",
+      "label": "(h)",
+      "points": 1,
+      "topics": [
+        "bayes"
+      ],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "`2/3` of students enrolled in Regular lab (`1/3` visited office hours) and `1/3` in Self-service (`1/9` visited office hours). Given Sophie visits office hours, which lab format is more likely?",
+      "choices": [
+        "Regular lab",
+        "Self-service lab",
+        "Both regular and self-service are equally likely.",
+        "Another lab format"
+      ]
+    },
+    {
+      "id": "sp25fn-2ai",
+      "problem": "sp25fn-2",
+      "label": "(a)(i)",
+      "points": 3,
+      "topics": [
+        "hypothesis-ab"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Select an appropriate null hypothesis.",
+      "choices": [
+        "The average GPA of the seniors in the graduates table is 3.8.",
+        "The average GPA of all graduating Battle Bus College seniors is 3.8.",
+        "The average GPA of all graduating Battle Bus College seniors is different than 3.8.",
+        "The average GPA of the seniors in the graduates table is different than 3.8."
+      ]
+    },
+    {
+      "id": "sp25fn-2aii",
+      "problem": "sp25fn-2",
+      "label": "(a)(ii)",
+      "points": 2,
+      "topics": [
+        "hypothesis-ab"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Select an appropriate alternative hypothesis.",
+      "choices": [
+        "The average GPA of the seniors in the graduates table is 3.8.",
+        "The average GPA of all graduating Battle Bus College seniors is 3.8.",
+        "The average GPA of all graduating Battle Bus College seniors is different than 3.8.",
+        "The average GPA of the seniors in the graduates table is different than 3.8."
+      ]
+    },
+    {
+      "id": "sp25fn-2aiii",
+      "problem": "sp25fn-2",
+      "label": "(a)(iii)",
+      "points": 3,
+      "topics": [
+        "sampling"
+      ],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "To use `graduates` (1,000 UC Berkeley seniors) to test Battle Bus College's average GPA, what must be true about who is in the table and how they were chosen?",
+      "choices": [
+        "All 1,000 seniors must belong to Battle Bus College and be chosen via a simple random sample from all 10,000 Battle Bus College seniors.",
+        "At least half must be in Battle Bus College and sorted alphabetically.",
+        "They must be chosen by convenience from one dorm.",
+        "No sampling condition is required as long as there are 1,000 rows."
+      ]
+    },
+    {
+      "id": "sp25fn-2bi",
+      "problem": "sp25fn-2",
+      "label": "(b)(i)",
+      "points": 1,
+      "topics": [
+        "bootstrap-ci"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Ramisha and Thomas obtain their bootstrap samples from:",
+      "choices": [
+        "The 1,000 graduating seniors in the graduates table",
+        "All 10,000 graduating Battle Bus College seniors",
+        "All graduating UC Berkeley seniors"
+      ]
+    },
+    {
+      "id": "sp25fn-2bii",
+      "problem": "sp25fn-2",
+      "label": "(b)(ii)",
+      "points": 2,
+      "topics": [
+        "bootstrap-ci"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Ramisha and Thomas take their bootstrap samples:",
+      "choices": [
+        "With replacement",
+        "Without replacement"
+      ]
+    },
+    {
+      "id": "sp25fn-2biii",
+      "problem": "sp25fn-2",
+      "label": "(b)(iii)",
+      "points": 2,
+      "topics": [
+        "bootstrap-ci"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "The size of each bootstrap sample is:",
+      "choices": [
+        "10,000",
+        "2,000",
+        "1,000",
+        "Any of these sizes are appropriate."
+      ]
+    },
+    {
+      "id": "sp25fn-2c",
+      "problem": "sp25fn-2",
+      "label": "(c)",
+      "points": 4,
+      "topics": [
+        "bootstrap-ci"
+      ],
+      "difficulty": "easy",
+      "type": "multi_select",
+      "prompt": "Select the two percentiles of `grad_stats` needed for the 90% confidence interval.",
+      "choices": [
+        "0",
+        "2.5",
+        "5",
+        "10",
+        "90",
+        "95",
+        "97.5",
+        "100"
+      ]
+    },
+    {
+      "id": "sp25fn-2d",
+      "problem": "sp25fn-2",
+      "label": "(d)",
+      "points": 2,
+      "topics": [
+        "bootstrap-ci"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "They obtain the 90% CI `[3.85, 3.89]`. Interpret this interval.",
+      "choices": [
+        "We are 90 percent confident that the average GPA of graduating seniors in the graduates table is between 3.85 and 3.89.",
+        "There is a 90 percent chance that the average GPA of all graduating Battle Bus College seniors is between 3.85 and 3.89.",
+        "We are 90 percent confident that the average GPA of all graduating Battle Bus College seniors is between 3.85 and 3.89.",
+        "There is a 90 percent chance that the average GPA of graduating seniors in the graduates table is between 3.85 and 3.89."
+      ]
+    },
+    {
+      "id": "sp25fn-2e",
+      "problem": "sp25fn-2",
+      "label": "(e)",
+      "points": 3,
+      "topics": [
+        "bootstrap-ci",
+        "hypothesis-ab"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Based on the 90% CI `[3.85, 3.89]` and null value `3.8`, which hypothesis do they support?",
+      "choices": [
+        "Null hypothesis",
+        "Alternative hypothesis"
+      ]
+    },
+    {
+      "id": "sp25fn-3a",
+      "problem": "sp25fn-3",
+      "label": "(a)",
+      "points": 5,
+      "topics": [
+        "classification"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Predicting weather `Cond` (`Rainy`, `Cloudy`, or `Sunny`) is what type of prediction problem?",
+      "choices": [
+        "Regression",
+        "Classification"
+      ]
+    },
+    {
+      "id": "sp25fn-3bi",
+      "problem": "sp25fn-3",
+      "label": "(b)(i) A",
+      "points": 1,
+      "topics": [
+        "classification",
+        "sampling"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Fill in blank `A` in `shuffled_table = weather.sample(A)` to shuffle all 10,000 rows.",
+      "choices": [
+        "k = 10000, with_replacement = False",
+        "k = 10000, with_replacement = True",
+        "k = 8000, with_replacement = False",
+        "k = 8000, with_replacement = True",
+        "k = 2000, with_replacement = False",
+        "k = 2000, with_replacement = True"
+      ]
+    },
+    {
+      "id": "sp25fn-3b2",
+      "problem": "sp25fn-3",
+      "label": "(b)(ii) B",
+      "points": 0.5,
+      "topics": [
+        "tables"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "3b2",
+      "mono": true,
+      "prompt": "Fill in blank `3b2` to take the first 80% of rows for `training_set`."
+    },
+    {
+      "id": "sp25fn-3b3",
+      "problem": "sp25fn-3",
+      "label": "(b)(iii) C",
+      "points": 0.5,
+      "topics": [
+        "expressions",
+        "tables"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "3b3",
+      "mono": true,
+      "prompt": "Fill in blank `3b3` with the row index array for the first 8,000 rows."
+    },
+    {
+      "id": "sp25fn-3b4",
+      "problem": "sp25fn-3",
+      "label": "(b)(iv) D",
+      "points": 0.25,
+      "topics": [
+        "tables"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "3b4",
+      "mono": true,
+      "prompt": "Fill in blank `3b4` to extract the remaining 20% for `testing_set`."
+    },
+    {
+      "id": "sp25fn-3b5",
+      "problem": "sp25fn-3",
+      "label": "(b)(v) E",
+      "points": 0.25,
+      "topics": [
+        "expressions",
+        "tables"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "3b5",
+      "mono": true,
+      "prompt": "Fill in blank `3b5` with the index array for rows `8000` to `weather.num_rows`."
+    },
+    {
+      "id": "sp25fn-3c",
+      "problem": "sp25fn-3",
+      "label": "(c)",
+      "points": 3,
+      "topics": [
+        "classification"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Which formula correctly computes the Euclidean distance between a new day and a training day using `Precip` and `Humid`?",
+      "choices": [
+        "sqrt((Precip_new - Precip_train)^2 + (Humid_new - Humid_train)^2 + (Cond_new - Cond_train)^2)",
+        "sqrt((Precip_new - Precip_train)^2 + (Humid_new - Humid_train)^2)",
+        "sqrt((Precip_new - Humid_new)^2 + (Precip_train - Humid_train)^2)",
+        "sqrt((Precip_new - Precip_train) + (Humid_new - Humid_train))"
+      ]
+    },
+    {
+      "id": "sp25fn-3d",
+      "problem": "sp25fn-3",
+      "label": "(d)",
+      "points": 2,
+      "topics": [
+        "classification",
+        "functions-groups"
+      ],
+      "difficulty": "medium",
+      "type": "multi_select",
+      "prompt": "Which techniques can be used to compute the distance between the new observation and every training point? Select all that apply.",
+      "choices": [
+        "group",
+        "join",
+        "Conditional statements",
+        "Iteration",
+        "apply",
+        "pivot"
+      ]
+    },
+    {
+      "id": "sp25fn-3e1",
+      "problem": "sp25fn-3",
+      "label": "(e)(i) A",
+      "points": 1,
+      "topics": [
+        "tables"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "3e1",
+      "mono": true,
+      "prompt": "Fill in blank `3e1` to order training rows by distance."
+    },
+    {
+      "id": "sp25fn-3e2",
+      "problem": "sp25fn-3",
+      "label": "(e)(ii) B",
+      "points": 1,
+      "topics": [
+        "tables"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "3e2",
+      "mono": true,
+      "prompt": "Fill in blank `3e2` with the distance column name."
+    },
+    {
+      "id": "sp25fn-3e3",
+      "problem": "sp25fn-3",
+      "label": "(e)(iii) C",
+      "points": 0.5,
+      "topics": [
+        "tables"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "3e3",
+      "mono": true,
+      "prompt": "Fill in blank `3e3` to select the closest `k = 7` neighbors."
+    },
+    {
+      "id": "sp25fn-3e4",
+      "problem": "sp25fn-3",
+      "label": "(e)(iv) D",
+      "points": 0.5,
+      "topics": [
+        "tables"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "3e4",
+      "mono": true,
+      "prompt": "Fill in blank `3e4` with the index array for 7 rows."
+    },
+    {
+      "id": "sp25fn-3e5",
+      "problem": "sp25fn-3",
+      "label": "(e)(v) E",
+      "points": 0.5,
+      "topics": [
+        "functions-groups",
+        "classification"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "3e5",
+      "mono": true,
+      "prompt": "Fill in blank `3e5` to count neighbor votes per class."
+    },
+    {
+      "id": "sp25fn-3e6",
+      "problem": "sp25fn-3",
+      "label": "(e)(vi) F",
+      "points": 0.25,
+      "topics": [
+        "classification"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "3e6",
+      "mono": true,
+      "prompt": "Fill in blank `3e6` with the class column name."
+    },
+    {
+      "id": "sp25fn-3e7",
+      "problem": "sp25fn-3",
+      "label": "(e)(vii) G",
+      "points": 0.25,
+      "topics": [
+        "tables",
+        "classification"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "3e7",
+      "mono": true,
+      "prompt": "Fill in blank `3e7` to put the majority class at index `0`."
+    },
+    {
+      "id": "sp25fn-3f",
+      "problem": "sp25fn-3",
+      "label": "(f)",
+      "points": 1.5,
+      "topics": [
+        "classification"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Ishani wants to try different values of `k` and pick whichever performs best on the testing set. Is this appropriate?",
+      "choices": [
+        "Yes",
+        "No"
+      ]
+    },
+    {
+      "id": "sp25fn-4a",
+      "problem": "sp25fn-4",
+      "label": "(a)",
+      "points": 5,
+      "topics": [
+        "regression"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Select the slope of the least-squares regression line predicting `Points` from `Steals` (`r = 0.64`, `SD(Steals) = 0.5`, `SD(Points) = 7`).",
+      "choices": [
+        "0.64",
+        "0.64 * (7 / 0.5)",
+        "0.64 * (0.5 / 7)",
+        "The correct answer is not listed here."
+      ]
+    },
+    {
+      "id": "sp25fn-4b",
+      "problem": "sp25fn-4",
+      "label": "(b)",
+      "points": 3,
+      "topics": [
+        "classification",
+        "regression"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Using $k$-NN regression (`k = 5`), Zach Edey's 5 nearest neighbors have Points `5, 6, 5, 10, 9`. What Points will Reynaldi predict for Edey?",
+      "choices": [
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+      ]
+    },
+    {
+      "id": "sp25fn-4c",
+      "problem": "sp25fn-4",
+      "label": "(c)",
+      "points": 3,
+      "topics": [
+        "regression"
+      ],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "Given multiple regression `estimate of Points = 4 * Steals + 2 * Assists + 2`, interpret the `Steals` coefficient `4`.",
+      "choices": [
+        "For every steal per game, a player is expected to score an additional four points per game.",
+        "Among players who contribute the same number of assists per game, an additional steal made means that a player is expected to score an additional four points per game.",
+        "For every four steals per game, a player is expected to score one additional point per game.",
+        "Among players who contribute the same number of assists per game, four additional steals mean that a player is expected to score one additional point per game."
+      ]
+    },
+    {
+      "id": "sp25fn-4d",
+      "problem": "sp25fn-4",
+      "label": "(d)",
+      "points": 5,
+      "topics": [
+        "residuals-inference"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "The residual plot of `Minutes` vs. `Residuals` shows clear U-shaped curvature and increasing spread (fanning) for high minutes. Is the linear model suitable?",
+      "choices": [
+        "Yes",
+        "No",
+        "More information is needed to determine an answer."
+      ],
+      "illustration": {
+        "src": "assets/figures/sp25-final-4d.png",
+        "alt": "Residual scatter plot of Minutes vs. Residuals showing a U-shaped curve and widening spread at higher minutes.",
+        "caption": "Spring 2025 Final Q4(d): Residual plot of Minutes vs. Residuals."
+      }
+    },
+    {
+      "id": "sp25fn-4e1",
+      "problem": "sp25fn-4",
+      "label": "(e)(i) A",
+      "points": 1,
+      "topics": [
+        "residuals-inference",
+        "expressions"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "4e1",
+      "mono": true,
+      "prompt": "Fill in blank `4e1` for `estimate` using `a`, `b`, `c`, and `x`."
+    },
+    {
+      "id": "sp25fn-4e2",
+      "problem": "sp25fn-4",
+      "label": "(e)(ii) B",
+      "points": 1,
+      "topics": [
+        "residuals-inference"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "4e2",
+      "mono": true,
+      "prompt": "Fill in blank `4e2` to return the RMSE between `y` and `estimate`."
+    },
+    {
+      "id": "sp25fn-4f",
+      "problem": "sp25fn-4",
+      "label": "(f)",
+      "points": 1,
+      "topics": [
+        "residuals-inference"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "What is the length of the array returned by `minimize(rmse)`?",
+      "choices": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "id": "sp25fn-5a",
+      "problem": "sp25fn-5",
+      "label": "(a)",
+      "points": 5,
+      "topics": [
+        "viz"
+      ],
+      "difficulty": "medium",
+      "type": "single_choice",
+      "prompt": "How many of the 7 variables in `books` (`Material`, `Style`, `Children`, `Pages`, `Volume`, `Weight`, `Price`) are categorical?",
+      "choices": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ]
+    },
+    {
+      "id": "sp25fn-5b",
+      "problem": "sp25fn-5",
+      "label": "(b)",
+      "points": 3,
+      "topics": [
+        "viz"
+      ],
+      "difficulty": "hard",
+      "type": "single_choice",
+      "prompt": "Using the `books` `Price` histogram (`[0, 10)` h~0.2, `[10, 15)` h~3.4, `[15, 20)` h~4.9, `[20, 30)` h~2.95, `[30, 35]` h~5.4), which statement is true?",
+      "choices": [
+        "Roughly 15% of books are priced between 20 and 25 dollars.",
+        "There are more books priced between 15 and 20 dollars than there are books priced between 20 and 25 dollars.",
+        "Over 50% of books are priced less than 20 dollars.",
+        "None of the statements are true."
+      ],
+      "illustration": {
+        "src": "assets/figures/sp25-final-5b.png",
+        "alt": "Density histogram of book Price (Dollars) with uneven bins [0,10), [10,15), [15,20), [20,30), [30,35].",
+        "caption": "Spring 2025 Final Q5(b): Density histogram of book prices."
+      }
+    },
+    {
+      "id": "sp25fn-5c1",
+      "problem": "sp25fn-5",
+      "label": "(c)(i) A",
+      "points": 1,
+      "topics": [
+        "tables"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "5c1",
+      "mono": true,
+      "prompt": "Fill in blank `5c1` with the columns needed for average price by material."
+    },
+    {
+      "id": "sp25fn-5c2",
+      "problem": "sp25fn-5",
+      "label": "(c)(ii) B",
+      "points": 1,
+      "topics": [
+        "functions-groups"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "5c2",
+      "mono": true,
+      "prompt": "Fill in blank `5c2` to aggregate by material."
+    },
+    {
+      "id": "sp25fn-5c3",
+      "problem": "sp25fn-5",
+      "label": "(c)(iii) C",
+      "points": 1,
+      "topics": [
+        "functions-groups"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "5c3",
+      "mono": true,
+      "prompt": "Fill in blank `5c3` with the grouping column and `np.average`."
+    },
+    {
+      "id": "sp25fn-5c4",
+      "problem": "sp25fn-5",
+      "label": "(c)(iv) D",
+      "points": 1,
+      "topics": [
+        "viz"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "5c4",
+      "mono": true,
+      "prompt": "Fill in blank `5c4` so materials sit on the vertical axis and bars show prices horizontally."
+    },
+    {
+      "id": "sp25fn-5c5",
+      "problem": "sp25fn-5",
+      "label": "(c)(v) E",
+      "points": 1,
+      "topics": [
+        "viz"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "5c5",
+      "mono": true,
+      "prompt": "Fill in blank `5c5` with the category column for the vertical axis."
+    },
+    {
+      "id": "sp25fn-5d",
+      "problem": "sp25fn-5",
+      "label": "(d)",
+      "points": 3,
+      "topics": [
+        "tables"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "mono": true,
+      "prompt": "Write one line of Python code returning the 1-row table for the heavy paperback outlier *The Four Agreements* (`Weight > 2` lbs).",
+      "illustration": {
+        "src": "assets/figures/sp25-final-5d.png",
+        "alt": "Scatter plot of Pages vs. Weight (Pounds) for Paperback books showing outlier The Four Agreements near (162, 2.31).",
+        "caption": "Spring 2025 Final Q5(d): Paperback Pages vs. Weight scatter plot."
+      }
+    },
+    {
+      "id": "sp25fn-5e",
+      "problem": "sp25fn-5",
+      "label": "(e)",
+      "points": 2,
+      "topics": [
+        "functions-groups"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "To cross-classify average price across `Material` (Hardcover/Paperback) and `Children` (0/1) for direct comparison, which method is more efficient?",
+      "choices": [
+        "group",
+        "pivot"
+      ]
+    },
+    {
+      "id": "sp25fn-6a",
+      "problem": "sp25fn-6",
+      "label": "(a)",
+      "points": 2,
+      "topics": [
+        "iteration-chance"
+      ],
+      "difficulty": "medium",
+      "type": "short_answer",
+      "mono": true,
+      "prompt": "For 3 independent colonoscopies at Bragado (each failing with probability 0.1), what are the exact probabilities for `0, 1, 3` failed procedures (comma-separated fractions out of 1000)?"
+    },
+    {
+      "id": "sp25fn-6b1",
+      "problem": "sp25fn-6",
+      "label": "(b)(i) A",
+      "points": 1,
+      "topics": [
+        "sampling"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "6b1",
+      "mono": true,
+      "prompt": "Fill in blank `6b1` to convert the failed proportion to the count of failed procedures."
+    },
+    {
+      "id": "sp25fn-6b2",
+      "problem": "sp25fn-6",
+      "label": "(b)(ii) B",
+      "points": 1,
+      "topics": [
+        "sampling"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "6b2",
+      "mono": true,
+      "prompt": "Fill in blank `6b2` with the sample size and probabilities array for `sample_proportions`."
+    },
+    {
+      "id": "sp25fn-6c1",
+      "problem": "sp25fn-6",
+      "label": "(c)(i) A",
+      "points": 0.5,
+      "topics": [
+        "iteration-chance"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "6c1",
+      "mono": true,
+      "prompt": "Fill in blank `6c1` with the `if` condition testing 0 total failures across both clinics."
+    },
+    {
+      "id": "sp25fn-6c2",
+      "problem": "sp25fn-6",
+      "label": "(c)(ii) B",
+      "points": 1,
+      "topics": [
+        "iteration-chance"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "6c2",
+      "mono": true,
+      "prompt": "Fill in blank `6c2`."
+    },
+    {
+      "id": "sp25fn-6c3",
+      "problem": "sp25fn-6",
+      "label": "(c)(iii) C",
+      "points": 1.5,
+      "topics": [
+        "iteration-chance"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "6c3",
+      "mono": true,
+      "prompt": "Fill in blank `6c3`."
+    },
+    {
+      "id": "sp25fn-6c4",
+      "problem": "sp25fn-6",
+      "label": "(c)(iv) D",
+      "points": 1,
+      "topics": [
+        "iteration-chance"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "blank": "6c4",
+      "mono": true,
+      "prompt": "Fill in blank `6c4`."
+    },
+    {
+      "id": "sp25fn-6d",
+      "problem": "sp25fn-6",
+      "label": "(d)",
+      "points": 5,
+      "topics": [
+        "iteration-chance"
+      ],
+      "difficulty": "medium",
+      "type": "code",
+      "prompt": "Write `one_year()` to simulate 365 days using `successful_day()` and return the count of days with no failed procedures across the year."
+    },
+    {
+      "id": "sp25fn-6ei",
+      "problem": "sp25fn-6",
+      "label": "(e)(i)",
+      "points": 2,
+      "topics": [
+        "normal-clt"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "mono": false,
+      "prompt": "What shape should the histogram of 1,000 annual totals from `one_year()` take?"
+    },
+    {
+      "id": "sp25fn-6eii",
+      "problem": "sp25fn-6",
+      "label": "(e)(ii)",
+      "points": 1,
+      "topics": [
+        "normal-clt"
+      ],
+      "difficulty": "easy",
+      "type": "short_answer",
+      "mono": false,
+      "prompt": "Which mathematical result guarantees that shape?"
+    },
+    {
+      "id": "sp25fn-6f",
+      "problem": "sp25fn-6",
+      "label": "(f)",
+      "points": 2,
+      "topics": [
+        "hypothesis-ab"
+      ],
+      "difficulty": "easy",
+      "type": "single_choice",
+      "prompt": "Which test statistic tests whether Garg and Bragado share the same probability distribution over 0, 1, 2, 3 failures?",
+      "choices": [
+        "Absolute difference in proportions",
+        "Difference in proportions",
+        "Total variation distance",
+        "None of these test statistics are appropriate."
+      ]
+    }
+  ],
+  "answer_key": {
+    "sp25fn-1a": {
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explain": "Without an unvaccinated control group or random assignment, confounding factors cannot be ruled out."
+    },
+    "sp25fn-1b": {
+      "correct": 0,
+      "explain": "Summarizing observed accident counts in two time periods is Exploration."
+    },
+    "sp25fn-1c": {
+      "correct": 1,
+      "explain": "`make_array(1,4,9) / make_array(1,2,3) = array([1.0, 2.0, 3.0])`; adding `3` gives `array([4.0, 5.0, 6.0])` (float division)."
+    },
+    "sp25fn-1d": {
+      "accepted": [
+        "75",
+        "75%"
+      ],
+      "explain": "$[0, 4]$ is $2 \\pm 2\\text{ SDs}$. By Chebyshev's inequality, at least $1 - 1/2^2 = 75\\%$ fall in $[0, 4]$."
+    },
+    "sp25fn-1e": {
+      "correct": [
+        1,
+        3,
+        5
+      ],
+      "explain": "Smoking & birth weights, Great British Bakeoff, and Gender identity & age compared two groups via permutation A/B testing."
+    },
+    "sp25fn-1f": {
+      "correct": [
+        1,
+        2
+      ],
+      "explain": "The p-value assumes $H_0$ is true (it is not $P(H_0 \\mid \\text{data})$), and $0.01 < 0.05$ leads to rejecting $H_0$."
+    },
+    "sp25fn-1g": {
+      "accepted": [
+        "0.84",
+        ".84",
+        "0.8413"
+      ],
+      "explain": "Inflection points at $8.9 \\pm 0.2$ imply $\\text{SD} = 0.2$. Thus $8.7$ is $z = -1$, so $P(X \\ge 8.7) \\approx 0.5 + 0.68/2 = 0.84$."
+    },
+    "sp25fn-1h": {
+      "correct": 0,
+      "explain": "$P(\\text{Reg} \\cap \\text{OH}) = \\frac{2}{3}\\cdot\\frac{1}{3} = \\frac{2}{9} = \\frac{6}{27}$ vs. $P(\\text{Self} \\cap \\text{OH}) = \\frac{1}{3}\\cdot\\frac{1}{9} = \\frac{1}{27}$, so Regular lab is 6× more likely."
+    },
+    "sp25fn-2ai": {
+      "correct": 1,
+      "explain": "Hypotheses concern the population (all 10,000 graduating Battle Bus College seniors), not the sample table."
+    },
+    "sp25fn-2aii": {
+      "correct": 2,
+      "explain": "Ramisha disagrees with Thomas ('equal to 3.8'), making the two-sided population alternative 'different than 3.8'."
+    },
+    "sp25fn-2aiii": {
+      "correct": 0,
+      "explain": "All 1,000 rows must be Battle Bus College seniors drawn via a simple random sample from the 10,000 graduating class."
+    },
+    "sp25fn-2bi": {
+      "correct": 0,
+      "explain": "Bootstrap resamples are always drawn from the original sample (`graduates`)."
+    },
+    "sp25fn-2bii": {
+      "correct": 0,
+      "explain": "Bootstrapping samples with replacement."
+    },
+    "sp25fn-2biii": {
+      "correct": 2,
+      "explain": "Each bootstrap resample has the same size as the original sample (`1,000`)."
+    },
+    "sp25fn-2c": {
+      "correct": [
+        2,
+        5
+      ],
+      "explain": "A 90% CI leaves 5% in each tail, corresponding to `percentile(5, ...)` and `percentile(95, ...)`."
+    },
+    "sp25fn-2d": {
+      "correct": 2,
+      "explain": "Confidence intervals estimate the true population parameter (all Battle Bus College seniors), expressed in terms of confidence, not probability."
+    },
+    "sp25fn-2e": {
+      "correct": 1,
+      "explain": "`3.8` falls outside `[3.85, 3.89]`, so at a 10% cutoff we reject $H_0$ and support the alternative."
+    },
+    "sp25fn-3a": {
+      "correct": 1,
+      "explain": "`Cond` is categorical (`Rainy`, `Cloudy`, `Sunny`), so this is Classification."
+    },
+    "sp25fn-3bi": {
+      "correct": 0,
+      "explain": "Randomly permute all `10000` rows without replacement before splitting."
+    },
+    "sp25fn-3b2": {
+      "accepted": [
+        "take"
+      ],
+      "explain": "Use `.take(...)` to index rows."
+    },
+    "sp25fn-3b3": {
+      "accepted": [
+        "np.arange(8000)"
+      ],
+      "explain": "First 8,000 rows are indices `0..7999`."
+    },
+    "sp25fn-3b4": {
+      "accepted": [
+        "take"
+      ],
+      "explain": "Use `.take(...)` for the remaining rows."
+    },
+    "sp25fn-3b5": {
+      "accepted": [
+        "np.arange(8000, weather.num_rows)",
+        "np.arange(8000, 10000)"
+      ],
+      "explain": "Rows `8000` through the end form the 20% test set."
+    },
+    "sp25fn-3c": {
+      "correct": 1,
+      "explain": "Euclidean distance uses the square root of summed squared differences across numerical features (`Precip` and `Humid`, not string `Cond`)."
+    },
+    "sp25fn-3d": {
+      "correct": [
+        3,
+        4
+      ],
+      "explain": "You can iterate over rows or call `.apply(...)` on `training_set`."
+    },
+    "sp25fn-3e1": {
+      "accepted": [
+        "sort"
+      ],
+      "explain": "Sort ascending by `'Distance'`."
+    },
+    "sp25fn-3e2": {
+      "accepted": [
+        "'Distance'",
+        "\"Distance\""
+      ],
+      "explain": "Sort on `'Distance'`."
+    },
+    "sp25fn-3e3": {
+      "accepted": [
+        "take"
+      ],
+      "explain": "Take the first 7 rows."
+    },
+    "sp25fn-3e4": {
+      "accepted": [
+        "np.arange(7)"
+      ],
+      "explain": "`np.arange(7)` takes the 7 nearest neighbors."
+    },
+    "sp25fn-3e5": {
+      "accepted": [
+        "group"
+      ],
+      "explain": "Group by `'Cond'` to count votes."
+    },
+    "sp25fn-3e6": {
+      "accepted": [
+        "'Cond'",
+        "\"Cond\""
+      ],
+      "explain": "Group on `'Cond'`."
+    },
+    "sp25fn-3e7": {
+      "accepted": [
+        "'count', descending=True",
+        "\"count\", descending=True"
+      ],
+      "explain": "Sort counts descending so index `0` is the majority class."
+    },
+    "sp25fn-3f": {
+      "correct": 1,
+      "explain": "No: the testing set must remain unseen until final evaluation; tune `k` using a validation split."
+    },
+    "sp25fn-4a": {
+      "correct": 1,
+      "explain": "$\\text{slope} = r \\cdot \\frac{\\text{SD}_y}{\\text{SD}_x} = 0.64 \\cdot \\frac{7}{0.5}$."
+    },
+    "sp25fn-4b": {
+      "correct": 2,
+      "explain": "In $k$-NN regression, predict the mean of the neighbors: $(5 + 6 + 5 + 10 + 9)/5 = 35/5 = 7$."
+    },
+    "sp25fn-4c": {
+      "correct": 1,
+      "explain": "In multiple regression, a coefficient gives the expected change in $Y$ per unit increase in $X_1$ *holding the other predictors fixed* (`Assists`)."
+    },
+    "sp25fn-4d": {
+      "correct": 1,
+      "explain": "No: systematic curvature and non-constant variance (fanning) in residuals indicate a linear model is unsuitable."
+    },
+    "sp25fn-4e1": {
+      "accepted": [
+        "a * x**2 + b * x + c",
+        "a*x**2 + b*x + c"
+      ],
+      "explain": "Evaluate the quadratic polynomial $ax^2 + bx + c$."
+    },
+    "sp25fn-4e2": {
+      "accepted": [
+        "np.average((y - estimate)**2)**0.5",
+        "np.mean((y - estimate)**2)**0.5",
+        "np.sqrt(np.mean((y - estimate)**2))",
+        "np.sqrt(np.average((y - estimate)**2))"
+      ],
+      "explain": "RMSE is the square root of the mean squared residual."
+    },
+    "sp25fn-4f": {
+      "correct": 2,
+      "explain": "`rmse` takes 3 parameters (`a, b, c`), so `minimize(rmse)` returns a 3-element array."
+    },
+    "sp25fn-5a": {
+      "correct": 2,
+      "explain": "`Material`, `Style`, and the 0/1 indicator `Children` are 3 categorical variables."
+    },
+    "sp25fn-5b": {
+      "correct": 3,
+      "explain": "`[20, 30)` is a single bin of width 10 (~29.5%), so we cannot read `[20, 25)` separately; `[15, 20)` holds `5 * 4.9 = 24.5%` (which can be less than `[20, 25)` if concentrated there), and `[0, 20)` is only `10*0.2 + 5*3.4 + 5*4.9 = 43.5% < 50%`. Thus none of the statements are true."
+    },
+    "sp25fn-5c1": {
+      "accepted": [
+        "'Price', 'Material'",
+        "'Material', 'Price'",
+        "'Material','Price'"
+      ],
+      "explain": "Select `'Price'` and `'Material'`."
+    },
+    "sp25fn-5c2": {
+      "accepted": [
+        "group"
+      ],
+      "explain": "Group by `'Material'`."
+    },
+    "sp25fn-5c3": {
+      "accepted": [
+        "'Material', np.average",
+        "'Material', np.mean"
+      ],
+      "explain": "Compute average price for each material."
+    },
+    "sp25fn-5c4": {
+      "accepted": [
+        "barh"
+      ],
+      "explain": "`.barh('Material')` puts categories on the vertical axis and values horizontally."
+    },
+    "sp25fn-5c5": {
+      "accepted": [
+        "'Material'",
+        "\"Material\""
+      ],
+      "explain": "Pass `'Material'` to `.barh(...)`."
+    },
+    "sp25fn-5d": {
+      "accepted": [
+        "books.where('Material', 'Paperback').where('Weight', are.above(2))",
+        "books.where('Material', 'Paperback').sort('Weight', descending=True).take(0)",
+        "books.where('Material', 'Paperback').where('Weight', are.above(1.5))"
+      ],
+      "explain": "Filter for `'Paperback'` and `Weight > 2` (since *The Four Agreements* is the sole paperback over 2 lbs)."
+    },
+    "sp25fn-5e": {
+      "correct": 1,
+      "explain": "`.pivot(...)` places `'Hardcover'`/`'Paperback'` and `'Children'` side-by-side for direct comparison."
+    },
+    "sp25fn-6a": {
+      "accepted": [
+        "729/1000, 243/1000, 1/1000",
+        "729/1000,243/1000,1/1000",
+        "0.729, 0.243, 0.001"
+      ],
+      "explain": "$\\binom{3}{0}(0.1)^0(0.9)^3 = 729/1000$, $\\binom{3}{1}(0.1)^1(0.9)^2 = 243/1000$, $\\binom{3}{3}(0.1)^3 = 1/1000$."
+    },
+    "sp25fn-6b1": {
+      "accepted": [
+        "3"
+      ],
+      "explain": "Multiply the failure proportion from 3 draws by `3`."
+    },
+    "sp25fn-6b2": {
+      "accepted": [
+        "3, make_array(0.1, 0.9)",
+        "3, make_array(1/10, 9/10)",
+        "sample_size=3, probabilities=make_array(1/10, 9/10)",
+        "sample_size=3, probabilities=make_array(0.1, 0.9)"
+      ],
+      "explain": "Sample 3 trials with `[0.1, 0.9]` failure/success probabilities."
+    },
+    "sp25fn-6c1": {
+      "accepted": [
+        "if one_day_bragado() + one_day_garg() == 0",
+        "if (one_day_bragado() == 0) and (one_day_garg() == 0)"
+      ],
+      "explain": "Zero failures across both clinics means their sum of failures is 0."
+    },
+    "sp25fn-6c2": {
+      "accepted": [
+        "return True"
+      ],
+      "explain": "Return `True` when both clinics have 0 failures."
+    },
+    "sp25fn-6c3": {
+      "accepted": [
+        "else"
+      ],
+      "explain": "Otherwise return `False`."
+    },
+    "sp25fn-6c4": {
+      "accepted": [
+        "return False"
+      ],
+      "explain": "Return `False` when any failure occurred."
+    },
+    "sp25fn-6d": {
+      "accepted": [
+        "def one_year():\n    simulated_days = make_array()\n    for i in np.arange(365):\n        one_sim = successful_day()\n        simulated_days = np.append(simulated_days, one_sim)\n    return np.sum(simulated_days)"
+      ],
+      "explain": "Simulate 365 independent days via `successful_day()` and sum (or count nonzero) `True` results."
+    },
+    "sp25fn-6ei": {
+      "accepted": [
+        "bell",
+        "bell-shaped",
+        "bell curve",
+        "normal"
+      ],
+      "explain": "Sum of 365 i.i.d. indicators produces a bell-shaped / normal distribution."
+    },
+    "sp25fn-6eii": {
+      "accepted": [
+        "Central Limit Theorem",
+        "CLT"
+      ],
+      "explain": "The Central Limit Theorem states that the sum/average of a large i.i.d. random sample is roughly normally distributed."
+    },
+    "sp25fn-6f": {
+      "correct": 2,
+      "explain": "Comparing two discrete distributions across multiple categories `{0, 1, 2, 3}` uses Total Variation Distance."
+    }
+  }
+}
