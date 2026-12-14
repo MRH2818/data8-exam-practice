@@ -259,7 +259,8 @@
       "difficulty": "easy",
       "type": "short_answer",
       "mono": true,
-      "prompt": "Fill in blank `2f1` so `pop_millions` is an array of each country's population in millions."
+      "prompt": "Fill in blank `[2f1]`.",
+      "stem": "**(f)** Convert each country's `Population` to millions (`pop_millions`) and add `'Population (millions)'` to `teams`."
     },
     {
       "id": "su26mt-2f2",
@@ -273,7 +274,7 @@
       "difficulty": "easy",
       "type": "short_answer",
       "mono": true,
-      "prompt": "Fill in blank `2f2` to add `'Population (millions)'` to `teams`."
+      "prompt": "Fill in blank `[2f2]`."
     },
     {
       "id": "su26mt-2g",
@@ -355,7 +356,8 @@
       "difficulty": "medium",
       "type": "short_answer",
       "mono": true,
-      "prompt": "Fill in blank `2i3_1` to build `player_counts_table` with columns `'Nation'` and `'Top 100'` from `players`."
+      "prompt": "Fill in blank `[2i3_1]`.",
+      "stem": "**(i)(iii)** Build `player_counts_table` (`'Nation'`, `'Top 100'` count from `players`) and combine with `teams` to form a table with columns `'Nation'`, `'Top 100'`, and `'Ranking'`."
     },
     {
       "id": "su26mt-2i3_2",
@@ -369,7 +371,7 @@
       "difficulty": "medium",
       "type": "short_answer",
       "mono": true,
-      "prompt": "Fill in blank `2i3_2` to join `teams` with `player_counts_table` and select only `'Nation'`, `'Top 100'`, and `'Ranking'`."
+      "prompt": "Fill in blank `[2i3_2]`."
     },
     {
       "id": "su26mt-3a",
@@ -396,7 +398,8 @@
       "difficulty": "easy",
       "type": "short_answer",
       "mono": true,
-      "prompt": "Fill in blank `3b1` after `np.` to randomly draw `first_ball` from `box`."
+      "prompt": "Fill in blank `[3b1]`.",
+      "stem": "**(b)** Complete `game()` to simulate one play of the 2-draw box game (replacing `'W'` if drawn first, removing `'R'` if drawn first) and return the number of white balls drawn."
     },
     {
       "id": "su26mt-3b2",
@@ -410,7 +413,7 @@
       "difficulty": "easy",
       "type": "short_answer",
       "mono": true,
-      "prompt": "Fill in blank `3b2` for the `if` condition when the box composition needs to change."
+      "prompt": "Fill in blank `[3b2]`."
     },
     {
       "id": "su26mt-3b3",
@@ -424,7 +427,7 @@
       "difficulty": "easy",
       "type": "short_answer",
       "mono": true,
-      "prompt": "Fill in blank `3b3` to update `box` when the first ball drawn was `'R'`."
+      "prompt": "Fill in blank `[3b3]`."
     },
     {
       "id": "su26mt-3b4",
@@ -438,7 +441,7 @@
       "difficulty": "easy",
       "type": "short_answer",
       "mono": true,
-      "prompt": "Fill in blank `3b4` to draw `second_ball` from the updated `box`."
+      "prompt": "Fill in blank `[3b4]`."
     },
     {
       "id": "su26mt-3b5",
@@ -452,7 +455,7 @@
       "difficulty": "easy",
       "type": "short_answer",
       "mono": true,
-      "prompt": "Fill in blank `3b5` to return the number of `'W'` balls in `hand`."
+      "prompt": "Fill in blank `[3b5]`."
     },
     {
       "id": "su26mt-3c1",
@@ -466,7 +469,8 @@
       "difficulty": "easy",
       "type": "short_answer",
       "mono": true,
-      "prompt": "Fill in blank `3c1` to initialize `game_results` before the loop."
+      "prompt": "Fill in blank `[3c1]`.",
+      "stem": "**(c)** Simulate 1,000 repetitions of `game()` and store all outcomes in the array `game_results`."
     },
     {
       "id": "su26mt-3c2",
@@ -480,7 +484,7 @@
       "difficulty": "easy",
       "type": "short_answer",
       "mono": true,
-      "prompt": "Fill in blank `3c2` to repeat the simulation 1,000 times."
+      "prompt": "Fill in blank `[3c2]`."
     },
     {
       "id": "su26mt-3c3",
@@ -494,7 +498,7 @@
       "difficulty": "easy",
       "type": "short_answer",
       "mono": true,
-      "prompt": "Fill in blank `3c3` inside `np.append(...)` to append each simulated game outcome."
+      "prompt": "Fill in blank `[3c3]`."
     },
     {
       "id": "su26mt-3d",

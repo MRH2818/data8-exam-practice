@@ -260,7 +260,8 @@
       "difficulty": "easy",
       "type": "short_answer",
       "mono": true,
-      "prompt": "Fill in blank `3a1` to assign row indices `0, 1, ..., tbl.num_rows - 1` to `'Row Number'`."
+      "prompt": "Fill in blank `[3a1]`.",
+      "stem": "**(a)** Complete `my_split(tbl, pct)` to assign `'Row Number'` indices `0..tbl.num_rows-1`, randomly sample `pct%` of row indices without replacement into `train`, and put the remaining rows into `test`."
     },
     {
       "id": "su26final-3a2",
@@ -274,7 +275,7 @@
       "difficulty": "easy",
       "type": "short_answer",
       "mono": true,
-      "prompt": "Fill in blank `3a2` to extract the `'Row Number'` array from `tbl`."
+      "prompt": "Fill in blank `[3a2]`."
     },
     {
       "id": "su26final-3a3",
@@ -288,7 +289,7 @@
       "difficulty": "easy",
       "type": "short_answer",
       "mono": true,
-      "prompt": "Fill in blank `3a3` so rows are sampled **without** replacement."
+      "prompt": "Fill in blank `[3a3]`."
     },
     {
       "id": "su26final-3a4",
@@ -302,7 +303,7 @@
       "difficulty": "easy",
       "type": "short_answer",
       "mono": true,
-      "prompt": "Fill in blank `3a4` to select the chosen `train_rows` from `tbl`."
+      "prompt": "Fill in blank `[3a4]`."
     },
     {
       "id": "su26final-3a5",
@@ -316,7 +317,7 @@
       "difficulty": "easy",
       "type": "short_answer",
       "mono": true,
-      "prompt": "Fill in blank `3a5` with the `Table` method used to keep remaining rows."
+      "prompt": "Fill in blank `[3a5]`."
     },
     {
       "id": "su26final-3a6",
@@ -330,7 +331,7 @@
       "difficulty": "easy",
       "type": "short_answer",
       "mono": true,
-      "prompt": "Fill in blank `3a6` inside `are.not_contained_in(...)`."
+      "prompt": "Fill in blank `[3a6]`."
     },
     {
       "id": "su26final-3b",

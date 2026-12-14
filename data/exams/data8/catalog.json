@@ -194,7 +194,7 @@
         "number": "3",
         "title": "OSki Trip",
         "points": 16,
-        "intro": "Table `availability` has `Weekend`, `Month`, `Desired Location`. Table `hotels` has `Hotel`, `Date`, `Price ($)`, `Rating`, `Location`."
+        "intro": "Table `availability` has `Weekend`, `Month`, `Desired Location`. Table `hotels` has `Hotel`, `Date`, `Price ($)`, `Rating`, `Location`.\n\n• **Part (b):** Create `final_options` of hotels matching both desired location and available weekend with columns `Hotel`, `Weekend`, `Location`, `Price ($)`, and `Rating` in that order.\n• **Part (c):** Assign `selected_hotel` to the name of the highest-rated hotel under a `$750` budget on the earliest available weekend.\n• **Part (d):** Using `filtered_hotels`, plot how average price changes across weekend dates."
       },
       "fa25f-4": {
         "exam": "fa25-final",
@@ -376,7 +376,7 @@
         "number": "5",
         "title": "Matcha Break",
         "points": 20,
-        "intro": "The Data 8 course staff team has a 38-row table `mind` with columns `Name` (str), `Favorite Drink` (str), and `Price` (float, pre-tax price in dollars)."
+        "intro": "The Data 8 course staff team has a 38-row table `mind` with columns `Name` (str), `Favorite Drink` (str), and `Price` (float, pre-tax price in dollars).\n\n• **Part (a):** Assign `num_matcha_lovers` to the number of staff whose favorite drink contains `'Matcha'`.\n• **Part (b):** Assign `taxed_mind` to a copy of `mind` with `'Price'` replaced by the post-tax price after Berkeley's `10.25%` sales tax rounded to the nearest cent.\n• **Part (c):** Complete `dollar_price(price)` returning the price string formatted with a leading `'$'` (e.g. `'$7.72'`).\n• **Part (d):** Add a `'Dollar Price'` column to `taxed_mind` using `dollar_price`."
       },
       "sp25mt-1": {
         "exam": "sp25-mt",
@@ -558,7 +558,7 @@
         "number": "1",
         "title": "Yogurt Probability Park",
         "points": 20,
-        "intro": "A frozen yogurt shop in Berkeley has been open for one year. The owner collects the shop's net earnings from **each day of the past year** in `daily_nets` and plots a histogram (skewed left, peak in `[8500, 9000)` and mean/median in `[8000, 8500)`).\n\nNext, the owner finds a database of monthly incomes of all 550,000 frozen yogurt shop owners in the US: mean = $8,000, SD = $4,500, all incomes non-negative.\n\nFinally, each frozen yogurt cone has random flavor: 30% chocolate, 10% strawberry, 60% vanilla."
+        "intro": "A frozen yogurt shop in Berkeley has been open for one year. The owner collects the shop's net earnings from **each day of the past year** in `daily_nets` and plots a histogram (skewed left, peak in `[8500, 9000)` and mean/median in `[8000, 8500)`).\n\nNext, the owner finds a database of monthly incomes of all 550,000 frozen yogurt shop owners in the US: mean = $8,000, SD = $4,500, all incomes non-negative.\n\nFinally, each frozen yogurt cone has random flavor: 30% chocolate, 10% strawberry, 60% vanilla.\n\n• **Part (h):** Complete `num_strawberry()` to simulate 5 random cones and return the number of strawberry cones.\n• **Part (i):** In a 5-cone campaign, if at least 1 cone is strawberry the customer gets all 5 cones free (earning $0 revenue); otherwise the customer pays $30 ($6/cone). Each cone costs $1 to make. Simulate 1,000 five-cone sales and assign `net_campaign` to total net earnings (gross revenue minus total cost)."
       },
       "fa26mt2-2": {
         "exam": "fa26-mt2",

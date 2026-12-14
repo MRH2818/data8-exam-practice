@@ -472,6 +472,12 @@ kbd { font-family: var(--mono); font-size: 11px; border: 1px solid var(--line-st
 .part { border-left: 3px solid transparent; padding: 6px 0 8px 12px; margin-left: -15px; border-radius: 2px; transition: border-color .15s, background .15s; }
 .part.active { border-left-color: var(--accent-2); background: #fffdf4; }
 .part-sep { border: 0; border-top: 1px dashed var(--line-strong); margin: 18px 0; }
+.part-stem {
+  margin: 18px 0 6px; padding: 10px 14px; background: #f8fafd;
+  border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0;
+  font-size: 14.5px; line-height: 1.5; color: var(--ink);
+}
+.part-stem:first-child { margin-top: 4px; }
 .part-meta { display: block; font-family: var(--sans); font-size: 11.5px; color: var(--muted); margin-top: 2px; }
 .part-meta .diff-easy { color: var(--good); } .part-meta .diff-medium { color: #8a6100; } .part-meta .diff-hard { color: var(--bad); }
 .question .q-head { margin: 0 0 12px; }

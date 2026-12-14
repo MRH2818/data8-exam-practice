@@ -4844,7 +4844,8 @@
         ? `<span style="align-self:center">Reveal the answer?</span><button class="btn" data-action="reveal-yes" id="reveal-yes-${id}">Yes, show it</button><button class="btn btn-ghost" data-action="reveal-no">Cancel</button>`
         : '<button class="btn" data-action="reveal">Show Solution</button>'}
     </div>`;
-    return `<div class="part${ui.activeBlank && ui.activeBlank === q.blank ? ' active' : ''}" id="part-${id}" data-part="${id}" data-blank="${esc(q.blank || '')}">
+    const stem = q.stem ? `<div class="part-stem rich">${rich(q.stem)}</div>` : '';
+    return `${stem}<div class="part${ui.activeBlank && ui.activeBlank === q.blank ? ' active' : ''}" id="part-${id}" data-part="${id}" data-blank="${esc(q.blank || '')}">
       <p class="q-head"><span class="lbl">${esc(q.label)}</span>${pts}${promptParts(q.prompt).head}
         <span class="part-meta">${exam && q.type === 'code' ? 'Code response' : TYPE_LABEL[q.type]} · <span class="diff-${q.difficulty}">${q.difficulty}</span></span></p>${promptParts(q.prompt).below}${illustrationHTML(q.illustration)}
       ${scopeNoteHTML(scopeNote('questions', id))}

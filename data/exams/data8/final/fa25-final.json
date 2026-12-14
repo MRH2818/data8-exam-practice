@@ -34,7 +34,7 @@
       "number": "3",
       "title": "OSki Trip",
       "points": 16,
-      "intro": "Table `availability` has `Weekend`, `Month`, `Desired Location`. Table `hotels` has `Hotel`, `Date`, `Price ($)`, `Rating`, `Location`.",
+      "intro": "Table `availability` has `Weekend`, `Month`, `Desired Location`. Table `hotels` has `Hotel`, `Date`, `Price ($)`, `Rating`, `Location`.\n\n• **Part (b):** Create `final_options` of hotels matching both desired location and available weekend with columns `Hotel`, `Weekend`, `Location`, `Price ($)`, and `Rating` in that order.\n• **Part (c):** Assign `selected_hotel` to the name of the highest-rated hotel under a `$750` budget on the earliest available weekend.\n• **Part (d):** Using `filtered_hotels`, plot how average price changes across weekend dates.",
       "code": "from datascience import *\nimport numpy as np\n\navailability = Table().with_columns(\n    'Weekend', make_array('25-12-12', '25-12-19', '26-01-09'),\n    'Month', make_array('December', 'December', 'January'),\n    'Desired Location', make_array('Mammoth', 'Heavenly', 'Heavenly')\n)\nhotels = Table().with_columns(\n    'Hotel', make_array(\"Oski's Snow Lodge\", 'Golden Bear Cabin', 'Snowy Wonderland'),\n    'Date', make_array('25-12-19', '25-12-19', '25-12-19'),\n    'Price ($)', make_array(350, 150, 800),\n    'Rating', make_array(4.7, 4.3, 2.2),\n    'Location', make_array('Heavenly', 'Heavenly', 'Palisades')\n)\n\npossible_hotels = availability.⟦b1⟧\navailable_hotels = ⟦b2⟧.with_column('Matching Dates', ⟦b3⟧)\nfinal_options = available_hotels.⟦b4⟧.⟦b5⟧\n\nselected_hotel = final_options.⟦c1⟧.⟦c2⟧.⟦c3⟧.⟦c4⟧.item(0)\nprint('Selected hotel:', selected_hotel)\n\n# Part (d): average hotel price over dates\n# filtered_hotels.⟦d1⟧.⟦d2⟧"
     },
     "fa25f-4": {
@@ -359,7 +359,8 @@
       "difficulty": "medium",
       "type": "short_answer",
       "blank": "b1",
-      "prompt": "Fill in `[b1]` to join `availability` and `hotels` on location."
+      "prompt": "Fill in blank `[b1]`.",
+      "stem": "**(b)** Help the club produce a table `final_options` containing hotels available at their desired location during their available weekends, with columns `Hotel`, `Weekend`, `Location`, `Price ($)`, and `Rating`, in that order."
     },
     {
       "id": "fa25f-3b-2",
@@ -372,7 +373,7 @@
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "b2",
-      "prompt": "Fill in `[b2]` so the joined table has a `'Location'` column."
+      "prompt": "Fill in blank `[b2]`."
     },
     {
       "id": "fa25f-3b-3",
@@ -386,7 +387,7 @@
       "difficulty": "medium",
       "type": "short_answer",
       "blank": "b3",
-      "prompt": "Fill in `[b3]` to create the `'Matching Dates'` boolean column."
+      "prompt": "Fill in blank `[b3]`."
     },
     {
       "id": "fa25f-3b-4",
@@ -399,7 +400,7 @@
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "b4",
-      "prompt": "Fill in `[b4]` to filter `available_hotels` to rows where dates match (`Matching Dates == True`)."
+      "prompt": "Fill in blank `[b4]`."
     },
     {
       "id": "fa25f-3b-5",
@@ -412,7 +413,7 @@
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "b5",
-      "prompt": "Fill in `[b5]` to select `Hotel`, `Weekend`, `Location`, `Price ($)`, and `Rating` in that order."
+      "prompt": "Fill in blank `[b5]`."
     },
     {
       "id": "fa25f-3c",
@@ -425,7 +426,8 @@
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "c1",
-      "prompt": "Fill in `[c1]` to enforce the club's budget of at most `$750`."
+      "prompt": "Fill in blank `[c1]`.",
+      "stem": "**(c)** Using `final_options`, assign `selected_hotel` to the name of the club's ideal hotel (string): on the earliest available weekend, within a budget of `$750`, and highest-rated within that budget."
     },
     {
       "id": "fa25f-3c-2",
@@ -438,7 +440,7 @@
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "c2",
-      "prompt": "Fill in `[c2]` to sort by highest rating first."
+      "prompt": "Fill in blank `[c2]`."
     },
     {
       "id": "fa25f-3c-3",
@@ -451,7 +453,7 @@
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "c3",
-      "prompt": "Fill in `[c3]` to sort by earliest available weekend."
+      "prompt": "Fill in blank `[c3]`."
     },
     {
       "id": "fa25f-3c-4",
@@ -464,7 +466,7 @@
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "c4",
-      "prompt": "Fill in `[c4]` to extract the `'Hotel'` column array before `.item(0)`."
+      "prompt": "Fill in blank `[c4]`."
     },
     {
       "id": "fa25f-3d-1",
@@ -477,7 +479,8 @@
       "difficulty": "medium",
       "type": "short_answer",
       "blank": "d1",
-      "prompt": "Fill in `[d1]` on `filtered_hotels` to compute the average hotel price for each `'Date'`."
+      "prompt": "Fill in blank `[d1]`.",
+      "stem": "**(d)** Using `filtered_hotels` (same columns as `hotels`), visualize how the average hotel price changes over the weekend dates."
     },
     {
       "id": "fa25f-3d-2",
@@ -490,7 +493,7 @@
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "d2",
-      "prompt": "Fill in `[d2]` to plot how the average price changes over the weekend dates."
+      "prompt": "Fill in blank `[d2]`."
     },
     {
       "id": "fa25f-3e-1a",
@@ -577,7 +580,8 @@
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "a1",
-      "prompt": "Fill in `[a1]` to initialize `trip_means`."
+      "prompt": "Fill in blank `[a1]`.",
+      "stem": "**(a)** Write code to simulate `10,000` bootstrapped mean bike ride durations in `trip_means` and visualize the resulting empirical distribution in a histogram (with column `'means'`)."
     },
     {
       "id": "fa25f-4a-1b",
@@ -590,7 +594,7 @@
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "a1b",
-      "prompt": "Fill in `[a1b]` with the original sample table being resampled."
+      "prompt": "Fill in blank `[a1b]`."
     },
     {
       "id": "fa25f-4a-2",
@@ -603,7 +607,7 @@
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "a2",
-      "prompt": "Fill in `[a2]` to take one bootstrap resample of `trips`."
+      "prompt": "Fill in blank `[a2]`."
     },
     {
       "id": "fa25f-4a-2b",
@@ -616,7 +620,7 @@
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "a2b",
-      "prompt": "Fill in `[a2b]` inside `np.mean(...)` with the resampled table variable."
+      "prompt": "Fill in blank `[a2b]`."
     },
     {
       "id": "fa25f-4a-2c",
@@ -629,7 +633,7 @@
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "a2c",
-      "prompt": "Fill in `[a2c]` to extract the duration array from `simulated_trips`."
+      "prompt": "Fill in blank `[a2c]`."
     },
     {
       "id": "fa25f-4a-3",
@@ -643,7 +647,7 @@
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "a3",
-      "prompt": "Fill in `[a3]` to record `one_mean` into `trip_means`."
+      "prompt": "Fill in blank `[a3]`."
     },
     {
       "id": "fa25f-4a-4",
@@ -656,7 +660,7 @@
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "a4",
-      "prompt": "Fill in `[a4]` to start constructing a new empty Table for plotting."
+      "prompt": "Fill in blank `[a4]`."
     },
     {
       "id": "fa25f-4a-5",
@@ -669,7 +673,7 @@
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "a5",
-      "prompt": "Fill in `[a5]` to add column `\"means\"` containing `trip_means`."
+      "prompt": "Fill in blank `[a5]`."
     },
     {
       "id": "fa25f-4a-6",
@@ -682,7 +686,7 @@
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "a6",
-      "prompt": "Fill in `[a6]` to draw the empirical histogram of `trip_means`."
+      "prompt": "Fill in blank `[a6]`."
     },
     {
       "id": "fa25f-4b-1",
@@ -939,7 +943,8 @@
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "c3",
-      "prompt": "Fill in `[c3]` to compute RMSE between `predictions` and `test`'s `'Honmoon Strength (%)'`."
+      "prompt": "Fill in blank `[c3]`.",
+      "stem": "**(c)(iii)** Tim stores the model predictions on `test` in `predictions`. Write an expression computing the root mean square error (`rmse`) for his multiple linear regression model."
     },
     {
       "id": "fa25f-6a-1",
@@ -996,7 +1001,8 @@
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "c",
-      "prompt": "Fill in `[c]` in `distance(p1, p2, row)` to return an array of Euclidean distances."
+      "prompt": "Fill in blank `[c]`.",
+      "stem": "**(c)** Complete `distance(p1, p2, row)`, which takes predictor arrays `p1` and `p2` and returns an array of Euclidean distances between `row` and every training point in `(p1, p2)`."
     },
     {
       "id": "fa25f-6d-0",
@@ -1009,7 +1015,8 @@
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "d0",
-      "prompt": "Fill in `[d0]` in `predict` to compute the distance array using `distance(...)`."
+      "prompt": "Fill in blank `[d0]`.",
+      "stem": "**(d)** Assume `distance` works. Complete `predict(p1, p2, new_row, label, k)` to return the `k`-NN majority predicted class of column `label` as a string."
     },
     {
       "id": "fa25f-6d",
@@ -1022,7 +1029,7 @@
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "d1",
-      "prompt": "Fill in `[d1]` to keep the `k` closest rows from `tbl_with_distances`."
+      "prompt": "Fill in blank `[d1]`."
     },
     {
       "id": "fa25f-6d-2",
@@ -1035,7 +1042,7 @@
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "d2",
-      "prompt": "Fill in `[d2]` to group `top_k_neighbors` by class label."
+      "prompt": "Fill in blank `[d2]`."
     },
     {
       "id": "fa25f-6d-3",
@@ -1048,7 +1055,7 @@
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "d3",
-      "prompt": "Fill in `[d3]` to put the most frequent class first."
+      "prompt": "Fill in blank `[d3]`."
     },
     {
       "id": "fa25f-6d-4",
@@ -1061,7 +1068,7 @@
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "d4",
-      "prompt": "Fill in `[d4]` to extract the predicted class column before `.item(0)`."
+      "prompt": "Fill in blank `[d4]`."
     },
     {
       "id": "fa25f-6e",

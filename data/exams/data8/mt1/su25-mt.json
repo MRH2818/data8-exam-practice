@@ -196,7 +196,8 @@
       "type": "short_answer",
       "blank": "2a1",
       "mono": true,
-      "prompt": "Fill in blank `2a1` to produce a 3-column table counting tea shops by `Neighborhood` and `Late Night`."
+      "prompt": "Fill in blank `[2a1]`.",
+      "stem": "**(a)** Produce a three-column summary table showing the number of Berkeley tea shops for each combination of `Neighborhood` and `Late Night`."
     },
     {
       "id": "su25mt-2a2",
@@ -210,7 +211,7 @@
       "type": "short_answer",
       "blank": "2a2",
       "mono": true,
-      "prompt": "Fill in blank `2a2` with the column list argument for `group`."
+      "prompt": "Fill in blank `[2a2]`."
     },
     {
       "id": "su25mt-2b1",
@@ -224,7 +225,8 @@
       "type": "short_answer",
       "blank": "2b1",
       "mono": true,
-      "prompt": "Fill in blank `2b1` to begin filtering `drinks` for rating above 4.0 and price below 7."
+      "prompt": "Fill in blank `[2b1]`.",
+      "stem": "**(b)** Write an expression returning the number of tea shops in `drinks` with a rating strictly above `4.0` and a price strictly below `7` dollars."
     },
     {
       "id": "su25mt-2b2",
@@ -238,7 +240,7 @@
       "type": "short_answer",
       "blank": "2b2",
       "mono": true,
-      "prompt": "Fill in blank `2b2` for rating strictly above `4.0`."
+      "prompt": "Fill in blank `[2b2]`."
     },
     {
       "id": "su25mt-2b3",
@@ -252,7 +254,7 @@
       "type": "short_answer",
       "blank": "2b3",
       "mono": true,
-      "prompt": "Fill in blank `2b3` to apply the second filter."
+      "prompt": "Fill in blank `[2b3]`."
     },
     {
       "id": "su25mt-2b4",
@@ -266,7 +268,7 @@
       "type": "short_answer",
       "blank": "2b4",
       "mono": true,
-      "prompt": "Fill in blank `2b4` for price strictly below `7` dollars."
+      "prompt": "Fill in blank `[2b4]`."
     },
     {
       "id": "su25mt-2b5",
@@ -280,7 +282,7 @@
       "type": "short_answer",
       "blank": "2b5",
       "mono": true,
-      "prompt": "Fill in blank `2b5` to return the number of matching tea shops."
+      "prompt": "Fill in blank `[2b5]`."
     },
     {
       "id": "su25mt-2c1",
@@ -294,7 +296,8 @@
       "type": "short_answer",
       "blank": "2c1",
       "mono": true,
-      "prompt": "Fill in blank `2c1` to combine `drinks` and `businesses` for neighborhood average price."
+      "prompt": "Fill in blank `[2c1]`.",
+      "stem": "**(c)** Write an expression returning a two-column table containing each `Neighborhood` and the average drink price there."
     },
     {
       "id": "su25mt-2c2",
@@ -308,7 +311,7 @@
       "type": "short_answer",
       "blank": "2c2",
       "mono": true,
-      "prompt": "Fill in blank `2c2` with the join arguments matching `Shop` to `Business` in `businesses`."
+      "prompt": "Fill in blank `[2c2]`."
     },
     {
       "id": "su25mt-2c3",
@@ -322,7 +325,7 @@
       "type": "short_answer",
       "blank": "2c3",
       "mono": true,
-      "prompt": "Fill in blank `2c3` to select the two needed columns."
+      "prompt": "Fill in blank `[2c3]`."
     },
     {
       "id": "su25mt-2c4",
@@ -336,7 +339,7 @@
       "type": "short_answer",
       "blank": "2c4",
       "mono": true,
-      "prompt": "Fill in blank `2c4` to aggregate by neighborhood."
+      "prompt": "Fill in blank `[2c4]`."
     },
     {
       "id": "su25mt-2c5",
@@ -350,7 +353,7 @@
       "type": "short_answer",
       "blank": "2c5",
       "mono": true,
-      "prompt": "Fill in blank `2c5` with the grouping column and aggregation function."
+      "prompt": "Fill in blank `[2c5]`."
     },
     {
       "id": "su25mt-2d1",
@@ -364,7 +367,8 @@
       "type": "short_answer",
       "blank": "2d1",
       "mono": true,
-      "prompt": "Fill in blank `2d1` to join `drinks` and `businesses`."
+      "prompt": "Fill in blank `[2d1]`.",
+      "stem": "**(d)** Combine `drinks` and `businesses` into `d_and_b`, add a `'Price per minute'` column (`Price / Minutes`), and print the name of the shop with the lowest price per minute."
     },
     {
       "id": "su25mt-2d2",
@@ -378,7 +382,7 @@
       "type": "short_answer",
       "blank": "2d2",
       "mono": true,
-      "prompt": "Fill in blank `2d2` with the join arguments."
+      "prompt": "Fill in blank `[2d2]`."
     },
     {
       "id": "su25mt-2d3",
@@ -392,7 +396,7 @@
       "type": "short_answer",
       "blank": "2d3",
       "mono": true,
-      "prompt": "Fill in blank `2d3` to add the `'Price per minute'` column."
+      "prompt": "Fill in blank `[2d3]`."
     },
     {
       "id": "su25mt-2d4",
@@ -407,7 +411,7 @@
       "type": "short_answer",
       "blank": "2d4",
       "mono": true,
-      "prompt": "Fill in blank `2d4` with `'Price per minute'` and its array expression."
+      "prompt": "Fill in blank `[2d4]`."
     },
     {
       "id": "su25mt-2d5",
@@ -421,7 +425,7 @@
       "type": "short_answer",
       "blank": "2d5",
       "mono": true,
-      "prompt": "Fill in blank `2d5` to extract the `'Shop'` column array."
+      "prompt": "Fill in blank `[2d5]`."
     },
     {
       "id": "su25mt-2d6",
@@ -435,7 +439,7 @@
       "type": "short_answer",
       "blank": "2d6",
       "mono": true,
-      "prompt": "Fill in blank `2d6` to get the shop with the lowest price per minute."
+      "prompt": "Fill in blank `[2d6]`."
     },
     {
       "id": "su25mt-2e",
@@ -480,7 +484,8 @@
       "type": "short_answer",
       "blank": "3b1",
       "mono": true,
-      "prompt": "Fill in blank `3b1` to initialize `number_of_wins`."
+      "prompt": "Fill in blank `[3b1]`.",
+      "stem": "**(b)** Complete `one_game()` to simulate one 4-round rock-paper-scissors game (where Bing always chooses `'rock'` and opponents pick uniformly from `'rock'`, `'paper'`, `'scissors'`) and return how many rounds Bing wins."
     },
     {
       "id": "su25mt-3b2",
@@ -494,7 +499,7 @@
       "type": "short_answer",
       "blank": "3b2",
       "mono": true,
-      "prompt": "Fill in blank `3b2` to loop over 4 rounds."
+      "prompt": "Fill in blank `[3b2]`."
     },
     {
       "id": "su25mt-3b3",
@@ -508,7 +513,7 @@
       "type": "short_answer",
       "blank": "3b3",
       "mono": true,
-      "prompt": "Fill in blank `3b3` with the array passed to `np.random.choice`."
+      "prompt": "Fill in blank `[3b3]`."
     },
     {
       "id": "su25mt-3b4",
@@ -522,7 +527,7 @@
       "type": "short_answer",
       "blank": "3b4",
       "mono": true,
-      "prompt": "Fill in blank `3b4` for the condition when Bing wins."
+      "prompt": "Fill in blank `[3b4]`."
     },
     {
       "id": "su25mt-3b5",
@@ -536,7 +541,7 @@
       "type": "short_answer",
       "blank": "3b5",
       "mono": true,
-      "prompt": "Fill in blank `3b5` to increment `number_of_wins`."
+      "prompt": "Fill in blank `[3b5]`."
     },
     {
       "id": "su25mt-3b6",
@@ -550,7 +555,7 @@
       "type": "short_answer",
       "blank": "3b6",
       "mono": true,
-      "prompt": "Fill in blank `3b6` to return the wins count."
+      "prompt": "Fill in blank `[3b6]`."
     },
     {
       "id": "su25mt-3c",
@@ -595,7 +600,8 @@
       "type": "short_answer",
       "blank": "3e1",
       "mono": true,
-      "prompt": "Fill in blank `3e1` to count days with at least one win."
+      "prompt": "Fill in blank `[3e1]`.",
+      "stem": "**(e)** Using table `rps` (columns `Day` `1..1000` and `Rounds Won`), complete `cumulative_proportion(row_number)` returning the proportion of days through `row_number` with at least 1 round won, and add it to `rps` as `'At Least One Rate'`."
     },
     {
       "id": "su25mt-3e2",
@@ -609,7 +615,7 @@
       "type": "short_answer",
       "blank": "3e2",
       "mono": true,
-      "prompt": "Fill in blank `3e2` to take the first `row_number` rows of `rps`."
+      "prompt": "Fill in blank `[3e2]`."
     },
     {
       "id": "su25mt-3e3",
@@ -623,7 +629,7 @@
       "type": "short_answer",
       "blank": "3e3",
       "mono": true,
-      "prompt": "Fill in blank `3e3` for the denominator of `cumulative_proportion`."
+      "prompt": "Fill in blank `[3e3]`."
     },
     {
       "id": "su25mt-3e4",
@@ -637,7 +643,7 @@
       "type": "short_answer",
       "blank": "3e4",
       "mono": true,
-      "prompt": "Fill in blank `3e4` to apply `cumulative_proportion` across `rps`'s `Day` column."
+      "prompt": "Fill in blank `[3e4]`."
     },
     {
       "id": "su25mt-4ai",

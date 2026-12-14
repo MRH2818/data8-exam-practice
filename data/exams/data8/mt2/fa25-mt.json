@@ -302,7 +302,8 @@
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "c1",
-      "prompt": "Fill in `[c1]` to display a rough map of crash locations."
+      "prompt": "Fill in blank `[c1]`.",
+      "stem": "**(c)** Write Python code to make a visualization that displays a rough map of the crashes in `berkeley`."
     },
     {
       "id": "fa25mt-2c-2",
@@ -315,7 +316,7 @@
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "c2",
-      "prompt": "Fill in `[c2]` with the coordinate column names (`\"Longitude\", \"Latitude\"` or `\"Latitude\", \"Longitude\"`)."
+      "prompt": "Fill in blank `[c2]`."
     },
     {
       "id": "fa25mt-2d-1",
@@ -328,7 +329,8 @@
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "d1",
-      "prompt": "Fill in `[d1]` to keep only non-highway crashes."
+      "prompt": "Fill in blank `[d1]`.",
+      "stem": "**(d)** An intersection is where two roads meet. Write Python code to construct a three-column table `five_most_crashes` containing the 5 non-highway (`Highway == False`) intersections `(Road 1, Road 2)` that had the most crashes, along with how many crashes occurred at each."
     },
     {
       "id": "fa25mt-2d-2",
@@ -341,7 +343,7 @@
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "d2",
-      "prompt": "Fill in `[d2]` with the arguments to `.where(...)`."
+      "prompt": "Fill in blank `[d2]`."
     },
     {
       "id": "fa25mt-2d-3",
@@ -354,7 +356,7 @@
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "d3",
-      "prompt": "Fill in `[d3]` to count crashes per `(Road 1, Road 2)` intersection."
+      "prompt": "Fill in blank `[d3]`."
     },
     {
       "id": "fa25mt-2d-4",
@@ -367,7 +369,7 @@
       "difficulty": "medium",
       "type": "short_answer",
       "blank": "d4",
-      "prompt": "Fill in `[d4]` with the array/list of two road columns."
+      "prompt": "Fill in blank `[d4]`."
     },
     {
       "id": "fa25mt-2d-5",
@@ -380,7 +382,7 @@
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "d5",
-      "prompt": "Fill in `[d5]` to order intersections by crash count."
+      "prompt": "Fill in blank `[d5]`."
     },
     {
       "id": "fa25mt-2d-6",
@@ -393,7 +395,7 @@
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "d6",
-      "prompt": "Fill in `[d6]` with the arguments to sort highest crash counts first."
+      "prompt": "Fill in blank `[d6]`."
     },
     {
       "id": "fa25mt-2d-7",
@@ -406,7 +408,7 @@
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "d7",
-      "prompt": "Fill in `[d7]` to keep the top 5 rows."
+      "prompt": "Fill in blank `[d7]`."
     },
     {
       "id": "fa25mt-2d-8",
@@ -419,7 +421,7 @@
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "d8",
-      "prompt": "Fill in `[d8]` with the indices for the top 5 rows."
+      "prompt": "Fill in blank `[d8]`."
     },
     {
       "id": "fa25mt-2e-1",
@@ -432,7 +434,8 @@
       "difficulty": "medium",
       "type": "short_answer",
       "blank": "e1",
-      "prompt": "Fill in `[e1]` with the table reshaping method to cross `Time` and `Day of Week`."
+      "prompt": "Fill in blank `[e1]`.",
+      "stem": "**(e)** Write Python code to create a visualization comparing the number of crashes by time of day (`Time`) for all seven days of the week (`Day of Week`)."
     },
     {
       "id": "fa25mt-2e-2",
@@ -445,7 +448,7 @@
       "difficulty": "medium",
       "type": "short_answer",
       "blank": "e2",
-      "prompt": "Fill in `[e2]` with the arguments to `.pivot(...)` comparing time of day across all 7 days of the week."
+      "prompt": "Fill in blank `[e2]`."
     },
     {
       "id": "fa25mt-2e-3",
@@ -458,7 +461,7 @@
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "e3",
-      "prompt": "Fill in `[e3]` to draw an overlaid horizontal bar chart (`barh(...)`) by day of week."
+      "prompt": "Fill in blank `[e3]`."
     },
     {
       "id": "fa25mt-3a",
@@ -497,7 +500,8 @@
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "b1",
-      "prompt": "Fill in `[b1]` to combine `homelessness` with `census`."
+      "prompt": "Fill in blank `[b1]`.",
+      "stem": "**(b)** Visualize the distribution of the number of homeless per 10,000 across the 50 states in 2024 (assuming `homelessness`'s `'State'` column has been cleaned to match `census`'s `'Geographic Area'`)."
     },
     {
       "id": "fa25mt-3b-2",
@@ -510,7 +514,7 @@
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "b2",
-      "prompt": "Fill in `[b2]` with the arguments to join `homelessness`'s `\"State\"` to `census`'s `\"Geographic Area\"`."
+      "prompt": "Fill in blank `[b2]`."
     },
     {
       "id": "fa25mt-3b-3",
@@ -524,7 +528,7 @@
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "b3",
-      "prompt": "Fill in `[b3]` to compute Homeless per 10,000 in 2024 using `fifty_states`."
+      "prompt": "Fill in blank `[b3]`."
     },
     {
       "id": "fa25mt-3b-4",
@@ -537,7 +541,7 @@
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "b4",
-      "prompt": "Fill in `[b4]` with the method to plot a density histogram."
+      "prompt": "Fill in blank `[b4]`."
     },
     {
       "id": "fa25mt-3b-5",
@@ -550,7 +554,7 @@
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "b5",
-      "prompt": "Fill in `[b5]` with the column name to plot (`\"Homeless per 10,000\"`)."
+      "prompt": "Fill in blank `[b5]`."
     },
     {
       "id": "fa25mt-3c-1",
@@ -668,7 +672,7 @@
       ],
       "difficulty": "medium",
       "type": "short_answer",
-      "prompt": "In Game 1 (4 cards: 1, 2, 3, 4), what is the probability that in 5 rounds, Jaina **never** draws the 3 or 4? Write a math expression (e.g. `(1/2)**5`)."
+      "prompt": "In Game 1 (4 cards: `1, 2, 3, 4`), what is the probability that in 5 rounds, Jaina **never** draws the 3 or 4? Leave as a math expression."
     },
     {
       "id": "fa25mt-4b",
@@ -772,7 +776,8 @@
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "d1",
-      "prompt": "Fill in `[d1]` inside `np.arange(...)` for cards numbered `1..10`."
+      "prompt": "Fill in blank `[d1]`.",
+      "stem": "**(d)** Complete `game_2_round()` to simulate one round of Game 2 (10 cards `1..10`, Toby swaps for Jaina's card if his initial card is `<= 5` while Jaina takes the 3rd card) and return `'Toby'` or `'Jaina'`."
     },
     {
       "id": "fa25mt-4d-2",
@@ -785,7 +790,7 @@
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "d2",
-      "prompt": "Fill in `[d2]` with the NumPy sampling function."
+      "prompt": "Fill in blank `[d2]`."
     },
     {
       "id": "fa25mt-4d-3",
@@ -798,7 +803,7 @@
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "d3",
-      "prompt": "Fill in `[d3]` (`True` or `False`) for drawing 3 distinct cards from the deck."
+      "prompt": "Fill in blank `[d3]`."
     },
     {
       "id": "fa25mt-4d-4",
@@ -811,7 +816,7 @@
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "d4",
-      "prompt": "Fill in `[d4]` for Toby's initial card (`cards_drawn` index 0)."
+      "prompt": "Fill in blank `[d4]`."
     },
     {
       "id": "fa25mt-4d-5",
@@ -824,7 +829,7 @@
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "d5",
-      "prompt": "Fill in `[d5]` for Jaina's initial card (`cards_drawn` index 1)."
+      "prompt": "Fill in blank `[d5]`."
     },
     {
       "id": "fa25mt-4d-5b",
@@ -837,7 +842,7 @@
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "d5b",
-      "prompt": "Fill in `[d5b]` with the `if` header testing whether Toby swaps cards (`<= 5`)."
+      "prompt": "Fill in blank `[d5b]`."
     },
     {
       "id": "fa25mt-4d-6",
@@ -850,7 +855,7 @@
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "d6",
-      "prompt": "Fill in `[d6]` when Toby swaps his card for Jaina's card."
+      "prompt": "Fill in blank `[d6]`."
     },
     {
       "id": "fa25mt-4d-7",
@@ -863,7 +868,7 @@
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "d7",
-      "prompt": "Fill in `[d7]` when Jaina takes the 3rd card (`cards_drawn` index 2)."
+      "prompt": "Fill in blank `[d7]`."
     },
     {
       "id": "fa25mt-4d-8",
@@ -876,7 +881,7 @@
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "d8",
-      "prompt": "Fill in `[d8]` with the condition for Toby winning the round."
+      "prompt": "Fill in blank `[d8]`."
     },
     {
       "id": "fa25mt-4d-9",
@@ -889,7 +894,7 @@
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "d9",
-      "prompt": "Fill in `[d9]` with the fallback branch when Jaina wins."
+      "prompt": "Fill in blank `[d9]`."
     },
     {
       "id": "fa25mt-4e-1",
@@ -902,7 +907,8 @@
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "e1",
-      "prompt": "Fill in `[e1]` inside `game_2_simulation()` to loop 1,000 times."
+      "prompt": "Fill in blank `[e1]`.",
+      "stem": "**(e)** Complete `game_2_simulation()` to simulate 1,000 rounds of Game 2 and return an array containing the winning player for each round."
     },
     {
       "id": "fa25mt-4e-2",
@@ -915,7 +921,7 @@
       "difficulty": "easy",
       "type": "short_answer",
       "blank": "e2",
-      "prompt": "Fill in `[e2]` inside `game_2_simulation()` to simulate one round of Game 2."
+      "prompt": "Fill in blank `[e2]`."
     },
     {
       "id": "fa25mt-5a",

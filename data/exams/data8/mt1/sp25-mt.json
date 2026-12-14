@@ -280,7 +280,8 @@
       "type": "short_answer",
       "blank": "2bii1",
       "mono": true,
-      "prompt": "Fill in blank `2bii1` to add `'Fans Rescaled'` to `imdb`."
+      "prompt": "Fill in blank `[2bii1]`.",
+      "stem": "**(b)(ii)** Add a column `'Fans Rescaled'` to `imdb` by rescaling `Fans` (out of 100) onto the same `0–10` scale as `Critics`."
     },
     {
       "id": "sp25mt-2bii2",
@@ -295,7 +296,7 @@
       "type": "short_answer",
       "blank": "2bii2",
       "mono": true,
-      "prompt": "Fill in blank `2bii2` to rescale `Fans` (0–100) onto the `Critics` (0–10) scale."
+      "prompt": "Fill in blank `[2bii2]`."
     },
     {
       "id": "sp25mt-2ci",
@@ -332,7 +333,8 @@
       "type": "short_answer",
       "blank": "2cii1",
       "mono": true,
-      "prompt": "Fill in blank `2cii1` to label each movie `'old'` or `'new'` via `year_since_released`."
+      "prompt": "Fill in blank `[2cii1]`.",
+      "stem": "**(c)(ii)** Add an `'Age'` column (`'old'` or `'new'`) using `year_since_released`, and draw overlaid histograms of `'Runtime'` comparing old and new movies."
     },
     {
       "id": "sp25mt-2cii2",
@@ -346,7 +348,7 @@
       "type": "short_answer",
       "blank": "2cii2",
       "mono": true,
-      "prompt": "Fill in blank `2cii2` to plot the runtime distributions."
+      "prompt": "Fill in blank `[2cii2]`."
     },
     {
       "id": "sp25mt-2cii3",
@@ -360,7 +362,7 @@
       "type": "short_answer",
       "blank": "2cii3",
       "mono": true,
-      "prompt": "Fill in blank `2cii3` to overlay `Runtime` histograms by `Age`."
+      "prompt": "Fill in blank `[2cii3]`."
     },
     {
       "id": "sp25mt-3ai1",
@@ -374,7 +376,8 @@
       "type": "short_answer",
       "blank": "3ai1",
       "mono": true,
-      "prompt": "Fill in blank `3ai1` to count each unique `'Major'`."
+      "prompt": "Fill in blank `[3ai1]`.",
+      "stem": "**(a)(i)** Assign `top_major` to the most common `Major` string in `survey`."
     },
     {
       "id": "sp25mt-3ai2",
@@ -388,7 +391,7 @@
       "type": "short_answer",
       "blank": "3ai2",
       "mono": true,
-      "prompt": "Fill in blank `3ai2` with the column name."
+      "prompt": "Fill in blank `[3ai2]`."
     },
     {
       "id": "sp25mt-3ai3",
@@ -402,7 +405,7 @@
       "type": "short_answer",
       "blank": "3ai3",
       "mono": true,
-      "prompt": "Fill in blank `3ai3` to order majors by frequency."
+      "prompt": "Fill in blank `[3ai3]`."
     },
     {
       "id": "sp25mt-3ai4",
@@ -416,7 +419,7 @@
       "type": "short_answer",
       "blank": "3ai4",
       "mono": true,
-      "prompt": "Fill in blank `3ai4` to sort `'count'` from highest to lowest."
+      "prompt": "Fill in blank `[3ai4]`."
     },
     {
       "id": "sp25mt-3ai5",
@@ -430,7 +433,7 @@
       "type": "short_answer",
       "blank": "3ai5",
       "mono": true,
-      "prompt": "Fill in blank `3ai5` to select the `'Major'` column."
+      "prompt": "Fill in blank `[3ai5]`."
     },
     {
       "id": "sp25mt-3ai6",
@@ -444,7 +447,7 @@
       "type": "short_answer",
       "blank": "3ai6",
       "mono": true,
-      "prompt": "Fill in blank `3ai6` to extract the most common major."
+      "prompt": "Fill in blank `[3ai6]`."
     },
     {
       "id": "sp25mt-3aii1",
@@ -458,7 +461,8 @@
       "type": "short_answer",
       "blank": "3aii1",
       "mono": true,
-      "prompt": "Fill in blank `3aii1` with the two columns needed."
+      "prompt": "Fill in blank `[3aii1]`.",
+      "stem": "**(a)(ii)** Create `majors_comfort` with each `Major` and its average `Comfort`, then display the 5 majors with the lowest average comfort."
     },
     {
       "id": "sp25mt-3aii2",
@@ -472,7 +476,7 @@
       "type": "short_answer",
       "blank": "3aii2",
       "mono": true,
-      "prompt": "Fill in blank `3aii2` to aggregate by major."
+      "prompt": "Fill in blank `[3aii2]`."
     },
     {
       "id": "sp25mt-3aii3",
@@ -486,7 +490,7 @@
       "type": "short_answer",
       "blank": "3aii3",
       "mono": true,
-      "prompt": "Fill in blank `3aii3` to compute the average `Comfort` per `'Major'`."
+      "prompt": "Fill in blank `[3aii3]`."
     },
     {
       "id": "sp25mt-3aii4",
@@ -500,7 +504,7 @@
       "type": "short_answer",
       "blank": "3aii4",
       "mono": true,
-      "prompt": "Fill in blank `3aii4` to sort ascending by average comfort."
+      "prompt": "Fill in blank `[3aii4]`."
     },
     {
       "id": "sp25mt-3aii5",
@@ -514,7 +518,7 @@
       "type": "short_answer",
       "blank": "3aii5",
       "mono": true,
-      "prompt": "Fill in blank `3aii5` with the generated column name."
+      "prompt": "Fill in blank `[3aii5]`."
     },
     {
       "id": "sp25mt-3aii6",
@@ -528,7 +532,7 @@
       "type": "short_answer",
       "blank": "3aii6",
       "mono": true,
-      "prompt": "Fill in blank `3aii6` to keep only the first 5 rows."
+      "prompt": "Fill in blank `[3aii6]`."
     },
     {
       "id": "sp25mt-3aii7",
@@ -542,7 +546,7 @@
       "type": "short_answer",
       "blank": "3aii7",
       "mono": true,
-      "prompt": "Fill in blank `3aii7` with the index array for the top 5 rows."
+      "prompt": "Fill in blank `[3aii7]`."
     },
     {
       "id": "sp25mt-3aiii1",
@@ -556,7 +560,8 @@
       "type": "short_answer",
       "blank": "3aiii1",
       "mono": true,
-      "prompt": "Fill in blank `3aiii1` to filter `survey` for Data Science majors (including double majors)."
+      "prompt": "Fill in blank `[3aiii1]`.",
+      "stem": "**(a)(iii)** Compute `part` and `whole` to find the percentage of surveyed students whose `Major` includes `'Data Science'` (including double majors)."
     },
     {
       "id": "sp25mt-3aiii2",
@@ -570,7 +575,7 @@
       "type": "short_answer",
       "blank": "3aiii2",
       "mono": true,
-      "prompt": "Fill in blank `3aiii2` using an `are.*` predicate matching `'Data Science'` inside `'Major'`."
+      "prompt": "Fill in blank `[3aiii2]`."
     },
     {
       "id": "sp25mt-3aiii3",
@@ -584,7 +589,7 @@
       "type": "short_answer",
       "blank": "3aiii3",
       "mono": true,
-      "prompt": "Fill in blank `3aiii3` for the matching count."
+      "prompt": "Fill in blank `[3aiii3]`."
     },
     {
       "id": "sp25mt-3aiii4",
@@ -598,7 +603,7 @@
       "type": "short_answer",
       "blank": "3aiii4",
       "mono": true,
-      "prompt": "Fill in blank `3aiii4` for the total student count."
+      "prompt": "Fill in blank `[3aiii4]`."
     },
     {
       "id": "sp25mt-3aiv1",
@@ -612,7 +617,8 @@
       "type": "short_answer",
       "blank": "3aiv1",
       "mono": true,
-      "prompt": "Fill in blank `3aiv1` to cross-classify `Comfort` and `Experience`."
+      "prompt": "Fill in blank `[3aiv1]`.",
+      "stem": "**(a)(iv)** Create an overlaid horizontal bar chart comparing `Comfort` counts by whether a student has prior programming `Experience`."
     },
     {
       "id": "sp25mt-3aiv2",
@@ -626,7 +632,7 @@
       "type": "short_answer",
       "blank": "3aiv2",
       "mono": true,
-      "prompt": "Fill in blank `3aiv2` with columns `'Comfort', 'Experience'`."
+      "prompt": "Fill in blank `[3aiv2]`."
     },
     {
       "id": "sp25mt-3aiv3",
@@ -640,7 +646,7 @@
       "type": "short_answer",
       "blank": "3aiv3",
       "mono": true,
-      "prompt": "Fill in blank `3aiv3` to render an overlaid horizontal bar chart."
+      "prompt": "Fill in blank `[3aiv3]`."
     },
     {
       "id": "sp25mt-3b",
@@ -677,7 +683,8 @@
       "type": "short_answer",
       "blank": "4a1",
       "mono": true,
-      "prompt": "Fill in blank `4a1` so `'Lily'` (1/6), `'Rose'` (2/6), `'Tulip'` (3/6) appear with exact weights."
+      "prompt": "Fill in blank `[4a1]`.",
+      "stem": "**(a)** Complete `number_of_roses()` to simulate a random 5-flower bouquet (weighted `1/6` `'Lily'`, `2/6` `'Rose'`, `3/6` `'Tulip'`) and return the number of `'Rose'` flowers drawn."
     },
     {
       "id": "sp25mt-4a2",
@@ -691,7 +698,7 @@
       "type": "short_answer",
       "blank": "4a2",
       "mono": true,
-      "prompt": "Fill in blank `4a2` to sample 5 flowers randomly."
+      "prompt": "Fill in blank `[4a2]`."
     },
     {
       "id": "sp25mt-4a3",
@@ -705,7 +712,7 @@
       "type": "short_answer",
       "blank": "4a3",
       "mono": true,
-      "prompt": "Fill in blank `4a3` to count `True` entries."
+      "prompt": "Fill in blank `[4a3]`."
     },
     {
       "id": "sp25mt-4a4",
@@ -719,7 +726,7 @@
       "type": "short_answer",
       "blank": "4a4",
       "mono": true,
-      "prompt": "Fill in blank `4a4` to check which flowers are `'Rose'`."
+      "prompt": "Fill in blank `[4a4]`."
     },
     {
       "id": "sp25mt-4b1",
@@ -733,7 +740,8 @@
       "type": "short_answer",
       "blank": "4b1",
       "mono": true,
-      "prompt": "Fill in blank `4b1` using the previously defined helper function."
+      "prompt": "Fill in blank `[4b1]`.",
+      "stem": "**(b)** Complete `rose_in_bouquet()` to simulate one bouquet and return `True` if it contains at least one rose, and `False` otherwise."
     },
     {
       "id": "sp25mt-4b2",
@@ -747,7 +755,7 @@
       "type": "short_answer",
       "blank": "4b2",
       "mono": true,
-      "prompt": "Fill in blank `4b2` for the `if` header checking at least one rose."
+      "prompt": "Fill in blank `[4b2]`."
     },
     {
       "id": "sp25mt-4b3",
@@ -761,7 +769,7 @@
       "type": "short_answer",
       "blank": "4b3",
       "mono": true,
-      "prompt": "Fill in blank `4b3` for the fallback branch."
+      "prompt": "Fill in blank `[4b3]`."
     },
     {
       "id": "sp25mt-4c1",
@@ -775,7 +783,8 @@
       "type": "short_answer",
       "blank": "4c1",
       "mono": true,
-      "prompt": "Fill in blank `4c1` to initialize an empty array."
+      "prompt": "Fill in blank `[4c1]`.",
+      "stem": "**(c)** Complete `rose_in_bouquet_prop()` to simulate 1,000 random bouquets and return the proportion containing at least one rose."
     },
     {
       "id": "sp25mt-4c2",
@@ -789,7 +798,7 @@
       "type": "short_answer",
       "blank": "4c2",
       "mono": true,
-      "prompt": "Fill in blank `4c2` to run 1,000 simulations."
+      "prompt": "Fill in blank `[4c2]`."
     },
     {
       "id": "sp25mt-4c3",
@@ -803,7 +812,7 @@
       "type": "short_answer",
       "blank": "4c3",
       "mono": true,
-      "prompt": "Fill in blank `4c3` to append one simulated boolean result."
+      "prompt": "Fill in blank `[4c3]`."
     },
     {
       "id": "sp25mt-4c4",
@@ -817,7 +826,7 @@
       "type": "short_answer",
       "blank": "4c4",
       "mono": true,
-      "prompt": "Fill in blank `4c4` to return the proportion of `True` trials."
+      "prompt": "Fill in blank `[4c4]`."
     },
     {
       "id": "sp25mt-4di",

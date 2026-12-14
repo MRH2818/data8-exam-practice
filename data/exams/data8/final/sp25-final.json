@@ -409,7 +409,8 @@
       "type": "short_answer",
       "blank": "3b2",
       "mono": true,
-      "prompt": "Fill in blank `3b2` to take the first 80% of rows for `training_set`."
+      "prompt": "Fill in blank `[3b2]`.",
+      "stem": "**(b)** Assign `training_set` to the first 8,000 rows (`80%`) and `testing_set` to the remaining rows (`20%`) of `shuffled_table` (which has 10,000 rows)."
     },
     {
       "id": "sp25fn-3b3",
@@ -424,7 +425,7 @@
       "type": "short_answer",
       "blank": "3b3",
       "mono": true,
-      "prompt": "Fill in blank `3b3` with the row index array for the first 8,000 rows."
+      "prompt": "Fill in blank `[3b3]`."
     },
     {
       "id": "sp25fn-3b4",
@@ -438,7 +439,7 @@
       "type": "short_answer",
       "blank": "3b4",
       "mono": true,
-      "prompt": "Fill in blank `3b4` to extract the remaining 20% for `testing_set`."
+      "prompt": "Fill in blank `[3b4]`."
     },
     {
       "id": "sp25fn-3b5",
@@ -453,7 +454,7 @@
       "type": "short_answer",
       "blank": "3b5",
       "mono": true,
-      "prompt": "Fill in blank `3b5` with the index array for rows `8000` to `weather.num_rows`."
+      "prompt": "Fill in blank `[3b5]`."
     },
     {
       "id": "sp25fn-3c",
@@ -506,7 +507,8 @@
       "type": "short_answer",
       "blank": "3e1",
       "mono": true,
-      "prompt": "Fill in blank `3e1` to order training rows by distance."
+      "prompt": "Fill in blank `[3e1]`.",
+      "stem": "**(e)** Using `training_set` (which has a `'Distance'` column to a test point), select the `k = 7` nearest neighbors and count votes per `'Cond'` sorted so the majority prediction is first."
     },
     {
       "id": "sp25fn-3e2",
@@ -520,7 +522,7 @@
       "type": "short_answer",
       "blank": "3e2",
       "mono": true,
-      "prompt": "Fill in blank `3e2` with the distance column name."
+      "prompt": "Fill in blank `[3e2]`."
     },
     {
       "id": "sp25fn-3e3",
@@ -534,7 +536,7 @@
       "type": "short_answer",
       "blank": "3e3",
       "mono": true,
-      "prompt": "Fill in blank `3e3` to select the closest `k = 7` neighbors."
+      "prompt": "Fill in blank `[3e3]`."
     },
     {
       "id": "sp25fn-3e4",
@@ -548,7 +550,7 @@
       "type": "short_answer",
       "blank": "3e4",
       "mono": true,
-      "prompt": "Fill in blank `3e4` with the index array for 7 rows."
+      "prompt": "Fill in blank `[3e4]`."
     },
     {
       "id": "sp25fn-3e5",
@@ -563,7 +565,7 @@
       "type": "short_answer",
       "blank": "3e5",
       "mono": true,
-      "prompt": "Fill in blank `3e5` to count neighbor votes per class."
+      "prompt": "Fill in blank `[3e5]`."
     },
     {
       "id": "sp25fn-3e6",
@@ -577,7 +579,7 @@
       "type": "short_answer",
       "blank": "3e6",
       "mono": true,
-      "prompt": "Fill in blank `3e6` with the class column name."
+      "prompt": "Fill in blank `[3e6]`."
     },
     {
       "id": "sp25fn-3e7",
@@ -592,7 +594,7 @@
       "type": "short_answer",
       "blank": "3e7",
       "mono": true,
-      "prompt": "Fill in blank `3e7` to put the majority class at index `0`."
+      "prompt": "Fill in blank `[3e7]`."
     },
     {
       "id": "sp25fn-3f",
@@ -702,7 +704,8 @@
       "type": "short_answer",
       "blank": "4e1",
       "mono": true,
-      "prompt": "Fill in blank `4e1` for `estimate` using `a`, `b`, `c`, and `x`."
+      "prompt": "Fill in blank `[4e1]`.",
+      "stem": "**(e)** Complete `rmse(a, b, c)` returning the root mean squared error of predicting array `y` using the quadratic model `estimate = a * x**2 + b * x + c`."
     },
     {
       "id": "sp25fn-4e2",
@@ -716,7 +719,7 @@
       "type": "short_answer",
       "blank": "4e2",
       "mono": true,
-      "prompt": "Fill in blank `4e2` to return the RMSE between `y` and `estimate`."
+      "prompt": "Fill in blank `[4e2]`."
     },
     {
       "id": "sp25fn-4f",
@@ -793,7 +796,8 @@
       "type": "short_answer",
       "blank": "5c1",
       "mono": true,
-      "prompt": "Fill in blank `5c1` with the columns needed for average price by material."
+      "prompt": "Fill in blank `[5c1]`.",
+      "stem": "**(c)** Assign `avg_price_plot` to a horizontal bar chart showing the average book `Price` for each `Material` (with materials on the vertical axis)."
     },
     {
       "id": "sp25fn-5c2",
@@ -807,7 +811,7 @@
       "type": "short_answer",
       "blank": "5c2",
       "mono": true,
-      "prompt": "Fill in blank `5c2` to aggregate by material."
+      "prompt": "Fill in blank `[5c2]`."
     },
     {
       "id": "sp25fn-5c3",
@@ -821,7 +825,7 @@
       "type": "short_answer",
       "blank": "5c3",
       "mono": true,
-      "prompt": "Fill in blank `5c3` with the grouping column and `np.average`."
+      "prompt": "Fill in blank `[5c3]`."
     },
     {
       "id": "sp25fn-5c4",
@@ -835,7 +839,7 @@
       "type": "short_answer",
       "blank": "5c4",
       "mono": true,
-      "prompt": "Fill in blank `5c4` so materials sit on the vertical axis and bars show prices horizontally."
+      "prompt": "Fill in blank `[5c4]`."
     },
     {
       "id": "sp25fn-5c5",
@@ -849,7 +853,7 @@
       "type": "short_answer",
       "blank": "5c5",
       "mono": true,
-      "prompt": "Fill in blank `5c5` with the category column for the vertical axis."
+      "prompt": "Fill in blank `[5c5]`."
     },
     {
       "id": "sp25fn-5d",
@@ -910,7 +914,8 @@
       "type": "short_answer",
       "blank": "6b1",
       "mono": true,
-      "prompt": "Fill in blank `6b1` to convert the failed proportion to the count of failed procedures."
+      "prompt": "Fill in blank `[6b1]`.",
+      "stem": "**(b)** Complete `one_day_bragado()` to simulate `1,500` independent colonoscopies at Bragado (each failing with probability `0.10`) and return the count of failed procedures."
     },
     {
       "id": "sp25fn-6b2",
@@ -924,7 +929,7 @@
       "type": "short_answer",
       "blank": "6b2",
       "mono": true,
-      "prompt": "Fill in blank `6b2` with the sample size and probabilities array for `sample_proportions`."
+      "prompt": "Fill in blank `[6b2]`."
     },
     {
       "id": "sp25fn-6c1",
@@ -938,7 +943,8 @@
       "type": "short_answer",
       "blank": "6c1",
       "mono": true,
-      "prompt": "Fill in blank `6c1` with the `if` condition testing 0 total failures across both clinics."
+      "prompt": "Fill in blank `[6c1]`.",
+      "stem": "**(c)** Complete `successful_day()`, which calls `one_day_bragado()` and `one_day_garg()` and returns `True` if there are 0 failed procedures combined across both clinics, and `False` otherwise."
     },
     {
       "id": "sp25fn-6c2",
@@ -952,7 +958,7 @@
       "type": "short_answer",
       "blank": "6c2",
       "mono": true,
-      "prompt": "Fill in blank `6c2`."
+      "prompt": "Fill in blank `[6c2]`."
     },
     {
       "id": "sp25fn-6c3",
@@ -966,7 +972,7 @@
       "type": "short_answer",
       "blank": "6c3",
       "mono": true,
-      "prompt": "Fill in blank `6c3`."
+      "prompt": "Fill in blank `[6c3]`."
     },
     {
       "id": "sp25fn-6c4",
@@ -980,7 +986,7 @@
       "type": "short_answer",
       "blank": "6c4",
       "mono": true,
-      "prompt": "Fill in blank `6c4`."
+      "prompt": "Fill in blank `[6c4]`."
     },
     {
       "id": "sp25fn-6d",
