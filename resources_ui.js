@@ -7,8 +7,64 @@ window.DATA8_RESOURCES_UI = (function () {
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
   })[c]);
 
+  const ICON_BOOK = '<svg class="d8-btn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v16H4.5A2.5 2.5 0 0 0 2 21V5.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v16h7.5a2.5 2.5 0 0 1 2.5 2V5.5z"/></svg>';
+  const ICON_DOC = '<svg class="d8-btn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></svg>';
+
   let modalEl = null;
-  let state = { tab: 'discussions', query: '', scope: 'all', openChapter: null, refView: 'sheet' };
+  let state = { tab: 'discussions', query: '', scope: 'all', openChapter: null, refView: 'sheet', activeSheetPage: '1' };
+
+  function escWithCode(s) {
+    return esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
+  }
+
+  function cleanDigestPara(para, sec) {
+    let text = String(para || '').replace(/\s+/g, ' ').trim();
+    if (!text) return '';
+    text = text.replace(/^Downloads\s+Download\s+/i, '');
+    if (sec && sec.num) {
+      const escNum = String(sec.num).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      text = text.replace(new RegExp(`^${escNum}\\s+`), '');
+    }
+    if (sec && sec.title) {
+      const escTitle = String(sec.title).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const idx = text.toLowerCase().indexOf(String(sec.title).toLowerCase());
+      if (idx === 0) {
+        text = text.slice(sec.title.length).trim();
+      } else if (idx > 0 && idx < 50) {
+        text = text.slice(idx + sec.title.length).trim();
+      } else {
+        text = text.replace(new RegExp(`^${escTitle}\\s+`, 'i'), '');
+      }
+    }
+    for (const code of (sec && sec.codeExamples) || []) {
+      const flat = String(code || '').replace(/\s+/g, ' ').trim();
+      if (flat && text.startsWith(flat)) {
+        text = text.slice(flat.length).trim();
+      }
+    }
+    const setupPatterns = [
+      /^#[^\n]*?\s+(?=(?:from|import|%|path_data|matplotlib|plots|plt|np|warnings)\b)/,
+      /^from\s+[\w.]+\s+import\s+(?:\*|[\w., ]+?)(?=\s+(?:from|import|%|path_data|matplotlib|plots|plt|np|warnings|[A-Z0-9])|$)\s*/,
+      /^import\s+[\w.]+(?:\s+as\s+\w+)?\s*/,
+      /^%matplotlib\s+\w+\s*/,
+      /^path_data\s*=\s*['"][^'"]*['"]\s*/,
+      /^(?:matplotlib\.use|plots\.style\.use|plt\.style\.use|np\.set_printoptions|warnings\.simplefilter)\([^)]*\)\s*/,
+      /^warnings\.simplefilter\([^)]*\([^)]*\)[^)]*\)\s*/,
+    ];
+    let changed = true;
+    while (changed && text) {
+      changed = false;
+      for (const re of setupPatterns) {
+        const next = text.replace(re, '').trim();
+        if (next !== text) {
+          text = next;
+          changed = true;
+        }
+      }
+    }
+    text = text.replace(/^\d+\.\d+\.\d+\s+[^¶]+¶\s*/, '').trim();
+    return text;
+  }
 
   function digestForChapter(chNum) {
     const D = window.DATA8_TEXTBOOK_DIGEST || {};
@@ -81,7 +137,7 @@ window.DATA8_RESOURCES_UI = (function () {
           const isOpen = state.openChapter === ch.num;
           const dig = digestForChapter(ch.num);
           return `
-            <article class="d8-ch-card">
+            <article class="d8-ch-card" id="d8-ch-${esc(ch.num)}">
               <div class="d8-ch-head">
                 <div>
                   <div class="d8-card-top">
@@ -90,10 +146,10 @@ window.DATA8_RESOURCES_UI = (function () {
                     <span class="d8-scope">${esc(ch.scope)}</span>
                   </div>
                   <h3><a href="${esc(ch.url)}" target="_blank" rel="noopener">${esc(ch.title)} ↗</a></h3>
-                  <p class="d8-sub">${esc(ch.blurb)}</p>
+                  <p class="d8-sub">${escWithCode(ch.blurb)}</p>
                 </div>
                 <div class="d8-ch-btns">
-                  ${dig ? `<button class="btn btn-sm" data-d8-toggle-ch="${esc(ch.num)}" aria-expanded="${isOpen}">${isOpen ? 'Hide Local Notes' : '📖 Read Notes &amp; Code'}</button>` : ''}
+                  ${dig ? `<button class="btn btn-sm" data-d8-toggle-ch="${esc(ch.num)}" aria-expanded="${isOpen}">${ICON_BOOK}${isOpen ? 'Hide Local Notes' : 'Read Notes &amp; Code'}</button>` : ''}
                   <button class="btn btn-sm btn-primary" data-d8-practice="${esc(ch.topicIds.join(','))}" data-d8-tb="1">Practice Ch ${esc(ch.num)} →</button>
                 </div>
               </div>
@@ -102,13 +158,15 @@ window.DATA8_RESOURCES_UI = (function () {
               </div>
               ${isOpen && dig ? `
                 <div class="d8-digest">
-                  ${dig.sections.map((s) => `
+                  ${dig.sections.map((s) => {
+                    const paras = (s.summary || []).map((p) => cleanDigestPara(p, s)).filter(Boolean).slice(0, 2);
+                    return `
                     <div class="d8-dig-sec">
                       <h4><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.num)} ${esc(s.title)} ↗</a></h4>
-                      ${(s.summary || []).slice(0, 2).map((p) => `<p>${esc(p)}</p>`).join('')}
+                      ${paras.map((p) => `<p>${esc(p)}</p>`).join('')}
                       ${(s.codeExamples || []).slice(0, 1).map((c) => `<pre class="d8-code"><code>${esc(c)}</code></pre>`).join('')}
-                    </div>
-                  `).join('')}
+                    </div>`;
+                  }).join('')}
                 </div>` : ''}
             </article>`;
         }).join('') || '<p class="d8-empty">No chapters match your filter.</p>'}
@@ -161,12 +219,13 @@ window.DATA8_RESOURCES_UI = (function () {
   }
 
   function renderFullReferenceSheet() {
+    const pg = String(state.activeSheetPage || '1');
     return `
       <div class="d8-sheet-nav" role="navigation" aria-label="Reference sheet pages">
-        <button type="button" class="btn btn-sm" data-d8-sheet-page="1">Page 1: Python, Histograms &amp; Prob</button>
-        <button type="button" class="btn btn-sm" data-d8-sheet-page="2">Page 2: Inference, Regression &amp; Bayes</button>
-        <button type="button" class="btn btn-sm" data-d8-sheet-page="3">Page 3: Table Reference</button>
-        <button type="button" class="btn btn-sm" data-d8-sheet-page="4">Page 4: Predicates &amp; Arrays</button>
+        <button type="button" class="btn btn-sm${pg === '1' ? ' active' : ''}" data-d8-sheet-page="1">P1: Python &amp; Prob</button>
+        <button type="button" class="btn btn-sm${pg === '2' ? ' active' : ''}" data-d8-sheet-page="2">P2: Inference &amp; Reg</button>
+        <button type="button" class="btn btn-sm${pg === '3' ? ' active' : ''}" data-d8-sheet-page="3">P3: Table Reference</button>
+        <button type="button" class="btn btn-sm${pg === '4' ? ' active' : ''}" data-d8-sheet-page="4">P4: Predicates &amp; Arrays</button>
       </div>
       <div class="d8-sheet-pages">
         <article class="d8-sheet-page" id="d8-ref-p1">
@@ -195,8 +254,11 @@ window.DATA8_RESOURCES_UI = (function () {
                 <ul>
                   <li>Sequences of the same type; arithmetic and comparisons apply elementwise:</li>
                 </ul>
-                <pre class="d8-sheet-code">make_array(1, 2, 3) &gt; 2        # array([False, False, True])
-make_array(1, 2) * make_array(2, 3)  # array([2, 6])</pre>
+                <pre class="d8-sheet-code">make_array(1, 2, 3) &gt; 2
+# array([False, False, True])
+
+make_array(1, 2) * make_array(2, 3)
+# array([2, 6])</pre>
               </section>
               <section class="d8-sheet-sec">
                 <h4>Defining a Function</h4>
@@ -517,6 +579,7 @@ else:
     if (!modalEl) return;
     modalEl.remove();
     modalEl = null;
+    document.body.classList.remove('d8-modal-open');
     document.removeEventListener('keydown', onEsc);
   }
 
@@ -538,12 +601,12 @@ else:
               <h2 id="d8-hub-title">Data 8 Fall 2026 · Textbook, Discussions &amp; Reference</h2>
               <p class="d8-hub-sub">Official course materials from <code>data8.org/fa26</code> &amp; <code>inferentialthinking.com</code></p>
             </div>
-            <button class="btn-icon fb-x" data-d8-close aria-label="Close">×</button>
+            <button type="button" class="d8-close-btn" data-d8-close aria-label="Close">×</button>
           </div>
           <div class="d8-controls">
             <div class="d8-tabs" role="tablist"></div>
             <div class="d8-filters">
-              <input type="search" class="d8-search" id="d8-search" placeholder="Filter chapters, discussions, methods..." value="${esc(state.query)}" aria-label="Search resources">
+              <input type="search" class="d8-search" id="d8-search" placeholder="Filter chapters, topics, methods..." value="${esc(state.query)}" aria-label="Search resources">
               <div class="d8-scopes" role="group" aria-label="Exam scope">
                 <button class="btn btn-sm" data-d8-scope="all" aria-pressed="true">All</button>
                 <button class="btn btn-sm" data-d8-scope="mt1" aria-pressed="false">MT1</button>
@@ -558,7 +621,13 @@ else:
       modalEl.addEventListener('click', (e) => {
         if (e.target === modalEl || e.target.closest('[data-d8-close]')) { close(); return; }
         const tabBtn = e.target.closest('[data-d8-tab]');
-        if (tabBtn) { state.tab = tabBtn.dataset.d8Tab; renderBody(); return; }
+        if (tabBtn) {
+          state.tab = tabBtn.dataset.d8Tab;
+          const bodyEl = modalEl.querySelector('.d8-hub-body');
+          if (bodyEl) bodyEl.scrollTop = 0;
+          renderBody();
+          return;
+        }
         const scBtn = e.target.closest('[data-d8-scope]');
         if (scBtn) { state.scope = scBtn.dataset.d8Scope; renderBody(); return; }
         const refBtn = e.target.closest('[data-d8-refview]');
@@ -569,12 +638,18 @@ else:
             const searchInput = modalEl.querySelector('#d8-search');
             if (searchInput) searchInput.value = '';
           }
+          const bodyEl = modalEl.querySelector('.d8-hub-body');
+          if (bodyEl) bodyEl.scrollTop = 0;
           renderBody();
           return;
         }
         const pageBtn = e.target.closest('[data-d8-sheet-page]');
         if (pageBtn) {
-          const targetPage = modalEl.querySelector(`#d8-ref-p${pageBtn.dataset.d8SheetPage}`);
+          state.activeSheetPage = pageBtn.dataset.d8SheetPage;
+          modalEl.querySelectorAll('[data-d8-sheet-page]').forEach((b) => {
+            b.classList.toggle('active', b.dataset.d8SheetPage === state.activeSheetPage);
+          });
+          const targetPage = modalEl.querySelector(`#d8-ref-p${state.activeSheetPage}`);
           if (targetPage) targetPage.scrollIntoView({ behavior: 'smooth', block: 'start' });
           return;
         }
@@ -607,7 +682,12 @@ else:
       document.addEventListener('keydown', onEsc);
       document.body.appendChild(modalEl);
     }
+    document.body.classList.add('d8-modal-open');
     renderBody();
+    if (tab === 'textbook' && opts.chapter) {
+      const chEl = modalEl.querySelector(`#d8-ch-${CSS.escape(String(opts.chapter))}`);
+      if (chEl) chEl.scrollIntoView({ behavior: 'auto', block: 'start' });
+    }
   }
 
   function problemResourcesHTML(topicIds) {
@@ -616,7 +696,7 @@ else:
     if (!chapters.length && !discussions.length) return '';
     return `
       <details class="d8-prob-res">
-        <summary>📖 FA26 Textbook &amp; Discussion Resources (${chapters.length} chapters · ${discussions.length} discussions)</summary>
+        <summary>${ICON_BOOK}FA26 Textbook &amp; Discussion Resources (${chapters.length} chapters · ${discussions.length} discussions)</summary>
         <div class="d8-prob-res-body">
           ${chapters.length ? `<div class="d8-prob-row"><strong>Textbook:</strong> ${chapters.map((ch) =>
             `<span class="d8-prob-chip"><a href="${esc(ch.url)}" target="_blank" rel="noopener">Ch ${esc(ch.num)}: ${esc(ch.title)} ↗</a> <button type="button" class="d8-mini-btn" data-d8-open="textbook" data-d8-ch="${esc(ch.num)}">Notes</button></span>`
@@ -664,7 +744,7 @@ else:
     fab.dataset.d8Open = 'reference';
     fab.title = 'Open Data C8 Fall 2026 Reference Sheet (Alt+R)';
     fab.setAttribute('aria-label', 'Open Data C8 Fall 2026 Reference Sheet');
-    fab.textContent = '📄 Reference Sheet';
+    fab.innerHTML = `${ICON_DOC}<span>Reference Sheet</span>`;
     document.body.appendChild(fab);
   }
 

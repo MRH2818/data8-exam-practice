@@ -166,7 +166,7 @@
   async function fetchJson(url) {
     let response;
     try {
-      response = await fetch(url);
+      response = await fetch(url, { cache: 'no-cache' });
     } catch (error) {
       throw new Error(`Could not load ${url}: ${error.message}`);
     }
@@ -183,9 +183,9 @@
     return problem && problem.exam;
   }
 
-  function mergeRecords(target, source, label) {
+  function mergeRecords(target, source) {
     for (const [id, record] of Object.entries(source)) {
-      if (!target[id]) throw new Error(`The bank catalog is missing ${label} ${id}.`);
+      if (!target[id]) target[id] = {};
       Object.assign(target[id], record);
     }
   }
@@ -203,19 +203,34 @@
         throw new Error(`Question bank metadata does not match ${url}.`);
       }
       if (exam) {
-        mergeRecords(window.CS61A_BANK.PROBLEMS, bank.problems, 'Python problem');
+        mergeRecords(window.CS61A_BANK.PROBLEMS, bank.problems);
         for (const question of bank.questions) {
-          const target = window.CS61A_BANK.QUESTIONS.find((item) => item.id === question.id);
-          if (!target) throw new Error(`The bank catalog is missing Python question ${question.id}.`);
-          Object.assign(target, question);
+          let target = window.CS61A_BANK.QUESTIONS.find((item) => item.id === question.id);
+          if (!target) {
+            target = Object.assign({}, question);
+            window.CS61A_BANK.QUESTIONS.push(target);
+            catalog.questionSource[question.id] = sourceId;
+            const akEntry = bank.answer_key && bank.answer_key[question.id];
+            if (question.type === 'single_choice' || question.type === 'multi_select' ||
+                (question.type === 'short_answer' && akEntry && akEntry.accepted)) {
+              window.CS61A_BANK.AUTO_GRADABLE.add(question.id);
+            }
+          } else {
+            Object.assign(target, question);
+          }
         }
         Object.assign(window.CS61A_BANK.ANSWER_KEY, bank.answer_key);
       } else {
-        mergeRecords(window.CS61A_GLEAM_BANK.PROBLEMS, bank.problems, 'Gleam problem');
+        mergeRecords(window.CS61A_GLEAM_BANK.PROBLEMS, bank.problems);
         for (const question of bank.questions) {
-          const target = window.CS61A_GLEAM_BANK.QUESTIONS.find((item) => item.id === question.id);
-          if (!target) throw new Error(`The bank catalog is missing Gleam question ${question.id}.`);
-          Object.assign(target, question);
+          let target = window.CS61A_GLEAM_BANK.QUESTIONS.find((item) => item.id === question.id);
+          if (!target) {
+            target = Object.assign({}, question);
+            window.CS61A_GLEAM_BANK.QUESTIONS.push(target);
+            catalog.questionSource[question.id] = sourceId;
+          } else {
+            Object.assign(target, question);
+          }
         }
         Object.assign(window.CS61A_GLEAM_BANK.ANSWER_KEY, bank.answer_key);
         Object.assign(window.CS61A_GLEAM_BANK.TESTS, bank.tests);

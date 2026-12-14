@@ -3470,14 +3470,14 @@
     const mode = p.mode === 'exam' ? 'exam' : 'practice';
     const modeBtn = (m, title, sub) => `<button class="mode-opt" id="mode-${m}" data-action="mode" data-v="${m}" aria-pressed="${mode === m}"><b>${title}</b><span>${sub}</span></button>`;
     return `<main class="home">
-      <div class="home-head"><div><button class="home-brand" data-action="landing" title="Back to the welcome page"><h1>Data 8 Exam Practice</h1></button></div><div class="home-actions"><button class="btn btn-sm btn-home d8-res-btn" id="resources-btn-top" data-d8-open="resources">📖 Textbook &amp; Discussions</button><button class="btn btn-sm btn-home" id="ref-btn-top" data-d8-open="reference">📄 Python Reference</button>${EXPORTER ? `<button class="btn btn-sm btn-home btn-exporter" data-action="import-progress">Import Progress</button><button class="btn btn-sm btn-home btn-exporter" data-action="export-progress">Export Progress</button>` : ''} ${TOUR ? `<button class="btn btn-sm btn-home btn-feedback" data-action="replay-tour">${icon('tour')}Replay the tutorial</button>` : ''}<button class="btn btn-sm btn-home btn-feedback" data-action="feedback" id="feedback-top">${icon('msg')}Course Links</button></div></div>
+      <div class="home-head"><div><button class="home-brand" data-action="landing" title="Back to the welcome page"><h1>Data 8 Exam Practice</h1></button></div><div class="home-actions"><button class="btn btn-sm btn-home d8-res-btn" id="resources-btn-top" data-d8-open="resources">${icon('book')}Textbook &amp; Discussions</button><button class="btn btn-sm btn-home d8-res-btn" id="ref-btn-top" data-d8-open="reference">${icon('doc')}Python Reference</button>${EXPORTER ? `<button class="btn btn-sm btn-home btn-exporter" data-action="import-progress">Import Progress</button><button class="btn btn-sm btn-home btn-exporter" data-action="export-progress">Export Progress</button>` : ''} ${TOUR ? `<button class="btn btn-sm btn-home btn-feedback" data-action="replay-tour">${icon('tour')}Replay the tutorial</button>` : ''}<button class="btn btn-sm btn-home btn-feedback" data-action="feedback" id="feedback-top">${icon('msg')}Course Links</button></div></div>
       ${storageWarningHTML()}
       ${examResumeHTML()}
       ${resume}
       ${progressCardHTML()}
       <button class="d8-hub-teaser" data-d8-open="resources">
         <span class="mp-teaser-text">
-          <span class="mp-teaser-h">📚 Fall 2026 Textbook, Discussions &amp; Reference Hub</span>
+          <span class="mp-teaser-h">${icon('book')}Fall 2026 Textbook, Discussions &amp; Reference Hub</span>
           <span class="mp-teaser-sub">All 18 <em>Inferential Thinking</em> chapters (downloaded locally), Discussions 1–14 worksheets &amp; solutions, Week 1–17 schedule, and Python Reference.</span>
         </span>
         <span class="mp-teaser-go">Open Hub →</span>
@@ -3992,6 +3992,8 @@
     msg: '<path d="M4 5h16v11H9l-5 4z" /><path d="M8 9h8M8 12h5" />',
     tour: '<circle cx="12" cy="12" r="9" /><path d="M10 8.5l5 3.5-5 3.5z" />',
     more: '<circle cx="12" cy="5.5" r="1.3" fill="currentColor" /><circle cx="12" cy="12" r="1.3" fill="currentColor" /><circle cx="12" cy="18.5" r="1.3" fill="currentColor" />',
+    book: '<path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v16H4.5A2.5 2.5 0 0 0 2 21V5.5z" /><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v16h7.5a2.5 2.5 0 0 1 2.5 2V5.5z" />',
+    doc: '<path d="M6 3h8l4 4v14H6z" /><path d="M14 3v4h4M9 12h6M9 16h4" />',
   };
   const icon = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg>`;
 
@@ -4937,7 +4939,7 @@
       : '<p>All parts of a question are shown together on the right. Your answers fill the matching blanks in the code on the left. Use <b>Check Answer</b> to grade a part, or <b>Show Solution</b> to see the official answer.</p>';
     // Directions sits next to the title, not at the end of the set name: a long name (many topics) is cut off with
     // an ellipsis and would hide the button.
-    return `<div class="left"><div class="brand-row"><span class="brand">${exam ? 'Data 8 Exam' : 'Data 8 Practice'}</span><button class="directions-btn" data-action="directions" aria-expanded="${ui.dirOpen}">Directions ▾</button><button class="directions-btn" data-d8-open="reference" title="Open searchable Data 8 Python Reference Sheet">📄 Python Reference</button></div>
+    return `<div class="left"><div class="brand-row"><span class="brand">${exam ? 'Data 8 Exam' : 'Data 8 Practice'}</span><button class="directions-btn" data-action="directions" aria-expanded="${ui.dirOpen}">Directions ▾</button><button class="p-ref-btn" data-d8-open="reference" title="Open Data C8 Python Reference Sheet (Alt+R)">${icon('doc')}Python Reference</button></div>
         <div class="set-name">${exam ? `<span class="mode-tag">${isReview(s) ? 'Review' : 'Exam'}</span> · ` : ''}${esc(s.title)}</div></div>
       <div class="center"><span class="progress">Q ${s.index + 1} / ${s.groups.length}</span></div>
       ${timer}
